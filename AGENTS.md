@@ -8,7 +8,7 @@ Read this file first. Then, depending on the job:
 |---|---|
 | A new version of Path of Building or a game patch is out | [docs/UPDATING.md](docs/UPDATING.md) |
 | You touch a build, a model or anything the game decides | [docs/GAME-FACTS.md](docs/GAME-FACTS.md) |
-| You want to know what a feature does and why | [README.md](README.md) (German) |
+| You want to know what a feature does and why | [README.md](README.md) |
 
 ## Set up
 
@@ -51,7 +51,7 @@ cd web/app && npm install && npm run dev                                  # page
 
 A change in `app/` shows at once, one in `engine/` after `docker compose -f web/compose.yml -f web/compose.dev.yml restart`, one in `server/` after building again. The page talks to `http://127.0.0.1:8092`; for another server put `POB_BACKEND=http://...` into `app/.env.local`.
 
-For pictures without a person: `node web/tests/ui/look-views.mjs <build.xml>` clicks through with an invisible Chrome and writes screenshots (`npm install` in `web/tests/ui` first; set `POB_URL` to the address). There is one such script per larger feature.
+For pictures without a person: `node web/tests/ui/look-views.mjs <build.xml>` clicks through with an invisible Chrome and writes screenshots (`npm install` in `web/tests/ui` first; set `POB_URL` to the address). There is one such script per larger feature. If the look of the page changed, take the pictures of the README again with `tests/ui/readme-shots.mjs`.
 
 ## Ask the engine
 
@@ -76,7 +76,7 @@ The ground rules of the project. Some were set by its owner, some came from some
 2. **The rules of the game come from the engine and its data only**, never from what a model remembers. Every change the assistant makes passes [engine/api/rules.lua](engine/api/rules.lua) as a whole, or is refused as a whole. No invented items, modifiers or gems: items are put together in [engine/api/crafting.lua](engine/api/crafting.lua) from the game's lists.
 3. **A number that is not Path of Building's own says so.** Combo DPS and Army DPS are models. Each names its assumptions, where its values come from, and what the result becomes if an assumption is wrong. Extend that, do not drop it.
 4. **The parity check must show 0 different values.** If it does not, we broke something.
-5. **Interface and build texts are English, game terms exactly as the game spells them.** Texts in the page go through `t()`.
+5. **Everything here is in English:** interface, builds, documentation, comments and commit messages. Game terms are written exactly as the game spells them. Texts in the page go through `t()`.
 6. **Nothing a person types to the assistant is stored**, API keys stay in their browser, and the connector address is a secret like a password. Never log or commit any of them.
 7. **The live service follows released versions of Path of Building** (`master`), not its development branch.
 8. **Only what the game offers itself is used**: build files, item filters, the search box, text copied with Ctrl+C. Nothing here reads the game's memory or sends input to it.

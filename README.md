@@ -1,223 +1,300 @@
-# Path of Building 2 – Webversion
+# Path of Building 2, web version
 
-> Für KI-Modelle und alle, die das Projekt übernehmen: Einstieg in [AGENTS.md](AGENTS.md), neue Versionen in [docs/UPDATING.md](docs/UPDATING.md), Erkenntnisse aus dem Spiel in [docs/GAME-FACTS.md](docs/GAME-FACTS.md) (Englisch).
+[Path of Building 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) in the browser: the build planner for Path of Exile 2, with a guide you can follow inside the game and an assistant that runs on your own AI account.
 
-Eine Weboberfläche für [Path of Building 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), den Build-Planer für Path of Exile 2, mit eingebautem KI-Assistenten.
+The original calculation engine runs unchanged on the server, so the numbers are the ones you know from the desktop app. This repository is everything around it.
 
-Alles in diesem Ordner ist unser eigener Code. Der Rest des Repos (`src/`, `runtime/`, `spec/` …) ist das unveränderte Original und wird nur gelesen. Dadurch lassen sich neue Versionen des Originals ohne Konflikte übernehmen.
+![The passive tree of a Deadeye. The tooltip shows what a passive would add to the damage, and what the whole way there would add.](docs/images/tree.webp)
 
-## Was es kann
+*Point at a passive and see what it is worth, alone and with the way there.*
 
-- Builds anlegen, importieren (Link von pobb.in, poe.ninja, Maxroll, poe2db, Build-Code oder XML-Datei) und als Code oder Datei weitergeben. Der Code ist derselbe wie in der Desktop-Version.
-- Tree, Skills, Items, Config, Calcs und Notes bearbeiten. Jede Änderung zeigt vorher, was sie an den Werten ändert, und lässt sich rückgängig machen.
-- Builds werden automatisch im Browser gespeichert. Der Server hält nur Arbeitskopien.
-- KI-Assistent auf zwei Wegen, jeweils mit dem eigenen Zugang des Nutzers (wir stellen keine KI bereit):
-  - **API-Schlüssel:** Chat direkt in der App. Unterstützt Anthropic (Claude) und alles mit OpenAI-kompatibler Schnittstelle (OpenAI, xAI/Grok, Gemini, OpenRouter, Mistral, lokale Modelle über Ollama oder LM Studio).
-  - **MCP-Konnektor:** Die eigene Chat-App (Claude, ChatGPT oder ein anderes MCP-fähiges Programm) wird über eine persönliche Adresse angebunden. Kein API-Schlüssel nötig.
-- Der Assistent sucht auch, was die Schadenszahl nicht zeigt: `find_interactions` liest aus den Spieltexten aller Gems, welche Skills zusammenwirken (einer erzeugt etwas, ein anderer nutzt es), und `rank_conditions` misst jede Bedingung, auf die der Build reagiert. Beides liefert Belege (die Originalsätze bzw. Messwerte), keine eigenen Regeln ([engine/api/interactions.lua](engine/api/interactions.lua)).
-- **Combo DPS:** Für manche Skill-Paare rechnen wir aus, was das Original nicht kann: zwei Skills im Wechsel (Lightning Arrow löst Lightning-Rod-Pfeile aus, ein Detonator-Skill zündet Gas-Arrow-Wolken). Einzelwerte kommen unverändert aus der Original-Rechenlogik, das Zusammenspiel simuliert [engine/model/plant_trigger.lua](engine/model/plant_trigger.lua), die Anbindung steht in [engine/api/combos.lua](engine/api/combos.lua). Es ist ein Modell: Jede Zahl ist nach Herkunft gekennzeichnet (Spieldaten, Rechenlogik, Patch Notes), jede Annahme steht dabei, ebenso was herauskommt, wenn sie nicht stimmt. Ein weiteres Paar ist ein weiterer Eintrag in `KINDS`.
-- **Army DPS:** Das Original rechnet immer nur einen Minion und kennt das Zusammenspiel der Befehle nicht. [engine/model/army.lua](engine/model/army.lua) rechnet die ganze Armee: alle Minions zusammen, deine Befehle als knappe Zeit mit Abklingzeit und Mana, Gaswolken, die ein gesprengter Minion zündet, Ice Armour mit Shattering Roar, gefallene Minions, Muster, Puppet Master und Archon of Undeath. `army.plan` sucht die beste Aufteilung für den vorhandenen Spirit. Die Einzelwerte liest [engine/api/army.lua](engine/api/army.lua) aus Original-Rechenlogik und Spieldaten; die Werte von Puppet Master, Archon of Undeath und die Manakosten der Befehle stammen von poe2db, weil sie im Original fehlen. Auch hier stehen Herkunft, Annahmen und Gegenrechnungen dabei.
-- **Monster als Spectre oder Companion:** Im Reiter Skills lässt sich für das Spectre-Gem das Monster suchen oder nach Schaden im eigenen Build sortieren ([engine/api/minions.lua](engine/api/minions.lua)), der Assistent hat dafür `search_monsters` und `rank_monsters`. Für rund zwei Drittel aller Monsterfähigkeiten hat das Original keine Daten; wie viele das beim jeweiligen Monster sind, steht dabei. [engine/minion_damage.lua](engine/minion_damage.lua) rechnet in der Armee zwei Dinge anders als das Original:
-  - Schaden von Spectres und Companions nach der Regel von Patch 1.0. Das Original wendet den Stufenfaktor noch auf alles an und zeigt deshalb für Zauber und Added Damage viel zu viel (bei Gem-Stufe 20 mehr als das Doppelte). Geprüft an allen fünf Zahlen der Patch Notes.
-  - Raging Spirits und Ravenous Swarm zählen mit. Raging Spirits gibt es nur, solange man selbst Feuerzauber wirkt: Wie viele es dauerhaft sind, was das an Zeit und Mana kostet und was ohne Zaubern übrig bleibt, steht im Dialog. Minions aus Leichen (Unearth, Raise Zombie) fehlen weiterhin.
-  - Supports wirken nur auf Fähigkeiten, zu denen sie passen. Das Original fragt nur, ob das Gem irgendetwas Passendes beschwören könnte, und gibt so „Supported Spells deal more Hit Damage“ auch Angriffen.
-- **Attribute und Ausrüstung:** Bringt ein Item Stärke, Geschick oder Intelligenz mit, oder verlangt es mehr davon, passt die Wahl an den Attribut-Passives nicht mehr. Die Reiter Tree und Items zeigen dann, was fehlt oder überflüssig ist, und „Switch“ stellt die Passives um. Der Assistent bekommt dieselben Angaben und kann dasselbe tun (`balance_attributes`).
-- **Schritt für Schritt im Spiel:** Unter „Share“ macht „Follow it in the game“ aus jedem Build eine `.build`-Datei für den Build Planner in Path of Exile 2 ([offizielle Beschreibung des Formats](https://www.pathofexile.com/developer/docs/game#buildplanner), Version 1, experimentell). Näheres unten in „Die Datei für den Build Planner im Spiel“.
-- **Abschnitte:** Skill-Sets, Item-Sets und Passivbäume lassen sich umschalten, kopieren und benennen ([engine/api/sets.lua](engine/api/sets.lua)). Heißt ein Set nach Leveln, etwa „Level 14-42“ oder „Level 43+“, gilt es in der Datei für das Spiel genau dafür.
-- **Item-Filter zum Build:** Unter „Share“ macht „Item filter for this build“ aus jedem Build einen Item-Filter für das Spiel. Näheres unten in „Der Item-Filter“.
-- **Nützliche Items im Spiel hervorheben:** Unter „Share“ entstehen kurze Suchtexte für das Suchfeld der Truhe und der Händler, je Levelabschnitt. Näheres unten in „Suchtexte für das Spiel“.
-- **Notizen** an Gems, Item-Plätzen und Passives (im Baum mit Umschalt+Klick). Sie stehen im Build an derselben Stelle wie in der Desktop-Version und erscheinen im Spiel am jeweiligen Ort.
-- **Minion Elemental Max Hit** steht unter der Army DPS: der Elementartreffer, an dem ein Minion stirbt (gewichtet nach dem Spirit, den die Minion-Arten kosten). Das Modell kennt keine Gegner, die zurückschlagen; ohne diesen Wert bevorzugt jede Optimierung Minions, die sofort sterben. Als Ziel heißt er `ArmyElementalMaximumHitTaken`. Auch die Reihenfolge der Passives im Guide berücksichtigt ihn, ebenso das Mana, das die Armee laufend kostet.
-- `ComboDPS`, `ArmyDPS` und `ArmyBestDPS` (Anzahl der Minions an den Spirit angepasst) lassen sich in allen Vergleichen und Ranglisten des Assistenten als Ziel verwenden.
-- Der Assistent schlägt standardmäßig nur vor: Jeder Vorschlag wird mit der Rechenlogik durchgerechnet und als Karte mit „Apply“ angezeigt. Mit „May edit the build“ darf er selbst ändern, jeder Schritt bleibt rückgängig machbar.
+**On this page:** [What you can do with it](#what-you-can-do-with-it) · [Try it](#try-it) · [Features](#features) · [How it works](#how-it-works) · [Running a server](#running-a-server) · [Development](#development)
 
-## Die Regeln sind fest
+> Coding agents and anyone who wants to continue the project: start with [AGENTS.md](AGENTS.md). New versions of Path of Building: [docs/UPDATING.md](docs/UPDATING.md). What we learned about the game: [docs/GAME-FACTS.md](docs/GAME-FACTS.md).
 
-Der Assistent kann nichts bauen, was es im Spiel nicht geben kann. Die Regeln kommen ausschließlich aus der Original-Rechenlogik und ihren Spieldaten, nicht aus dem Wissen des Modells:
+## What you can do with it
 
-- **Jeder Schritt wird als Ganzes geprüft.** Vor und nach einer Änderung des Assistenten wird der Build gegen die Regeln gehalten ([engine/api/rules.lua](engine/api/rules.lua)). Kommt ein Verstoß hinzu, wird der ganze Schritt verworfen: zu viele Passive-, Aszendenz- oder Waffenset-Punkte, nicht erfüllte Attribut- oder Stufenanforderungen von Gems und Items, zu wenig Spirit oder Mana, zu viele Supports in einer Gruppe, Lineage- und Juwel-Grenzen, Supports ohne Wirkung, unzulässige Gem-Stufen.
-- **Magic und Rare Items** entstehen nur aus Basistyp und Modifier-Liste des Spiels ([engine/api/crafting.lua](engine/api/crafting.lua)): höchstens 3 Präfixe und 3 Suffixe (Juwelen 2 und 2, Magic 1 und 1), nur Modifier, die es für diese Basis gibt, je Gruppe nur einer, Stufen begrenzt durch die Gegenstandsstufe. Frei geschriebene Items werden abgelehnt.
-- **Unique Items** werden unverändert aus den Spieldaten genommen.
-- **Eigene Modifikatoren** (Custom Modifiers) kann der Assistent nicht setzen.
+### Ask your own AI about your build
 
-Menschen in der Oberfläche werden wie in der Desktop-Version gewarnt, aber nicht blockiert: Sie können weiterhin Items aus dem Spiel einfügen und eigene Modifikatoren eintragen.
+"My minions die too fast. Which passive helps most?" The assistant reads your build, measures the options with the calculator and answers with a card that lists everything a change does. Nothing happens until you press **Apply**, and every step can be undone. It cannot propose anything the game does not allow.
 
-## Die Datei für den Build Planner im Spiel
+You connect your own account: Claude, OpenAI, Gemini, Grok, OpenRouter, a model on your own computer, or the chat application you already use. The site provides no AI and stores nothing of the conversation.
 
-Das Original exportiert nur den fertigen Build, ohne Level. [engine/api/guide.lua](engine/api/guide.lua) ergänzt, was für ein Nachspielen nötig ist:
+<img src="docs/images/assistant.webp" width="800" alt="The assistant next to the passive tree. A card proposes to take Dead can Dance and lists what changes, with the buttons Apply and Dismiss.">
 
-- **Reihenfolge der Passives:** Aus dem fertigen Baum wird immer der Zweig genommen, der je Punkt am meisten bringt, gemessen mit der Rechenlogik und den Skills des jeweiligen Abschnitts (Schaden voll, Haltbarkeit halb gewichtet). Nichts wird genommen, was später weg muss. Die Wegsuche steht in [engine/model/steps.lua](engine/model/steps.lua).
-- **Level:** Punkte aus Level-ups und Quests nach den Spieldaten des Originals. Aszendenzpunkte ab Gebietslevel 22, 38, 60 und 80, Support-Gems der Stufen 2 bis 5 ab 16, 33, 45 und 55 (beides poe2db).
-- **Attribute:** Die kleinen Attribut-Passives sind untereinander austauschbar. Der Guide nimmt sie in der Reihenfolge, in der Gems und Ausrüstung das Attribut brauchen. An jedem steht, wie viel bis dahin insgesamt nötig ist und was man stattdessen wählt, wenn die eigenen Items es schon liefern. Die Rechnung steht in [engine/api/attributes.lua](engine/api/attributes.lua).
-- **Notizen:** Schritt, Ziel und gemessener Gewinn am Passive; Level, Anzahl, Monster und Uncut Gem am Skill; die gemessene Reihenfolge der Supports; Ausrüstungsziel am Item-Platz. Eigene Notizen kommen dazu.
+*The answer in this picture comes from a script that stands in for a model. The card and its numbers are calculated.*
 
-Gut zu wissen:
+### Know what your whole army does
 
-- Das Spiel blendet Passives außerhalb ihres Levelbereichs aus (am 14.12.2026 im Spiel gesehen). Darum steht jedes Passive und jedes Gem einmal in der Datei, mit einem Bereich, statt mehrerer Fassungen nebeneinander.
-- Der Weg zum nächsten Ziel ist im Baum immer als Ganzes markiert: Ein Wegstück erscheint, sobald das Ziel davor erreicht ist, das erste ab Level 1. Punkt für Punkt freigeschaltet war im Spiel nichts zu erkennen. Schritt und Level des einzelnen Punkts stehen weiter in der Notiz.
-- Version 0.25.0 des Originals hatte im Baum von 1.0 Namen statt IDs, seit 0.26.0 stimmen sie. [engine/passive_ids.lua](engine/passive_ids.lua) bleibt als Rückfall für alte Stände (erzeugt mit `python web/scripts/passive-ids.py`).
-- Passives, nach denen keine Mana-Regeneration mehr übrig wäre (Necromantic Conduit ohne Soulless Form), kommen erst, wenn sie tragbar sind. Passives, die einen Skill geben (Loyal Hellhound), zählen mit diesem Skill; kennt die Rechenlogik ihn nicht (Demon Magus), zählen sie pauschal wie zehn Prozent Schaden.
-- Supports ohne Stufe gibt es aus keinem Uncut Gem mehr, seit Patch 1.0 zum Beispiel Fire Penetration II. Sie sind gekennzeichnet und erscheinen nicht in den Ranglisten.
-- Meta-Gems zeigt der Planer im Spiel noch nicht an.
-- Einige Skills (Ravenous Swarm, Convalescence, Blink) belegen ihren Spirit in jedem Waffenset, auch in einem ohne Zepter. Dann geht im Spiel ein zweiter Buff nicht an, obwohl genug Spirit da zu sein scheint (am 15.12.2026 im Spiel bestätigt). Die Notiz an den betroffenen Gems erklärt es, ebenso der Reiter Skills; erkannt wird es am Merkmal `ReserveInAllSets` in den Spieldaten.
-- Der Server rechnet auf einer Kopie und merkt sich die letzten 40 Ergebnisse nur im Arbeitsspeicher.
+Path of Building rates one minion using one ability. **Army DPS** puts all of them together: how many fit your Spirit, what your commands and buffs add, and which hit kills them. It is a model, so it names every assumption and says what the number becomes if one of them is wrong.
 
-## Der Item-Filter
+<img src="docs/images/army.webp" width="560" alt="The Army DPS dialog: eight Vaal Guards, an Infernal Hound, Ravenous Swarm and Skeletal Warriors with their share of the damage, and below it the assumptions.">
 
-Der Filter besteht aus zwei Teilen. Im Spiel entscheidet der erste Block, der auf ein Item passt, deshalb steht unser Teil oben:
+### Change an item and keep the build working
 
-1. **Was der Build braucht (pink).** [engine/api/filter.lua](engine/api/filter.lua) liest es aus dem Build: Basen je Abschnitt (Item-Sets mit Leveln im Namen), gleichwertige Basen mit denselben Verteidigungswerten, Uniques, Runen, Juwelen, Charms und Lineage-Supports, dazu die Gegenstandsstufe, ab der alle geplanten Modifikatoren möglich sind. [server/src/filter/make.ts](server/src/filter/make.ts) schreibt daraus die Regeln. In Karten zählt vor allem das Tier unidentifizierter Items, auf dem Weg dorthin, ob die Basis noch zum Gebiet passt.
-2. **Alles andere:** [NeverSinks Filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (MIT-Lizenz, liegt der Datei bei) in der gewählten Strenge, oder der eigene Filter des Spielers über `Import`. Er kennt die Preise, unser Teil nicht.
+A new helmet wants more Intelligence, or the amulet with Strength is gone. The page tells you what is missing, finds the attribute passives that are no longer needed where they are, and switches them.
 
-Ausrüstung für andere Builds wird bis zu den Karten ausgeblendet: normale und magische Waffen vom ersten Gebiet an, Rüstung und normaler Schmuck, sobald die ersten Plätze gefüllt sind. Seltene Stücke bleiben klein sichtbar, sie bringen Gold und Währung. Auf Wunsch wird alles stattdessen klein oder wie üblich angezeigt. Währung, Uniques, Charms und die ersten Waystones sind vor den Karten nie ausgeblendet, egal wie streng der Grundfilter ist. Diese Regeln stehen bewusst hinter allem, was NeverSink als wertvoll führt.
+<img src="docs/images/attributes.webp" width="800" alt="The Items tab says that 38 more Strength is needed and offers to switch eight Intelligence passives.">
 
-Gut zu wissen:
+### Follow the build inside the game
 
-- **Aktualität:** NeverSinks Einstufung folgt der Wirtschaft im Spiel. Der Server schaut höchstens alle sechs Stunden nach einer neuen Fassung ([server/src/filter/base.ts](server/src/filter/base.ts)) und nimmt sie nur, wenn sie vollständig ist. Sonst gilt die letzte gute Kopie, zuerst die mitgelieferte in `filters/neversink/`. Abschalten: `POB_FILTER_UPDATES=false`.
-- **Namen:** Unbekannte Item-Namen können verhindern, dass das Spiel den Filter lädt. Version 0.25.0 des Originals führte 63 Basen noch unter den Namen von vor Patch 1.0 (seit 0.26.0 behoben), deshalb übersetzt [engine/game_items.lua](engine/game_items.lua) nach interner ID. Neu erzeugen, zusammen mit der Kopie von NeverSinks Filter: `python web/scripts/filter-data.py`.
-- **Grenzen:** Bei unidentifizierten Items sieht ein Filter nur Basis, Stufe und Tier, keine Modifikatoren. Uniques liegen unter dem Namen ihrer Basis; mehrere können dieselbe haben.
-- **Prüfung:** [server/src/filter/syntax.ts](server/src/filter/syntax.ts) liest jeden fertigen Filter nach der [offiziellen Beschreibung](https://www.pathofexile.com/item-filter/about) und kann ein Item hindurchschicken. Der Selbsttest vergleicht so Tausende Items mit dem reinen Grundfilter: Keines darf verschwinden oder seinen Ton verlieren.
+One click turns a build into a file for the build planner in Path of Exile 2. The passives come in a measured order with the level of each point. Gems, supports and items carry the levels they are for, and a note at each of them says what to do there.
 
+<img src="docs/images/guide.webp" width="560" alt="The dialog Follow it in the game with the download button, where to put the file, and the first steps by level.">
 
-## Suchtexte für das Spiel
+### See at a glance what is worth picking up
 
-Das Suchfeld von Truhe und Händlern hebt Items nach ihrem Text hervor und versteht kurze Muster (höchstens 250 Zeichen, `"a|b"` für eines von beiden, zwei Teile in Anführungszeichen für beides). Offiziell beschrieben ist das nicht; die Regeln stammen aus Spieleranleitungen vom Dezember 2026.
+Two more things for the game, both made from your build. An **item filter** points out the bases, uniques, runes and jewels you are looking for and leaves the rest to NeverSink's filter. And short **search texts** for stash and vendors light up the items with a modifier that helps you.
 
-1. **Was nützt:** [engine/api/highlight.lua](engine/api/highlight.lua) misst jeden Modifikator, den die Ausrüstung haben kann, je Abschnitt im Build. Verglichen wird dieselbe Basis ohne Modifikatoren, einmal mit ihm und einmal ohne. Auf fertiger Ausrüstung sähe die vierte Resistenz sonst wertlos aus. Gesucht wird ab dem niedrigsten Wert der drittbesten Stufe, die auf diesem Level vorkommt.
-2. **Wie man es sucht:** [server/src/highlight/make.ts](server/src/highlight/make.ts) wählt die Textstücke, die je Buchstabe am meisten sagen. Jedes wird gegen alle Zeilen geprüft, die ein Item im Spiel haben kann; was etwas anderes träfe, fällt weg.
+<img src="docs/images/search.webp" width="560" alt="Search texts for the stash, sorted by what makes you stronger, what keeps you alive, and both on one item.">
 
-Grenzen: nur für das Spiel auf Englisch, nur identifizierte Items, und nur dort, wo das Spiel ein Suchfeld hat. Der Selbsttest prüft, dass alles Versprochene getroffen wird und nichts anderes. Ob die Texte im Spiel wirklich so wirken, lässt sich nur dort sehen.
+## Try it
 
-## Wie es aufgebaut ist
+You need Docker with Compose. This repository belongs into a checkout of Path of Building, as a folder named `web`:
 
-| Ordner | Inhalt |
+```bash
+git clone --depth 1 --branch master https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git pob2
+cd pob2
+git clone https://github.com/RenoBuster/POB2Web.git web
+docker compose -f web/compose.yml up -d --build     # http://localhost:8092
+```
+
+The first build takes a few minutes. Then open one of the ready-made builds on the start page, or paste a link from pobb.in, poe.ninja, Maxroll or poe2db.
+
+## Features
+
+- **Create, import and share builds:** links from pobb.in, poe.ninja, Maxroll and poe2db, build codes, or XML files. The code is the same as in the desktop app.
+- **Edit everything:** Tree, Skills, Items, Config, Calcs and Notes. Every change shows beforehand what it does to the numbers, and can be undone.
+- **Saved in your browser.** The server only keeps working copies.
+- **An assistant on your own account**, in one of two ways:
+  - *API key:* chat right on the page. Works with Anthropic (Claude) and everything that has an OpenAI-compatible interface (OpenAI, xAI/Grok, Gemini, OpenRouter, Mistral, local models through Ollama or LM Studio).
+  - *MCP connector:* connect the chat application you already use (Claude, ChatGPT or another one that speaks MCP) through a personal address. No API key needed.
+- **It proposes, you decide.** With "May edit the build" it may change the build itself. Each step can still be undone.
+- **What the damage number does not show:** `find_interactions` reads in the texts of all gems which skills work together, because one creates something that another uses. `rank_conditions` measures every condition the build reacts to. Both give evidence, the original sentences or measured values, and no rules of their own ([engine/api/interactions.lua](engine/api/interactions.lua)).
+- **Combo DPS** for pairs of skills used in turn, which the original cannot rate: Lightning Arrow setting off Lightning Rod arrows, or a Detonator skill setting off Gas Arrow clouds. The single values come unchanged from the original engine, the interplay is simulated in [engine/model/plant_trigger.lua](engine/model/plant_trigger.lua) and connected in [engine/api/combos.lua](engine/api/combos.lua). Every number says where it comes from (game data, engine, patch notes) and every assumption is listed. Another pair is another entry in `KINDS`.
+- **Army DPS** for all minions together, see [below](#army-dps).
+- **Monsters for Spectre and Companion gems:** search them, or sort them by damage in your own build ([engine/api/minions.lua](engine/api/minions.lua)). For about two thirds of all monster abilities the original has no data; the list says how many that are for each monster.
+- **Attributes and gear:** if an item brings Strength, Dexterity or Intelligence, or needs more of it, the choice at the small attribute passives no longer fits. The Tree and Items tabs say what is missing or not needed, and "Switch" changes the passives. The assistant gets the same numbers and can do the same (`balance_attributes`).
+- **Step by step in the game:** "Follow it in the game" under Share writes a `.build` file for the build planner in Path of Exile 2 ([official description of the format](https://www.pathofexile.com/developer/docs/game#buildplanner), version 1, experimental). [More below](#the-file-for-the-build-planner-in-the-game).
+- **Stages:** skill sets, item sets and passive trees can be switched, copied and named ([engine/api/sets.lua](engine/api/sets.lua)). A set named after levels, such as "Level 14-42" or "Level 43+", becomes exactly that stage in the file for the game.
+- **Item filter for the build**, see [below](#the-item-filter), and **search texts** that light up useful items, see [below](#search-texts-for-the-game).
+- **Notes** at gems, item slots and passives (Shift+click in the tree). They are stored where the desktop app stores them, and show up at that place in the game.
+
+## The rules are fixed
+
+The assistant cannot build anything that cannot exist in the game. The rules come only from the original engine and its game data, never from what the model remembers:
+
+- **Every step is checked as a whole.** Before and after a change by the assistant, the build is held against the rules ([engine/api/rules.lua](engine/api/rules.lua)). If a violation is added, the whole step is refused: too many passive, ascendancy or weapon set points, attribute or level requirements of gems and items that are not met, not enough Spirit or mana, too many supports in a group, limits for lineage supports and jewels, supports without effect, impossible gem levels.
+- **Magic and rare items** are only put together from the game's lists of bases and modifiers ([engine/api/crafting.lua](engine/api/crafting.lua)): at most 3 prefixes and 3 suffixes (jewels 2 and 2, magic items 1 and 1), only modifiers that exist for this base, one per group, tiers limited by the item level. Items written by hand are refused.
+- **Unique items** are taken unchanged from the game data.
+- **Custom modifiers** are out of reach for the assistant.
+
+People using the page are warned like in the desktop app, but not blocked: they can paste items from the game and enter custom modifiers.
+
+## Army DPS
+
+The original always rates a single minion and does not know how commands work together. [engine/model/army.lua](engine/model/army.lua) calculates the whole army: all minions together, your commands as scarce time with cooldown and mana, gas clouds set off by an exploding minion, Ice Armour with Shattering Roar, fallen minions, Muster, Puppet Master and Archon of Undeath. `army.plan` looks for the best mix for the Spirit you have.
+
+The single values are read by [engine/api/army.lua](engine/api/army.lua) from the original engine and the game data. The values of Puppet Master and Archon of Undeath and the mana cost of commands come from poe2db, because the original does not have them. Sources, assumptions and alternatives are always listed.
+
+In the army, [engine/minion_damage.lua](engine/minion_damage.lua) does two things differently from the original:
+
+- **Damage of Spectres and Companions follows the rule of patch 1.0.** The original still applies the level factor to everything and therefore shows far too much for spells and added damage (more than double at gem level 20). Checked against all five numbers in the patch notes.
+- **Supports only work on abilities they fit.** The original only asks whether the gem could summon anything suitable, and so gives "Supported Spells deal more Hit Damage" to attacks as well.
+
+Also good to know:
+
+- Raging Spirits and Ravenous Swarm count. Raging Spirits only exist while you cast fire spells yourself: how many there are on average, what that costs in time and mana, and what is left without casting is in the dialog. Minions made from corpses (Unearth, Raise Zombie) are still missing.
+- **Minion Elemental Max Hit** stands below Army DPS: the elemental hit that kills a minion, weighted by the Spirit each kind costs. The model knows no enemies that hit back; without this value every optimisation prefers minions that die at once. The order of the passives in the guide takes it into account as well, and so does the mana the army keeps using up.
+- `ComboDPS`, `ArmyDPS`, `ArmyBestDPS` (with the number of minions fitted to the Spirit) and `ArmyElementalMaximumHitTaken` can be used as the goal in all comparisons and rankings of the assistant.
+
+## The file for the build planner in the game
+
+The original only exports the finished build, without levels. [engine/api/guide.lua](engine/api/guide.lua) adds what is needed to play along:
+
+- **Order of the passives:** from the finished tree, it always takes the branch that brings the most per point, measured with the engine and the skills of that stage (damage counts in full, survivability half). Nothing is taken that has to go later. The search for the way is in [engine/model/steps.lua](engine/model/steps.lua).
+- **Levels:** points from levelling and quests by the game data of the original. Ascendancy points from area level 22, 38, 60 and 80, support gems of tiers 2 to 5 from 16, 33, 45 and 55 (both from poe2db).
+- **Attributes:** the small attribute passives are interchangeable. The guide takes them in the order in which gems and gear need the attribute. Each one says how much is needed in total up to that point, and what to choose instead if your own items already bring it. The calculation is in [engine/api/attributes.lua](engine/api/attributes.lua).
+- **Notes:** step, target and measured gain at each passive; level, number, monster and uncut gem at each skill; the measured order of the supports; what to look for at each item slot. Your own notes are added.
+
+Good to know:
+
+- The game hides passives outside their level range (seen in the game on 14 December 2026). That is why every passive and every gem is in the file once, with a range, and not in several versions side by side.
+- The way to the next target is always marked as a whole: a stretch appears as soon as the target before it is reached, the first one from level 1. Unlocked point by point, there was nothing to see in the game. Step and level of the single point are still in its note.
+- Version 0.25.0 of the original had names instead of ids in the tree of 1.0, since 0.26.0 they are right. [engine/passive_ids.lua](engine/passive_ids.lua) stays as a fallback for old versions (made with `python web/scripts/passive-ids.py`).
+- Passives that would leave no mana regeneration (Necromantic Conduit without Soulless Form) only come when the build can bear them. Passives that grant a skill (Loyal Hellhound) count with that skill; if the engine does not know it (Demon Magus), they count like ten percent more damage.
+- Supports without a tier no longer come from any uncut gem, for example Fire Penetration II since patch 1.0. They are marked, and do not show up in rankings.
+- The planner in the game does not show meta gems yet.
+- Some skills (Ravenous Swarm, Convalescence, Blink) take their Spirit in every weapon set, also in one without the sceptre. A second buff then does not switch on although there seems to be enough Spirit (confirmed in the game on 15 December 2026). The note at these gems explains it, and so does the Skills tab. They are recognised by `ReserveInAllSets` in the game data.
+- The server works on a copy and remembers the last 40 results in memory only.
+
+## The item filter
+
+The filter has two parts. In the game, the first block that matches an item decides, so ours stands on top:
+
+1. **What the build needs (pink).** [engine/api/filter.lua](engine/api/filter.lua) reads it from the build: bases per stage (item sets with levels in their names), equivalent bases with the same defences, uniques, runes, jewels, charms and lineage supports, and the item level from which all planned modifiers are possible. [server/src/filter/make.ts](server/src/filter/make.ts) writes the rules from that. In maps, the tier of unidentified items matters most; on the way there, whether the base still fits the area.
+2. **Everything else:** [NeverSink's filter](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2) (MIT licence, included in the file) in the strictness you choose, or your own filter through `Import`. It knows prices, our part does not.
+
+Gear for other builds is hidden until maps: normal and magic weapons from the first area on, armour and normal jewellery as soon as the first slots are filled. Rare pieces stay visible in small, they bring gold and currency. If you prefer, all of it is shown small or as usual instead. Currency, uniques, charms and the first waystones are never hidden before maps, however strict the base filter is. These rules stand behind everything NeverSink lists as valuable, on purpose.
+
+Good to know:
+
+- **Up to date:** NeverSink's ratings follow the economy of the game. The server looks for a new version every six hours at most ([server/src/filter/base.ts](server/src/filter/base.ts)) and only takes it if it is complete. Otherwise the last good copy counts, at first the one that ships in `filters/neversink/`. Turn it off with `POB_FILTER_UPDATES=false`.
+- **Names:** unknown item names can keep the game from loading the filter. Version 0.25.0 of the original still had 63 bases under their names from before patch 1.0 (fixed in 0.26.0), so [engine/game_items.lua](engine/game_items.lua) translates by internal id. Make it again, together with the copy of NeverSink's filter: `python web/scripts/filter-data.py`.
+- **Limits:** of an unidentified item, a filter only sees base, level and tier, no modifiers. Uniques lie on the ground under the name of their base, and several can share one.
+- **Check:** [server/src/filter/syntax.ts](server/src/filter/syntax.ts) reads every finished filter by the [official description](https://www.pathofexile.com/item-filter/about) and can send an item through it. The self-check compares thousands of items with the plain base filter this way: none may disappear or lose its sound.
+
+## Search texts for the game
+
+The search box of stash and vendors highlights items by their text and understands short patterns (at most 250 characters, `"a|b"` for either, two parts in quotation marks for both). There is no official description; the rules come from player guides of December 2026.
+
+1. **What helps:** [engine/api/highlight.lua](engine/api/highlight.lua) measures every modifier the gear can have, per stage of the build. It compares the same base without modifiers, once with the modifier and once without. On finished gear, the fourth resistance would look worthless. The search starts at the lowest value of the third best tier that exists at this level.
+2. **How to search for it:** [server/src/highlight/make.ts](server/src/highlight/make.ts) picks the pieces of text that say the most per letter. Each one is checked against every line an item in the game can have; what would hit something else is dropped.
+
+Limits: only for the game in English, only identified items, and only where the game has a search box. The self-check proves that everything promised is hit and nothing else. Whether the texts really work like this in the game can only be seen there.
+
+## How it works
+
+| Folder | Contents |
 |---|---|
-| `engine/` | Lua-Brücke. `worker.lua` startet die Original-Rechenlogik ohne Oberfläche und beantwortet Aufrufe als JSON-Zeilen. Die Handler in `engine/api/` rufen nur Original-Funktionen auf und enthalten keine eigene Spiellogik. |
-| `server/` | Node/TypeScript. Verwaltet Sitzungen (ein LuaJIT-Prozess pro geöffnetem Build), Rückgängig-Verlauf, Import/Export, den Assistenten (`src/ai/`) und den MCP-Konnektor (`src/ai/mcp.ts`). |
-| `app/` | Oberfläche (React, Vite, TypeScript). |
-| `tests/` | Testbuilds, Vergleich mit dem Original (`parity/`), Prüfungen für Assistent und Konnektor, Browsertests (`ui/`). |
-| `filters/` | Kopie von NeverSinks Item-Filter, Grundlage unserer Filter. |
-| `scripts/` | Bereitstellen und automatische Updates. |
+| `engine/` | The Lua bridge. `worker.lua` starts the original engine without a window and answers calls as JSON lines. The handlers in `engine/api/` call the original's own functions; our own models are in `engine/model/`. |
+| `server/` | Node and TypeScript. Sessions (one LuaJIT process per open build), undo, import and export, the assistant (`src/ai/`) and the MCP connector (`src/ai/mcp.ts`). |
+| `app/` | The page (React, Vite, TypeScript). |
+| `presets/` | Ready-made builds for the start page. |
+| `tests/` | Test builds, the comparison with the original (`parity/`), checks for assistant and connector, browser tests (`ui/`). |
+| `filters/` | A copy of NeverSink's item filter, the base of ours. |
+| `scripts/` | Checking, measuring, deploying and automatic updates. |
 
-Die Einweisung, die jedes angebundene KI-Modell bekommt, steht in [server/src/ai/prompt.ts](server/src/ai/prompt.ts). Sie erklärt dem Modell, was Path of Building ist, was der Nutzer sieht, wie ein Build aufgebaut ist und bedient wird und was Nutzer erwarten. Beim MCP-Konnektor wird derselbe Text als `instructions` und über das Werkzeug `how_to_use` ausgeliefert.
+Path of Building itself (`src/`, `runtime/`, `spec/`) lies around this folder and is only read. That is why new versions can be taken over without conflicts.
 
-## Betrieb auf dem Docker-Host
+The briefing that every connected model gets is in [server/src/ai/prompt.ts](server/src/ai/prompt.ts). It explains what Path of Building is, what the person sees, how a build is put together and operated, and what people expect. The MCP connector delivers the same text as `instructions` and through the tool `how_to_use`.
 
-Der Dienst läuft als Container `pob2-web` (Port 8092). Auf dem Host liegt alles unter `~/pob2-web/`:
+## Running a server
 
-| Pfad | Bedeutung |
+For yourself, the four lines under [Try it](#try-it) are enough. The scripts below are for a separate Docker host that you reach over ssh (name it with `POB_DOCKER_HOST`) and that keeps itself up to date. There the service runs as the container `pob2-web` on port 8092, and everything lies under `~/pob2-web/`:
+
+| Path | Meaning |
 |---|---|
-| `repo/web/` | Kopie dieses Ordners |
-| `upstream/` | Klon des Originals, wird von der Update-Aufgabe gepflegt |
-| `state/` | Status und Protokolle der Update-Aufgabe (`update.json`, `update.log`, `selfcheck.json`) |
-| `settings.env` | Einstellungen für diesen Host |
+| `repo/web/` | Copy of this folder |
+| `upstream/` | Clone of the original, looked after by the update task |
+| `state/` | State and logs of the update task (`update.json`, `update.log`, `selfcheck.json`) |
+| `settings.env` | Settings for this host |
 
-**Eigene Änderungen ausrollen** (vom Entwicklungsrechner):
+**Release your own changes**, from your development machine:
 
 ```bash
 bash web/scripts/deploy.sh
 ```
 
-Das kopiert `web/` auf den Host, baut ein neues Image, lässt darin den Selbsttest laufen und schaltet erst danach um.
+This copies `web/` to the host, builds a new image, runs the self-check in it and only then switches over.
 
-### Automatische Updates des Originals
+### Automatic updates of the original
 
-Auf dem Host läuft stündlich (Minute 23) `scripts/update.sh` als cron-Aufgabe des Benutzers. Sie
+`scripts/update.sh` runs on the host every hour (minute 23) as a cron job of the user. It
 
-1. fragt das Original-Repo nach der neuesten Version des verfolgten Zweigs,
-2. baut daraus ein Kandidaten-Image,
-3. führt darin den Selbsttest aus (`server/src/selfcheck.ts`: alle Funktionen mit den Testbuilds, inklusive Speichern und Neuladen mit identischen Zahlen),
-4. schaltet nur bei bestandenem Test um und behält das vorherige Image als `pob2-web:previous`.
+1. asks the original repository for the newest version of the branch it follows,
+2. builds a candidate image from it,
+3. runs the self-check in it (`server/src/selfcheck.ts`: every feature with the test builds, including saving and loading again with identical numbers),
+4. only switches over if that passes, and keeps the previous image as `pob2-web:previous`.
 
-Schlägt Bau oder Selbsttest fehl, läuft die bisherige Version weiter. Der Grund steht in `state/update.json` und wird auf der Startseite der App unten angezeigt.
+If the build or the self-check fails, the current version keeps running. The reason is in `state/update.json` and at the bottom of the start page.
 
-Einstellungen in `~/pob2-web/settings.env`:
+Settings in `~/pob2-web/settings.env`:
 
-| Variable | Bedeutung | Standard |
+| Variable | Meaning | Default |
 |---|---|---|
-| `POB_TRACK` | Zweig des Originals: `master` = veröffentlichte Versionen, `dev` = jede Änderung | `master` |
-| `POB_PORT` | Port auf dem Host | `8092` |
-| `POB_MAX_WORKERS` | Builds gleichzeitig im Speicher, je etwa 300 MB | `6` |
-| `POB_DOMAIN` | Öffentlicher Domainname. Wenn gesetzt, läuft Caddy mit Let's-Encrypt-Zertifikat davor | leer |
-| `POB_FILTER_UPDATES` | Nach neuen Fassungen von NeverSinks Item-Filter schauen | `true` |
-| `POB_AI_ALLOW_PRIVATE` | Assistent darf Modelle im eigenen Netz ansprechen (Ollama, LM Studio) | `true` |
+| `POB_TRACK` | Branch of the original: `master` = released versions, `dev` = every change | `master` |
+| `POB_PORT` | Port on the host | `8092` |
+| `POB_MAX_WORKERS` | Builds in memory at the same time, about 300 MB each | `6` |
+| `POB_DOMAIN` | Public domain name. If set, Caddy runs in front of it with a Let's Encrypt certificate | empty |
+| `POB_FILTER_UPDATES` | Look for new versions of NeverSink's item filter | `true` |
+| `POB_AI_ALLOW_PRIVATE` | The assistant may talk to models in your own network (Ollama, LM Studio) | `true` |
 
-Aufgabe einrichten oder entfernen: `bash ~/pob2-web/repo/web/scripts/install-update-task.sh` bzw. `--remove`. Von Hand prüfen: `bash ~/pob2-web/repo/web/scripts/update.sh`.
+Set up or remove the task: `bash ~/pob2-web/repo/web/scripts/install-update-task.sh`, with `--remove` to remove it. Check by hand: `bash ~/pob2-web/repo/web/scripts/update.sh`.
 
-### HTTPS mit Caddy und Let's Encrypt
+### HTTPS with Caddy and Let's Encrypt
 
-Nötig, sobald Chat-Dienste aus dem Internet (claude.ai, ChatGPT) den MCP-Konnektor erreichen sollen.
+Needed as soon as chat services on the internet (claude.ai, ChatGPT) are to reach the MCP connector.
 
-1. Domain auf die öffentliche Adresse des Hosts zeigen lassen.
-2. Im Router die Ports 80 und 443 an den Docker-Host weiterleiten.
-3. In `~/pob2-web/settings.env` die Zeile `POB_DOMAIN=deine.domain` eintragen.
+1. Point the domain to the public address of the host.
+2. Forward ports 80 and 443 to the Docker host in your router.
+3. Add the line `POB_DOMAIN=your.domain` to `~/pob2-web/settings.env`.
 4. `bash ~/pob2-web/repo/web/scripts/update.sh --force`
 
-Caddy holt und erneuert das Zertifikat selbst ([Caddyfile](Caddyfile), [compose.https.yml](compose.https.yml)).
+Caddy gets and renews the certificate itself ([Caddyfile](Caddyfile), [compose.https.yml](compose.https.yml)).
 
-Sobald die App öffentlich erreichbar ist, kann jeder mit der Adresse Builds anlegen. Persönliche Daten liegen nicht auf dem Server, aber die Rechenleistung ist begrenzt (`POB_MAX_WORKERS`).
+Once the app can be reached from the internet, everyone who has the address can create builds. There is no personal data on the server, but computing power is limited (`POB_MAX_WORKERS`).
 
-## Entwicklung
+### Security in short
 
-Gebraucht werden Docker, Python 3 und für die Oberfläche Node 22.
+- API keys are only kept in the person's browser. The server passes them on to the chosen service with each request and neither stores nor logs them.
+- The connector address is a secret: whoever knows it can read and change the build that is open.
+- Only links of the known build sites are imported. Addresses of models on the internet have to use HTTPS.
 
-```bash
-docker compose -f web/compose.yml -f web/compose.dev.yml up -d --build   # Server auf 8092, liest web/engine von der Platte
-cd web/app && npm install && npm run dev                                  # Oberfläche auf http://127.0.0.1:5183
-```
+## Development
 
-Änderungen an der Oberfläche sind sofort zu sehen, an `engine/` nach einem Neustart des Containers, am Server nach erneutem Bauen. Wer lokal kein Docker hat, trägt in `app/.env.local` einen anderen Server ein (`POB_BACKEND=http://...`), sonst gilt `http://127.0.0.1:8092`. Direkte Aufrufe an die Rechenlogik: `python web/scripts/engine.py --help`. Einen Build auf vielen Levels durchmessen: `python web/scripts/walk.py --help`.
-
-`deploy.sh --sync` kopiert nur die Dateien auf den Docker-Host. Von dort baut die stündliche Aktualisierung, sobald eine neue Version des Originals erscheint, also nichts Halbfertiges kopieren.
-
-## Vorschau-Varianten
-
-Die Live-Seite folgt nur veröffentlichten Versionen. Daneben lassen sich zwei Vorschau-Seiten betreiben, die schon mit den Daten von Patch 1.0 rechnen. Beide sind auf der Startseite, in jedem Build und in der Einweisung des Assistenten als Vorschau gekennzeichnet.
-
-| Variante | Port | Grundlage | Was wir daran ändern |
-|---|---|---|---|
-| `reviewed` | 8093 | unveröffentlichter Entwicklungsstand des Originals, auf einen geprüften Commit festgelegt | [engine/changes/reviewed.lua](engine/changes/reviewed.lua): Wirkungen, die durch umbenannte Werte und neue Formulierungen verloren gingen, und Added Attack Time |
-| `notes` | 8094 | veröffentlichte Version 0.25.0 | [engine/changes/notes.lua](engine/changes/notes.lua): Änderungen an vorhandenen Skills und Supports aus den Patch Notes. Neue Gems, Items und Rollen fehlen |
-
-Das Original bleibt auch hier unangetastet: [engine/overlay.lua](engine/overlay.lua) ändert die Daten erst nach dem Laden im Speicher, und nur wenn `POB_VARIANT` gesetzt ist. Jede Änderung prüft vorher, ob sie noch nötig ist. Behebt das Original etwas selbst, entfällt unsere Korrektur und wird als ausgelassen gemeldet.
+You need Docker, Python 3, and Node 22 for the page.
 
 ```bash
-bash web/scripts/review-dev.sh            # neuesten Entwicklungsstand prüfen, ändert nichts
-bash web/scripts/variants.sh              # beide Varianten bauen, testen, starten
-bash web/scripts/variants.sh reviewed     # nur eine
-bash web/scripts/variants.sh --stop       # beide wieder entfernen
+docker compose -f web/compose.yml -f web/compose.dev.yml up -d --build   # server on 8092, reads web/engine from disk
+cd web/app && npm install && npm run dev                                  # page on http://127.0.0.1:5183
 ```
 
-Einen neuen Entwicklungsstand übernehmen: `review-dev.sh` ausführen, Abweichungen und verlorene Wirkungen durchgehen, fehlende Korrekturen in `reviewed.lua` ergänzen, dann den Commit in [variants.json](variants.json) eintragen und `variants.sh reviewed` starten. Automatisch übernommen wird nichts.
+Changes to the page show at once, to `engine/` after restarting the container, to the server after building again. Without Docker on your machine, name another server in `app/.env.local` (`POB_BACKEND=http://...`); the default is `http://127.0.0.1:8092`. Ask the engine directly: `python web/scripts/engine.py --help`. Measure a build at many levels: `python web/scripts/walk.py --help`.
 
-Bekannte Lücken von `reviewed`:
+`deploy.sh --sync` only copies the files to the Docker host. The hourly update builds from there as soon as there is a new version of the original, so do not copy anything unfinished.
 
-- Neue Unique Items fehlen noch im Original.
-- Umbral Well (Abyssal Lich) rechnet mit den Boni von vor Patch 1.0. Sie stehen fest im Rechenkern und lassen sich nicht über Daten ändern.
-- Viele Passives haben im Rechner keine Wirkung, in der veröffentlichten Version genauso (rund 1.200 von 6.600 Zeilen, meist Bedingungen oder Nutzwert). `review-dev.sh` nennt nur, was gegenüber der veröffentlichten Version verloren ging.
-- „Maximum Darkness“ zählt mit Absicht nicht: Seit 1.0 ist Darkness eine eigene Ressource des Shadow, Nightguard die frühere.
+### Checks
 
-[review/builds-1.0.0/](review/builds-1.0.0/) enthält zwei unserer mitgelieferten Builds mit Items nach den Regeln von 1.0, für den Tag, an dem eine veröffentlichte Version diese Daten hat. Der dritte (Grave Commander) braucht keine Änderung.
+Run `bash web/scripts/check.sh` before you say that something works. The single parts:
 
-[review/claims-1.0.0.json](review/claims-1.0.0.json) enthält die Zahlen aus den Patch Notes (Skills und Supports mit Wert, alt, neu und Gem-Stufe, dazu Item-Modifikatoren, Passives und Gem-Qualität), gegen die geprüft wird. `disputed` heißt: Patch Notes und Spieldaten widersprechen sich, und poe2db bestätigt die Spieldaten.
-
-## Prüfungen
-
-| Prüfung | Aufruf | Was sie zeigt |
+| Check | Command | What it shows |
 |---|---|---|
-| **Alles auf einmal** | `bash web/scripts/check.sh` | Bau, Modelle, Selbsttest, Vergleich mit dem Original und Konnektor. Braucht nur Docker und Python auf dem eigenen Rechner |
-| Selbsttest | `docker run --rm pob2-web:latest node dist/selfcheck.js` | Alle Funktionen arbeiten mit echten Builds; Speichern und Neuladen ändert keine Zahl |
-| Vergleich mit dem Original | `bash tests/parity/run.sh <url>` | Die Webversion liefert für die Testbuilds exakt die Zahlen eines reinen Original-Laufs |
-| Assistent | `python tests/assistant-check.py <url> <build> [edit]` | Werkzeugschleife, Vorschlag, Anwenden, Rückgängig (gegen `tests/mock-model.mjs`) |
-| Combo-Modell | `luajit tests/model/plant_trigger_test.lua engine/model` (im Engine-Image) | Simulation gegen von Hand nachgerechnete Fälle |
-| Armee-Modell | `luajit tests/model/army_test.lua engine/model` (im Engine-Image) | Armee, Befehle und Planer gegen von Hand nachgerechnete Fälle |
-| Reihenfolge der Passives | `luajit tests/model/steps_test.lua engine/model` (im Engine-Image) | Wegsuche, Level der Punkte und Zusammenfassen der Abschnitte |
-| Datenkorrekturen | `luajit tests/model/overlay_test.lua engine` (im Engine-Image) | Änderungen der Vorschau-Varianten greifen genau einmal und nur, wo der alte Wert noch steht |
-| MCP-Konnektor | `python tests/mcp-check.py <url> <build>` | Protokoll, Einweisung, Werkzeuge, Vorschlagskarten, Modi |
-| Oberfläche | `node tests/ui/look-views.mjs <build>` | Klickt mit einem unsichtbaren Chrome durch alle Ansichten und macht Bildschirmfotos. `look-monster.mjs` wählt ein Monster für ein Spectre-Gem, `look-guide.mjs` schaltet Abschnitte um, prüft Notizen und erzeugt die Datei für das Spiel, `look-highlight.mjs` macht die Suchtexte, `look-attributes.mjs` prüft die Hinweise zu Attributen, `look-filter.mjs` macht Item-Filter und prüft die Auswahl |
+| **Everything at once** | `bash web/scripts/check.sh` | Build, models, self-check, comparison with the original and connector. Only needs Docker and Python on your machine |
+| Self-check | `docker run --rm --init pob2-web:latest node dist/selfcheck.js` | Every feature works with real builds; saving and loading again changes no number |
+| Comparison with the original | `bash tests/parity/run.sh <url>` | For the test builds, the web version gives exactly the numbers of a plain run of the original |
+| Assistant | `python tests/assistant-check.py <url> <build> [edit]` | Tool loop, proposal, apply, undo (against `tests/mock-model.mjs`) |
+| Combo model | `luajit tests/model/plant_trigger_test.lua engine/model` (in the engine image) | The simulation against cases worked out by hand |
+| Army model | `luajit tests/model/army_test.lua engine/model` (in the engine image) | Army, commands and planner against cases worked out by hand |
+| Order of the passives | `luajit tests/model/steps_test.lua engine/model` (in the engine image) | The search for the way, levels of the points, joining of stages |
+| Data corrections | `luajit tests/model/overlay_test.lua engine` (in the engine image) | Changes of the preview variants act exactly once, and only where the old value is still there |
+| MCP connector | `python tests/mcp-check.py <url> <build>` | Protocol, briefing, tools, proposal cards, modes |
+| Page | `node tests/ui/look-views.mjs <build>` | Clicks through all views with an invisible Chrome and takes screenshots. There is one more script for each larger feature (`look-*.mjs`) |
+| Pictures on this page | `node tests/ui/readme-shots.mjs` | Takes them again, into `docs/images` |
 
-## Sicherheit in Kürze
+### Preview variants
 
-- API-Schlüssel liegen nur im Browser des Nutzers. Der Server reicht sie pro Anfrage an den gewählten Dienst durch und speichert oder protokolliert sie nicht.
-- Die Konnektor-Adresse ist ein Geheimnis: Wer sie kennt, kann den gerade geöffneten Build lesen und ändern.
-- Importiert werden nur Links der bekannten Build-Seiten. Modell-Adressen im Internet müssen HTTPS verwenden.
+The live site only follows released versions. Next to it, two preview sites can be run that show what is coming. They were made when no released version had the data of patch 1.0. Version 0.26.0 has it now, so their corrections are out of date, but the pattern is there for next time. Both are marked as a preview on the start page, in every build and in the assistant's briefing.
+
+| Variant | Port | Base | What we change |
+|---|---|---|---|
+| `reviewed` | 8093 | Unreleased development version of the original, fixed to a reviewed commit | [engine/changes/reviewed.lua](engine/changes/reviewed.lua): effects that were lost through renamed stats and new wordings, and Added Attack Time |
+| `notes` | 8094 | Released version 0.25.0 | [engine/changes/notes.lua](engine/changes/notes.lua): changes to existing skills and supports from the patch notes. New gems, items and rolls are missing |
+
+The original stays untouched here as well: [engine/overlay.lua](engine/overlay.lua) changes the data in memory after loading, and only if `POB_VARIANT` is set. Every change first checks whether it is still needed. If the original fixes something itself, our correction drops out and is reported as skipped.
+
+```bash
+bash web/scripts/review-dev.sh            # review the newest development version
+bash web/scripts/variants.sh              # build, check and start both variants
+bash web/scripts/variants.sh reviewed     # only one
+bash web/scripts/variants.sh --stop       # remove both again
+```
+
+To take over a new development version: run `review-dev.sh`, go through differences and lost effects, add missing corrections to `reviewed.lua`, then put the commit into [variants.json](variants.json) and start `variants.sh reviewed`. Nothing is taken over automatically.
+
+Known gaps of `reviewed`:
+
+- New unique items are still missing in the original.
+- Umbral Well (Abyssal Lich) uses the bonuses from before patch 1.0. They are fixed in the engine's code and cannot be changed through data.
+- Many passives have no effect in the calculator, in the released version as well (about 1,200 of 6,600 lines, mostly conditions or utility). `review-dev.sh` only names what was lost compared with the released version.
+- "Maximum Darkness" does not count on purpose: since 1.0, Darkness is a resource of the Shadow, and Nightguard is the former one.
+
+[review/builds-1.0.0/](review/builds-1.0.0/) holds two of the ready-made builds with items by the rules of 1.0, from the time before a released version had that data.
+
+[review/claims-1.0.0.json](review/claims-1.0.0.json) holds the numbers from the patch notes that are checked against (skills and supports with stat, old and new value and gem level, item modifiers, passives and gem quality). `disputed` means that patch notes and game data disagree, and poe2db confirms the game data.
+
+## Licence
+
+[MIT](LICENSE). Path of Building and NeverSink's filter are under the MIT licence of their authors, game data belongs to Grinding Gear Games.
+
+This is a fan project. It is not affiliated with or endorsed by Grinding Gear Games or the Path of Building Community.

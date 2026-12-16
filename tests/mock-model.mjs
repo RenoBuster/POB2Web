@@ -24,6 +24,12 @@ function say(response, text) {
 	sse(response, { choices: [{ delta: {}, finish_reason: "stop" }] });
 }
 
+/** All points of a finished build are spent: one more needs a higher level, or the rules refuse the step. */
+function levelUp(build, points, wanted) {
+	const level = JSON.parse(build).level;
+	return wanted && level + points <= 100 ? [{ type: "set_level", level: level + points }] : [];
+}
+
 createServer((request, response) => {
 	let body = "";
 	request.on("data", (chunk) => (body += chunk));
@@ -43,27 +49,33 @@ createServer((request, response) => {
 		// Only this turn counts: everything after the last user message.
 		const lastUser = payload.messages.map((message) => message.role).lastIndexOf("user");
 		const results = payload.messages.slice(lastUser + 1).filter((message) => message.role === "tool");
+		// A question about minions that die is measured by what they survive, everything else by damage.
+		const survival = JSON.stringify(payload.messages[lastUser]?.content ?? "").includes("minions die");
+		const stat = survival ? "ArmyElementalMaximumHitTaken" : "TotalDPS";
 		response.writeHead(200, { "content-type": "text/event-stream" });
 		if (results.length === 0) {
 			toolCall(response, "get_build", {});
 		} else if (results.length === 1) {
-			toolCall(response, "rank_passives", { stats: ["TotalDPS"], max_points: 4, limit: 3 });
+			toolCall(response, "rank_passives", { stats: [stat], max_points: 4, limit: 3 });
 		} else if (results.length === 2) {
 			let best;
 			try {
-				best = JSON.parse(results[1].content).ranked[0];
+				const ranked = JSON.parse(results[1].content).ranked;
+				// A keystone takes something away as well, so the stand-in stays with the notables.
+				best = (survival && ranked.find((entry) => entry.type === "Notable")) || ranked[0];
 			} catch {
 				best = undefined;
 			}
 			if (!best) {
-				say(response, "I found no passive within four points that raises TotalDPS.");
+				say(response, `I found no passive within four points that raises ${stat}.`);
 			} else if (toolNames.includes("apply_changes")) {
 				toolCall(response, "apply_changes", { title: `Take ${best.name}`, actions: [{ type: "allocate_passives", node_ids: [best.id] }] });
 			} else {
-				toolCall(response, "propose_changes", { title: `Take ${best.name}`, reason: `It is the best damage gain per point within reach (${best.points} points).`, actions: [{ type: "allocate_passives", node_ids: [best.id] }] });
+				toolCall(response, "propose_changes", { title: `Take ${best.name}`, reason: survival ? `The notable that adds most to what your minions survive, for ${best.points === 1 ? "one point" : `${best.points} points`}.` : `It is the best damage gain per point within reach (${best.points} points).`, actions: [...levelUp(results[0].content, best.points, survival), { type: "allocate_passives", node_ids: [best.id] }] });
 			}
 		} else {
-			say(response, "**Done.** I measured the reachable passives and picked the one with the best gain per point. Have a look at the card above.");
+			if (survival) say(response, "I measured every passive within reach by the hardest elemental hit your minions survive. Of the notables this one gives the most per point, and you lose nothing for it. It needs one more level, so I put that into the same step.\n\nThe card shows everything that changes. Nothing happens until you press **Apply**.");
+			else say(response, "**Done.** I measured the reachable passives and picked the one with the best gain per point. Have a look at the card above.");
 		}
 		response.write("data: [DONE]\n\n");
 		response.end();

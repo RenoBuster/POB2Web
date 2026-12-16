@@ -90,7 +90,7 @@ Nothing in the code depends on it. The notes of the presets quote what players d
 
 ## Releasing
 
-With the scripts of this repository, on a server that was set up as described in the README under "Betrieb auf dem Docker-Host":
+With the scripts of this repository, on a server that was set up as described in the README under [Running a server](../README.md#running-a-server):
 
 ```bash
 bash web/scripts/deploy.sh     # copies, builds, self-check, and only then switches over

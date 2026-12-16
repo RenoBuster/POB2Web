@@ -291,6 +291,14 @@ export function diffSummaries(before: SummaryLike, after: SummaryLike): StatDiff
 	};
 	const beforeRows = rows(before);
 	const afterRows = rows(after);
+	// The sheet puts three equal lines into one. Where only one side does, take it apart again, or every
+	// one of them looks as if it had come or gone.
+	const merged = "Elemental Max Hit";
+	if (beforeRows.has(merged) !== afterRows.has(merged)) {
+		const side = beforeRows.has(merged) ? beforeRows : afterRows;
+		for (const kind of ["Fire", "Cold", "Lightning"]) side.set(`${kind} Max Hit`, side.get(merged)!);
+		side.delete(merged);
+	}
 	const changes: StatDiff[] = [];
 	for (const [label, value] of afterRows) {
 		const previous = beforeRows.get(label);
