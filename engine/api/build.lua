@@ -112,6 +112,7 @@ function api.summary(opts)
 		ascendClassName = spec.curAscendClassName,
 		treeVersion = spec.treeVersion,
 		points = readPoints(),
+		attributes = api.attributes(),
 		mainSocketGroup = build.mainSocketGroup,
 		mainSkillName = mainSkill and mainSkill.activeEffect and mainSkill.activeEffect.grantedEffect and mainSkill.activeEffect.grantedEffect.name or nil,
 		stats = api.array(statRows()),

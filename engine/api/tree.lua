@@ -237,6 +237,7 @@ local function afterTreeChange()
 	api.recalc()
 	return { summary = api.summary(), tree = treeState() }
 end
+api.afterTreeChange = afterTreeChange
 
 local attributeNames = { str = 1, dex = 2, int = 3, strength = 1, dexterity = 2, intelligence = 3 }
 

@@ -708,11 +708,37 @@ textarea {
 	background: var(--panel);
 }
 
-.tree-points {
+.tree-corner {
 	position: absolute;
 	left: 12px;
 	bottom: 12px;
+	max-width: min(520px, calc(100% - 24px));
 	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.attribute-hint {
+	background: var(--panel);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 8px 12px;
+	display: grid;
+	gap: 6px;
+}
+
+.attribute-hint.open b {
+	color: var(--danger);
+}
+
+.attribute-hint button {
+	padding: 3px 10px;
+}
+
+.tree-points {
+	display: flex;
+	flex-wrap: wrap;
 	gap: 16px;
 	background: var(--panel);
 	border: 1px solid var(--line);

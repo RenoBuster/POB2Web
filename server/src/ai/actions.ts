@@ -7,6 +7,7 @@ import type { EngineCall } from "../sessions.js";
 export type Action =
 	| { type: "allocate_passives"; node_ids: number[]; weapon_set?: number; attribute?: string }
 	| { type: "remove_passives"; node_ids: number[] }
+	| { type: "balance_attributes" }
 	| { type: "set_class"; class_name: string; ascendancy?: string }
 	| { type: "set_ascendancy"; ascendancy: string }
 	| { type: "set_level"; level: number }
@@ -49,6 +50,8 @@ function need(condition: unknown, message: string): asserts condition {
 	if (!condition) throw new Error(message);
 }
 
+const ATTRIBUTE_WORDS: Record<string, string> = { str: "Strength", dex: "Dexterity", int: "Intelligence" };
+
 const SET_WORDS: Record<string, string> = { skills: "skill set", items: "item set", tree: "passive tree" };
 
 function setWord(kind: string): string {
@@ -65,9 +68,11 @@ export function describeAction(action: Action, names?: Map<number, string>): str
 	const list = (ids: number[]) => ids.map((id) => names?.get(id) ?? `#${id}`).join(", ");
 	switch (action.type) {
 		case "allocate_passives":
-			return `Allocate ${list(action.node_ids)}${action.weapon_set ? ` (Weapon Set ${action.weapon_set})` : ""}`;
+			return `Allocate ${list(action.node_ids)}${action.weapon_set ? ` (Weapon Set ${action.weapon_set})` : ""}${action.attribute ? `, attribute passives give ${ATTRIBUTE_WORDS[action.attribute] ?? action.attribute}` : ""}`;
 		case "remove_passives":
 			return `Remove ${list(action.node_ids)}`;
+		case "balance_attributes":
+			return "Switch attribute passives so that every requirement is met";
 		case "set_class":
 			return `Change class to ${action.class_name}${action.ascendancy ? ` / ${action.ascendancy}` : ""}`;
 		case "set_ascendancy":
@@ -156,6 +161,9 @@ async function runAction(call: EngineCall, action: Action, classes: ClassEntry[]
 					if (error.code !== "not_allocated") throw error;
 				});
 			}
+			return;
+		case "balance_attributes":
+			await call("tree.balance");
 			return;
 		case "set_class": {
 			const entry = classes.find((candidate) => candidate.name.toLowerCase() === String(action.class_name).toLowerCase());

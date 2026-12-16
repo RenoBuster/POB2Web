@@ -5,6 +5,7 @@ import { Coded } from "../format";
 import { TreeRenderer } from "../tree/renderer";
 import { NoteField } from "./NoteField";
 import { SetBar } from "./SetBar";
+import { AttributeHint } from "./AttributeHint";
 import type { TipLine, TreeNode } from "../types";
 
 interface PathReply {
@@ -326,6 +327,8 @@ export function TreeView() {
 				</div>
 			</div>
 
+			<div className="tree-corner">
+			<AttributeHint />
 			{points?.passives && (
 				<div className="tree-points" title={points.hint}>
 					<span className={points.passives.used > points.passives.max ? "over" : ""}>
@@ -343,6 +346,16 @@ export function TreeView() {
 					)}
 				</div>
 			)}
+			{summary?.attributes && (
+				<div className="tree-points" title={t("What you have / what gems and items need")}>
+					{summary.attributes.rows.map((row) => (
+						<span key={row.key} className={row.short > 0 ? "over" : ""}>
+							<b>{row.have}</b> / {row.need} {row.name}
+						</span>
+					))}
+				</div>
+			)}
+			</div>
 
 			{hover && !chooser && (
 				<div className="tooltip tree-tip" style={{ left: tipLeft, top: tipTop }}>

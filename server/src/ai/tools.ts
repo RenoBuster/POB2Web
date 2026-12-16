@@ -29,11 +29,11 @@ const ACTION_SCHEMA = {
 		properties: {
 			type: {
 				type: "string",
-				enum: ["allocate_passives", "remove_passives", "set_class", "set_ascendancy", "set_level", "add_skill", "add_gem", "update_gem", "choose_monster", "remove_gem", "remove_skill", "set_main_skill", "copy_set", "add_set", "rename_set", "use_set", "remove_set", "set_note", "add_item", "unequip_item", "set_config", "set_notes"],
+				enum: ["allocate_passives", "remove_passives", "balance_attributes", "set_class", "set_ascendancy", "set_level", "add_skill", "add_gem", "update_gem", "choose_monster", "remove_gem", "remove_skill", "set_main_skill", "copy_set", "add_set", "rename_set", "use_set", "remove_set", "set_note", "add_item", "unequip_item", "set_config", "set_notes"],
 			},
 			node_ids: { type: "array", items: { type: "integer" }, description: "allocate_passives / remove_passives: passive ids from search_passives or rank_passives. The path to each passive is allocated automatically." },
 			weapon_set: { type: "integer", description: "allocate_passives: 0 (default) = always active, 1 or 2 = only with that Weapon Set." },
-			attribute: { type: "string", enum: ["str", "dex", "int"], description: "allocate_passives: which attribute the small '+5 to any Attribute' passives on the path give." },
+			attribute: { type: "string", enum: ["str", "dex", "int"], description: "allocate_passives: which attribute the small '+5 to any Attribute' passives on the path give. With the ids of such passives that are already allocated, they switch to it. balance_attributes (no fields) does it for you: it switches passives that are not needed where they are, so that every requirement is met." },
 			class_name: { type: "string", description: "set_class. Resets the passive tree." },
 			ascendancy: { type: "string", description: "set_class / set_ascendancy: ascendancy name." },
 			level: { type: "integer", description: "set_level: character level 1-100. add_skill / add_gem / update_gem: gem level (for add_skill, of the skill gem). A gem level needs a matching character level; rank_skills shows the gem level each skill can have at the current character level." },
@@ -625,6 +625,10 @@ export class ToolRunner {
 			level: summary.level,
 			passive_points: summary.points.passives,
 			weapon_set_points: summary.points.weaponSets,
+			attributes: summary.attributes && {
+				...Object.fromEntries(summary.attributes.rows.map((row: any) => [row.name, `${row.have}, needed ${row.need}${row.needFor ? ` (${row.needFor})` : ""}; ${row.gear} of it from items, ${row.passives} small attribute passives, ${row.free} of them not needed for requirements${row.missing ? `; ${row.missing} cannot be covered by switching passives` : ""}`])),
+				switch_passives: summary.attributes.switches.length ? summary.attributes.switches.map((entry: any) => `${entry.count} from ${entry.from} to ${entry.to}`) : undefined,
+			},
 			ascendancy_points: summary.points.ascendancy,
 			main_skill: summary.mainSkillName,
 			warnings: summary.warnings,

@@ -335,6 +335,16 @@ local function highestLevel(gemData, level)
 	return possible
 end
 
+-- The level a gem has on the way, in a set that is used up to level `to`, or nothing while it cannot be had.
+local function gemAt(gem, level, to)
+	local gemData = gem.gemData
+	if gemLevel(gemData) > level then return nil end
+	if gemData.grantedEffect.support then return gem.level end
+	-- A gem far below what the character could use is kept low on purpose, as in cutText.
+	local now = highestLevel(gemData, level)
+	return gem.level < highestLevel(gemData, to) / 2 and m_min(gem.level, now) or now
+end
+
 -- Which uncut gem a skill is cut from.
 local function cutText(gemData, level, to)
 	local tier = tierOf(gemData)
@@ -509,6 +519,109 @@ local function explainWeaponSets(gems, items)
 	end
 end
 
+-- ---------------------------------------------------------------- attributes
+
+-- The small attribute passives are all alike, so which of them gives what is only a question of when. The
+-- build says how many of each there are in the end; here they are put into the order in which gems and
+-- gear ask for them. And each one says what is needed at that point, because the gear a player really
+-- has may bring some of it, and then another choice is better.
+local function chooseAttributes(passives, skills, items, single, own)
+	local LEVELS, since = { }, { }
+	for _, entry in ipairs(passives) do since[entry.nodeId] = entry.level end
+	local function needed(level)
+		if not LEVELS[level] then
+			local skill, item = at(skills, level), at(items, level)
+			local need, given = api.attributesNeeded(level, skill.id, item.id, function(gem, when) return gemAt(gem, when, m_min(skill.to, own)) end, function(nodeId) return since[nodeId] or 101 end)
+			LEVELS[level] = { need = need, given = given }
+		end
+		return LEVELS[level]
+	end
+	local have, pool, asked = api.attributesOfClass(), { }, { }
+	for _, entry in ipairs(passives) do
+		if entry.attribute and entry.weaponSet == 0 then
+			asked[#asked + 1] = entry
+			-- One with a note of its own was chosen on purpose, and with several trees some are given back.
+			entry.open = single and not (entry.text and entry.text ~= "")
+			if entry.open then pool[entry.name] = (pool[entry.name] or 0) + 1 end
+		end
+	end
+	-- What runs short first with what one has so far.
+	local function shortFirst(level, allowed)
+		for later = level, own do
+			local best, most
+			for _, attribute in ipairs(api.attributeList) do
+				local stand = needed(later)
+				local short = stand.need[attribute.key] - stand.given[attribute.key] - have[attribute.key]
+				if short > 0 and (not most or short > most) and allowed(attribute) then best, most = attribute, short end
+			end
+			if best then return best end
+		end
+	end
+	local number = 0
+	for _, entry in ipairs(passives) do
+		local node = build.spec.nodes[entry.nodeId]
+		if entry.attribute and entry.weaponSet == 0 then
+			number = number + 1
+			if entry.open then
+				local wanted = shortFirst(entry.level, function(attribute) return (pool[attribute.name] or 0) > 0 end)
+				local name = wanted and wanted.name or (pool[entry.name] or 0) > 0 and entry.name
+				for _, attribute in ipairs(api.attributeList) do if not name and (pool[attribute.name] or 0) > 0 then name = attribute.name end end
+				entry.name, pool[name] = name, pool[name] - 1
+			end
+			for _, attribute in ipairs(api.attributeList) do
+				if attribute.name == entry.name then have[attribute.key] = have[attribute.key] + 5 end
+			end
+			-- Up to where this one has to last: the next of its kind that comes at a higher level.
+			local last = own
+			for index = number + 1, #asked do
+				if asked[index].level > entry.level then
+					last = m_max(asked[index].level - 1, entry.level)
+					break
+				end
+			end
+			local parts, need = { }, needed(last).need
+			for _, attribute in ipairs(api.attributeList) do
+				-- What the class brings anyway is not worth a word.
+				if need[attribute.key] > api.attributesOfClass()[attribute.key] then parts[#parts + 1] = need[attribute.key] .. " " .. attribute.name end
+			end
+			local other = shortFirst(entry.level, function(attribute) return attribute.name ~= entry.name end)
+			entry.needed = { from = entry.level, level = last, parts = parts, other = other and other.name, missing = { } }
+		elseif node and node.modList and entry.weaponSet == 0 then
+			local more = api.attributesOfMods(node.modList)
+			for key, value in pairs(more) do have[key] = have[key] + value end
+		end
+	end
+	-- Sometimes the passives are not enough, whatever one chooses. Counted with all one has by then, and said
+	-- once per level.
+	for index, entry in ipairs(asked) do
+		if not (asked[index + 1] and asked[index + 1].level == entry.level) then
+			local total, stand = api.attributesOfClass(), needed(entry.needed.level)
+			for _, other in ipairs(passives) do
+				local node = other.level <= entry.needed.level and other.weaponSet == 0 and build.spec.nodes[other.nodeId]
+				for key, value in pairs(node and not other.attribute and node.modList and api.attributesOfMods(node.modList) or { }) do total[key] = total[key] + value end
+				for _, attribute in ipairs(node and other.attribute and api.attributeList or { }) do
+					if attribute.name == other.name then total[attribute.key] = total[attribute.key] + 5 end
+				end
+			end
+			for _, attribute in ipairs(api.attributeList) do
+				local short = stand.need[attribute.key] - total[attribute.key] - stand.given[attribute.key]
+				if short > 0 then table.insert(entry.needed.missing, short .. " " .. attribute.name) end
+			end
+		end
+	end
+	return #asked > 0
+end
+
+local function attributeText(entry)
+	local needed = entry.needed
+	if not needed or #needed.parts == 0 then return nil end
+	local function list(parts) return table.concat(parts, ", ", 1, m_max(#parts - 1, 1)) .. (#parts > 1 and " and " .. parts[#parts] or "") end
+	return s_format("%s level %d you need about %s in total.%s Your items already give you enough %s? Then choose %s.", needed.level > needed.from and "Up to" or "At", needed.level, list(needed.parts),
+		#needed.missing > 0 and s_format(" The passives leave you about %s short: look for it on an item.", list(needed.missing)) or "", entry.name, needed.other or "what you are short of")
+end
+
+local ATTRIBUTE_RULE = "Small attribute passives: the choice in this guide fits the items in it. Strength, Dexterity and Intelligence on your own items change that. Compare the totals on your character sheet with what the passive says, and take what you are short of. You can switch the choice later where passives are refunded, for gold and without giving the passive back."
+
 -- ---------------------------------------------------------------- the file
 
 local function braces(text) return (tostring(text):gsub("[{}]", "")) end
@@ -519,7 +632,10 @@ local function passiveText(entry)
 	local lines = { }
 	lines[1] = entry.ascendancy and s_format("<gold>{Ascendancy point %d}, trial of area level %d", entry.step, entry.level) or s_format("<gold>{Step %d}, level %d", entry.step, entry.level)
 	if entry.weaponSet > 0 then lines[#lines + 1] = s_format("Only for Weapon Set %d", entry.weaponSet) end
-	if entry.attribute then lines[#lines + 1] = "Choose " .. braces(entry.name) end
+	if entry.attribute then
+		lines[#lines + 1] = "Choose " .. braces(entry.name)
+		lines[#lines + 1] = attributeText(entry)
+	end
 	if entry.towards then lines[#lines + 1] = "On the way to " .. braces(entry.towards) end
 	if entry.gain then lines[#lines + 1] = s_format("<green>{%s}%s", entry.gain, (entry.branch or 1) > 1 and s_format(" for these %d points", entry.branch) or "") end
 	if entry.to < 100 then lines[#lines + 1] = s_format("<red>{Give it back at level %d}", entry.to + 1) end
@@ -588,15 +704,17 @@ api.register("guide.make", function(params)
 	local export = require("Modules.BuildExportPoE2")
 	local notes = { }
 	local trees, skills, items = api.stretches("tree", notes, "guide"), api.stretches("skills", notes, "guide"), api.stretches("items", notes, "guide")
+	local own = build.characterLevel
 	local scale = newScale(skills, items, m_min(tonumber(params.seconds) or 60, 180))
 	local passives = planPassives(trees, scale, notes)
+	local choosing = chooseAttributes(passives, skills, items, #trees == 1, own)
 	local gems, gear = planSkills(skills, notes, scale, passives), planItems(items, export)
 	explainWeaponSets(gems, items)
 	if scale.late then notes[#notes + 1] = "Time ran out before every passive was measured; the last ones are in the shortest order." end
 	if passives.lost then notes[#notes + 1] = s_format("%d passives are given back on the way, because the trees of this build differ.", passives.lost) end
 
 	local name = params.name and tostring(params.name):match("%S") and tostring(params.name) or build.buildName
-	local root = export.BuildTable(build, { name = name, author = params.author, description = params.description or aboutText() }, { specIndex = build.treeTab.activeSpec })
+	local root = export.BuildTable(build, { name = name, author = params.author, description = (params.description or aboutText()) .. (choosing and "\n\n" .. ATTRIBUTE_RULE or "") }, { specIndex = build.treeTab.activeSpec })
 	root.passives, root.skills, root.inventory_slots = api.array({ }), api.array({ }), api.array({ })
 	for index, entry in ipairs(passives) do
 		root.passives[index] = { id = entry.id, weapon_set = entry.weaponSet, level_interval = api.array({ entry.visible, m_max(entry.to, entry.level) }), additional_text = passiveText(entry) }
@@ -618,7 +736,7 @@ api.register("guide.make", function(params)
 	-- The same for the page: what happens at which level.
 	local list = { }
 	for _, entry in ipairs(passives) do
-		list[#list + 1] = { kind = entry.ascendancy and "ascendancy" or "passive", level = entry.level, step = entry.step, name = entry.name, notable = entry.type ~= "Normal" or nil, towards = entry.towards, gain = entry.gain, branch = entry.branch, choose = entry.attribute and entry.name or nil, nodeId = entry.nodeId, note = entry.text ~= "" and entry.text or nil }
+		list[#list + 1] = { kind = entry.ascendancy and "ascendancy" or "passive", level = entry.level, step = entry.step, name = entry.name, notable = entry.type ~= "Normal" or nil, attribute = entry.attribute, choice = entry.attribute and attributeText(entry) or nil, towards = entry.towards, gain = entry.gain, branch = entry.branch, choose = entry.attribute and entry.name or nil, nodeId = entry.nodeId, note = entry.text ~= "" and entry.text or nil }
 	end
 	for _, entry in ipairs(gems) do
 		list[#list + 1] = { kind = "skill", level = entry.from, to = entry.to < 100 and entry.to or nil, name = entry.name, count = entry.lines[1] and entry.lines[1].count or nil, note = entry.notes[1] and entry.notes[1].text or nil }
@@ -662,6 +780,16 @@ api.register("guide.at", function(params)
 		local node = build.spec.nodes[step.nodeId]
 		if node and node.alloc then build.spec:DeallocNode(node) end
 	end
+	-- The guide may take the attributes in another order than the finished tree shows.
+	for _, step in ipairs(params.steps or { }) do
+		local node = step.attribute and build.spec.nodes[step.nodeId]
+		if node and node.alloc and node.isAttribute then
+			for index, attribute in ipairs(api.attributeList) do
+				if attribute.name == step.name and node.dn ~= step.name then build.spec:SwitchAttributeNode(node.id, index) end
+			end
+		end
+	end
+	build.spec:BuildAllDependsAndPaths()
 
 	for _, quest in ipairs(data.questRewards) do
 		if quest.useConfig ~= false and (quest.Stat or quest.Options) and quest.AreaLevel > level then
@@ -672,16 +800,16 @@ api.register("guide.at", function(params)
 
 	local off = { }
 	for _, group in ipairs(build.skillsTab.socketGroupList) do
-		for position, gem in ipairs(not group.source and group.gemList or { }) do
+		for position, gem in ipairs(group.gemList) do
 			local gemData = gem.gemData
-			if gemData and gem.enabled then
-				if gemLevel(gemData) > level then
+			-- A granted skill is there as soon as what grants it, but its supports come like all others.
+			if gemData and gem.enabled and not (group.source and position == 1) then
+				local now = gemAt(gem, level, m_min(skill.to, own))
+				if not now then
 					off[#off + 1] = gemData.name
 					if position == 1 then group.enabled = false else gem.enabled = false end
-				elseif not gemData.grantedEffect.support and level < own then
-					-- A gem far below what the character could use is kept low on purpose, as in cutText.
-					local now, atEnd = highestLevel(gemData, level), highestLevel(gemData, m_min(skill.to, own))
-					gem.level = gem.level < atEnd / 2 and m_min(gem.level, now) or now
+				elseif level < own then
+					gem.level = now
 				end
 			end
 		end

@@ -381,6 +381,27 @@ async function checkNewBuild(): Promise<void> {
 		const strong = await attributes();
 		await call("tree.setAttribute", { nodeId: choice.id, attribute: choice.attr });
 		check(dexterous !== was && strong !== dexterous && (await attributes()) === was, "an attribute passive can be switched back and forth");
+		// Which attribute those passives should give depends on the gear (engine/api/attributes.lua).
+		const told = guide.steps.filter((step: any) => step.attribute);
+		check(told.length > 20 && told.filter((step: any) => /you need about .* in total/.test(step.choice ?? "")).length > told.length * 0.8, `${told.length} attribute passives say what is needed at that point`);
+		const counted = (list: any[]) => ["Strength", "Dexterity", "Intelligence"].map((name) => list.filter((entry) => entry === name).length).join("/");
+		check(counted(told.map((step: any) => step.name)) === counted(tree.allocated.filter((entry: any) => entry.attr).map((entry: any) => entry.attr)), "the guide gives the attributes in another order, not in another number");
+		await sessions.trial(id, async (inner) => {
+			const rows = async () => {
+				const { attributes: now } = await inner<any>("build.summary", { output: false });
+				return { switches: now.switches as any[], ...Object.fromEntries(now.rows.map((row: any) => [row.key, row])) } as Record<string, any>;
+			};
+			const before = await rows();
+			for (const entry of tree.allocated.filter((node: any) => node.attr === "Strength")) await inner("tree.setAttribute", { nodeId: entry.id, attribute: "int" });
+			const without = await rows();
+			check(without.Str.short > 0 && without.switches.length === 1 && without.switches[0].from === "Intelligence", `without its Strength passives the build is ${without.Str.short} Strength short, and is told to switch ${without.switches[0]?.count}`);
+			await runActions(inner, [{ type: "balance_attributes" }], []);
+			const after = await rows();
+			check(after.Str.short === 0 && after.Int.short === 0 && after.switches.length === 0, "balancing the attribute passives meets every requirement");
+			await inner("items.add", { text: "Rarity: RARE\nCheck Choker\nLunar Amulet\n--------\nItem Level: 80\n--------\n+30 to Strength", slot: "Amulet" });
+			const gifted = await rows();
+			check(gifted.Str.gear === before.Str.gear + 30 && gifted.Str.free >= after.Str.free + 5, `an amulet with 30 Strength frees ${gifted.Str.free} Strength passives`);
+		});
 		check(file.skills.every((entry: any) => /^Metadata\/Items\/Gems?\//.test(entry.id) && entry.level_interval[0] <= entry.level_interval[1]), "skills have ids and levels");
 		const steps = guide.steps.filter((step: any) => step.kind === "passive");
 		check(steps.every((step: any, index: number) => step.step === index + 1 && (index === 0 || step.level >= steps[index - 1].level)), "the steps count up, and so do their levels");

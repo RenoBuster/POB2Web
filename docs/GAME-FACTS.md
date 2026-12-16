@@ -37,6 +37,14 @@ Add to this list when you learn something, with the date. Correct it when a patc
 | Unholy Might from Necromantic Conduit only reaches allies in the Presence (4 metres at first) and stops at Low Mana (35%). | Data, and guides |
 | Danse Macabre needs a second Skeleton, otherwise Pain Offering does nothing. | Data |
 
+## Attributes
+
+| Fact | How we know |
+|---|---|
+| A small attribute passive can be switched to another attribute later, for gold and without giving it back, in the same place where passives are refunded. | Wiki, forum and two guides, Dec 2026. Not tried by us |
+| Support gems need 5 of their attribute each, all of them together. Skill gems and items only count with the highest requirement. | Data |
+| People rarely wear the items of a plan, so a fixed choice for these passives is wrong for most of them. Every text about them has to say what is needed and what to take instead. | The project's owner, Dec 2026 |
+
 ## The search box of stash and vendors
 
 | Fact | How we know |

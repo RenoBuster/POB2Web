@@ -71,6 +71,11 @@ export interface Summary {
 	ascendClassName: string;
 	treeVersion: string;
 	points: { passives?: PointPair; ascendancy?: PointPair; weaponSets: PointPair[]; hint?: string };
+	/** Strength, Dexterity, Intelligence: needed, there, and which attribute passives to switch. */
+	attributes?: {
+		rows: { key: string; name: string; have: number; need: number; needFor?: string; gear: number; passives: number; free: number; short: number; missing?: number }[];
+		switches: { from: string; to: string; count: number }[];
+	};
 	mainSocketGroup: number;
 	mainSkillName?: string;
 	stats: StatRow[];

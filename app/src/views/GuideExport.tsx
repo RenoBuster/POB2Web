@@ -97,6 +97,7 @@ export function GuideExport() {
 						<li>{t("In the game, open the passive tree and pick the build at the top left.")}</li>
 						<li>{t("If you cannot get at that folder, for example on a console, upload the file on pathofexile2.com under My Account, Builds. The game then loads it for your account.")}</li>
 					</ol>
+					<p className="hint">{t("Items with Strength, Dexterity or Intelligence change what the small attribute passives should give. In the game, each of them says how much you need at that point and what to choose if your items already cover it.")}</p>
 					<details>
 						<summary>{t("The steps at a glance")}</summary>
 						<table className="guide-steps">

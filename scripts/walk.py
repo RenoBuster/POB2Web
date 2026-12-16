@@ -67,7 +67,7 @@ def main():
         sys.exit(f"No order of passives: {guide.get('message')}")
     for note in guide["notes"]:
         print(f"note: {note}")
-    steps = [{key: step[key] for key in ("kind", "level", "step", "nodeId")} for step in guide["steps"] if step["kind"] in ("passive", "ascendancy")]
+    steps = [{key: step.get(key) for key in ("kind", "level", "step", "nodeId", "name", "attribute")} for step in guide["steps"] if step["kind"] in ("passive", "ascendancy")]
 
     print(f"{'level':>5} {'damage':>9} {'kills/s':>8} {'hits':>5} {'life':>6} {'mana':>10} {'Spirit left':>11} {'resists':>12} {'Str/Dex/Int':>13}  sets")
     rows = []

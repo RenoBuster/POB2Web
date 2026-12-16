@@ -21,6 +21,7 @@ Alles in diesem Ordner ist unser eigener Code. Der Rest des Repos (`src/`, `runt
   - Schaden von Spectres und Companions nach der Regel von Patch 1.0. Das Original wendet den Stufenfaktor noch auf alles an und zeigt deshalb für Zauber und Added Damage viel zu viel (bei Gem-Stufe 20 mehr als das Doppelte). Geprüft an allen fünf Zahlen der Patch Notes.
   - Raging Spirits und Ravenous Swarm zählen mit. Raging Spirits gibt es nur, solange man selbst Feuerzauber wirkt: Wie viele es dauerhaft sind, was das an Zeit und Mana kostet und was ohne Zaubern übrig bleibt, steht im Dialog. Minions aus Leichen (Unearth, Raise Zombie) fehlen weiterhin.
   - Supports wirken nur auf Fähigkeiten, zu denen sie passen. Das Original fragt nur, ob das Gem irgendetwas Passendes beschwören könnte, und gibt so „Supported Spells deal more Hit Damage“ auch Angriffen.
+- **Attribute und Ausrüstung:** Bringt ein Item Stärke, Geschick oder Intelligenz mit, oder verlangt es mehr davon, passt die Wahl an den Attribut-Passives nicht mehr. Die Reiter Tree und Items zeigen dann, was fehlt oder überflüssig ist, und „Switch“ stellt die Passives um. Der Assistent bekommt dieselben Angaben und kann dasselbe tun (`balance_attributes`).
 - **Schritt für Schritt im Spiel:** Unter „Share“ macht „Follow it in the game“ aus jedem Build eine `.build`-Datei für den Build Planner in Path of Exile 2 ([offizielle Beschreibung des Formats](https://www.pathofexile.com/developer/docs/game#buildplanner), Version 1, experimentell). Näheres unten in „Die Datei für den Build Planner im Spiel“.
 - **Abschnitte:** Skill-Sets, Item-Sets und Passivbäume lassen sich umschalten, kopieren und benennen ([engine/api/sets.lua](engine/api/sets.lua)). Heißt ein Set nach Leveln, etwa „Level 14-42“ oder „Level 43+“, gilt es in der Datei für das Spiel genau dafür.
 - **Item-Filter zum Build:** Unter „Share“ macht „Item filter for this build“ aus jedem Build einen Item-Filter für das Spiel. Näheres unten in „Der Item-Filter“.
@@ -47,6 +48,7 @@ Das Original exportiert nur den fertigen Build, ohne Level. [engine/api/guide.lu
 
 - **Reihenfolge der Passives:** Aus dem fertigen Baum wird immer der Zweig genommen, der je Punkt am meisten bringt, gemessen mit der Rechenlogik und den Skills des jeweiligen Abschnitts (Schaden voll, Haltbarkeit halb gewichtet). Nichts wird genommen, was später weg muss. Die Wegsuche steht in [engine/model/steps.lua](engine/model/steps.lua).
 - **Level:** Punkte aus Level-ups und Quests nach den Spieldaten des Originals. Aszendenzpunkte ab Gebietslevel 22, 38, 60 und 80, Support-Gems der Stufen 2 bis 5 ab 16, 33, 45 und 55 (beides poe2db).
+- **Attribute:** Die kleinen Attribut-Passives sind untereinander austauschbar. Der Guide nimmt sie in der Reihenfolge, in der Gems und Ausrüstung das Attribut brauchen. An jedem steht, wie viel bis dahin insgesamt nötig ist und was man stattdessen wählt, wenn die eigenen Items es schon liefern. Die Rechnung steht in [engine/api/attributes.lua](engine/api/attributes.lua).
 - **Notizen:** Schritt, Ziel und gemessener Gewinn am Passive; Level, Anzahl, Monster und Uncut Gem am Skill; die gemessene Reihenfolge der Supports; Ausrüstungsziel am Item-Platz. Eigene Notizen kommen dazu.
 
 Gut zu wissen:
@@ -212,7 +214,7 @@ Bekannte Lücken von `reviewed`:
 | Reihenfolge der Passives | `luajit tests/model/steps_test.lua engine/model` (im Engine-Image) | Wegsuche, Level der Punkte und Zusammenfassen der Abschnitte |
 | Datenkorrekturen | `luajit tests/model/overlay_test.lua engine` (im Engine-Image) | Änderungen der Vorschau-Varianten greifen genau einmal und nur, wo der alte Wert noch steht |
 | MCP-Konnektor | `python tests/mcp-check.py <url> <build>` | Protokoll, Einweisung, Werkzeuge, Vorschlagskarten, Modi |
-| Oberfläche | `node tests/ui/look-views.mjs <build>` | Klickt mit einem unsichtbaren Chrome durch alle Ansichten und macht Bildschirmfotos. `look-monster.mjs` wählt ein Monster für ein Spectre-Gem, `look-guide.mjs` schaltet Abschnitte um, prüft Notizen und erzeugt die Datei für das Spiel, `look-highlight.mjs` macht die Suchtexte, `look-filter.mjs` macht Item-Filter und prüft die Auswahl |
+| Oberfläche | `node tests/ui/look-views.mjs <build>` | Klickt mit einem unsichtbaren Chrome durch alle Ansichten und macht Bildschirmfotos. `look-monster.mjs` wählt ein Monster für ein Spectre-Gem, `look-guide.mjs` schaltet Abschnitte um, prüft Notizen und erzeugt die Datei für das Spiel, `look-highlight.mjs` macht die Suchtexte, `look-attributes.mjs` prüft die Hinweise zu Attributen, `look-filter.mjs` macht Item-Filter und prüft die Auswahl |
 
 ## Sicherheit in Kürze
 

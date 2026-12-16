@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useApp } from "../store";
 import { t } from "../i18n";
 import { useDebounced, useEngine } from "../hooks";
+import { AttributeHint } from "./AttributeHint";
 import { Changes } from "./Changes";
 import { NoteField } from "./NoteField";
 import { SetBar } from "./SetBar";
@@ -49,6 +50,7 @@ export function ItemsView() {
 					<button onClick={() => setMode("paste")}>{t("Add item")}</button>
 				</div>
 				<SetBar kind="items" />
+				<AttributeHint quiet />
 				<SlotList title={t("Equipped")} slots={gear} current={slotName} onPick={pick} />
 				<SlotList title={t("Flasks and Charms")} slots={belt} current={slotName} onPick={pick} />
 				<SlotList title={t("Jewels in the tree")} slots={jewels} current={slotName} onPick={pick} />
