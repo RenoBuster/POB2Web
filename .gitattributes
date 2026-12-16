@@ -1,0 +1,5 @@
+# Shell scripts and Lua run in Linux containers, whatever system they were edited on.
+* text=auto eol=lf
+*.png binary
+# Copied as published, see scripts/filter-data.py.
+filters/neversink/** -text

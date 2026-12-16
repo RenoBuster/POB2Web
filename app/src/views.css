@@ -1,0 +1,850 @@
+/* Layout of the working views: skills, items, config, calcs, notes, dialogs. */
+
+/* ---------- list + detail panes (skills, items) */
+
+.pane.split {
+	display: grid;
+	grid-template-columns: minmax(200px, min(380px, 28%)) minmax(0, 1fr);
+}
+
+.split-list,
+.split-detail {
+	overflow-y: auto;
+	padding: 18px 20px 60px;
+}
+
+.split-list {
+	border-right: 1px solid var(--line);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.split-detail {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.list-head,
+.detail-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.list-head.wide {
+	align-items: flex-end;
+	margin-bottom: 18px;
+}
+
+.list-head.wide p {
+	max-width: 70ch;
+	margin-top: 4px;
+}
+
+.detail-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.rows {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	border-top: 1px solid var(--line);
+}
+
+.rows li {
+	border-bottom: 1px solid var(--line);
+}
+
+.rows li.spare {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 7px 8px;
+}
+
+.row {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	text-align: left;
+	border: 0;
+	border-left: 2px solid transparent;
+	border-radius: 0;
+	background: none;
+	padding: 7px 8px;
+	white-space: normal;
+}
+
+.row:hover {
+	background: var(--panel);
+}
+
+.row.on {
+	background: var(--raised);
+	border-left-color: var(--brass);
+}
+
+.row-title {
+	font-weight: 600;
+}
+
+.row-title.off {
+	color: var(--faint);
+	text-decoration: line-through;
+}
+
+.row-meta {
+	color: var(--muted);
+	font-size: 12px;
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.row-meta em,
+.row-title em {
+	font-style: normal;
+	color: var(--brass);
+	font-weight: 400;
+	font-size: 12px;
+}
+
+.empty {
+	color: var(--faint);
+	font-style: normal;
+	font-weight: 400;
+}
+
+.eyebrow.group {
+	margin-top: 10px;
+}
+
+.bad,
+em.bad,
+.sub.bad {
+	color: var(--danger);
+}
+
+.sub {
+	color: var(--muted);
+	font-size: 12px;
+}
+
+.pad {
+	padding: 10px 8px;
+}
+
+.check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	width: 15px;
+	height: 15px;
+	accent-color: var(--brass);
+	padding: 0;
+}
+
+.grow {
+	flex: 1;
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.stack.tight {
+	gap: 6px;
+}
+
+table.grid {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+table.grid th {
+	text-align: left;
+	font-weight: 400;
+	color: var(--faint);
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--line-strong);
+}
+
+table.grid td {
+	padding: 7px 8px;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+
+table.grid .num {
+	text-align: right;
+}
+
+table.grid tr.off td {
+	opacity: 0.5;
+}
+
+table.grid.small td,
+table.grid.small th {
+	padding: 3px 6px;
+	font-size: 12.5px;
+}
+
+.num-field {
+	width: 52px;
+	text-align: right;
+	padding: 3px 6px;
+}
+
+.num-field.wide {
+	width: 92px;
+}
+
+.gem {
+	position: relative;
+	font-weight: 600;
+	cursor: default;
+}
+
+.gem.support {
+	font-weight: 400;
+}
+
+.tooltip.inline {
+	display: block;
+	left: 0;
+	top: 22px;
+	width: 440px;
+	max-height: 420px;
+	font-weight: 400;
+	white-space: normal;
+}
+
+.tooltip.inline .tip-line,
+.tooltip.inline .tip-title {
+	display: block;
+}
+
+.detail-add {
+	display: flex;
+	gap: 8px;
+}
+
+.picker {
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	background: var(--panel);
+	padding: 8px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.picker > input {
+	width: 100%;
+}
+
+.picker-body {
+	display: flex;
+	gap: 14px;
+	align-items: flex-start;
+}
+
+.picker-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	flex: 1;
+	min-width: 0;
+	max-height: 320px;
+	overflow-y: auto;
+	border-top: 1px solid var(--line);
+}
+
+.picker-list.tall {
+	max-height: 62vh;
+}
+
+.picker-list li {
+	border-bottom: 1px solid var(--line);
+}
+
+.picker-preview {
+	width: 260px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.picker-preview.wide {
+	width: 380px;
+	gap: 12px;
+}
+
+.picker-order {
+	display: flex;
+	gap: 12px;
+	flex-wrap: wrap;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.picker-order .link.on {
+	color: var(--text);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.picker-preview p {
+	margin: 0;
+}
+
+.set-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 10px;
+	align-items: center;
+}
+
+.set-bar select,
+.set-bar.naming input {
+	flex: 1 1 130px;
+	min-width: 0;
+}
+
+.set-bar .sub {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+.set-actions {
+	display: flex;
+	gap: 10px;
+	font-size: 13px;
+}
+
+.note {
+	font-size: 13px;
+}
+
+table.grid tr.with-note td {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+table.grid tr.note-row td {
+	padding-top: 2px;
+}
+
+.note p {
+	margin: 2px 0;
+	color: var(--muted);
+	white-space: pre-line;
+	max-width: 60ch;
+}
+
+.note.editing textarea {
+	width: 100%;
+	min-width: 240px;
+}
+
+.chooser.noting {
+	width: 320px;
+}
+
+.dialog.share {
+	max-height: calc(100vh - 48px);
+	overflow-y: auto;
+}
+
+.guide {
+	border-top: 1px solid var(--line);
+	padding-top: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.guide p,
+.guide ol {
+	margin: 0;
+}
+
+.guide-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.guide-fields label {
+	flex: 1 1 200px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.guide-how {
+	padding-left: 20px;
+}
+
+.guide-how code {
+	user-select: all;
+}
+
+.guide-steps {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+	margin-top: 8px;
+}
+
+.guide-steps th {
+	width: 76px;
+	text-align: left;
+	vertical-align: top;
+	font-weight: 400;
+	color: var(--muted);
+}
+
+.guide-steps th,
+.guide-steps td {
+	padding: 5px 0;
+	border-top: 1px solid var(--line);
+}
+
+.gem-monster {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 10px;
+	align-items: baseline;
+	white-space: nowrap;
+	font-size: 13px;
+}
+
+.changes {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 13px;
+}
+
+.changes li {
+	padding: 1px 0;
+	color: var(--muted);
+}
+
+.changes .up b {
+	color: var(--good);
+}
+
+.changes .down b {
+	color: var(--danger);
+}
+
+.changes.none,
+.changes .more {
+	color: var(--faint);
+}
+
+.segmented.modes {
+	align-self: flex-start;
+}
+
+.item-card h3 {
+	font-size: 17px;
+}
+
+.mods {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 8px 0 0;
+	border-top: 1px solid var(--line);
+	color: #8f9fe0;
+}
+
+.mods.implicit {
+	color: #b9b3d6;
+}
+
+.mods.rune {
+	color: #7fc7c7;
+}
+
+.item-tip {
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 12px 14px;
+	font-size: 13px;
+	max-width: 620px;
+	background: var(--panel);
+}
+
+.option {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 16px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 10px 12px;
+	background: var(--panel);
+}
+
+/* ---------- config */
+
+.config-grid {
+	columns: 3 340px;
+	column-gap: 34px;
+}
+
+.config-section {
+	break-inside: avoid;
+	margin-bottom: 26px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.config-section h3 {
+	border-bottom: 1px solid var(--line-strong);
+	padding-bottom: 6px;
+	margin-bottom: 4px;
+}
+
+.config-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 3px 0;
+	min-height: 30px;
+}
+
+.config-row label {
+	color: var(--muted);
+}
+
+.config-row.dim label {
+	color: var(--faint);
+}
+
+.config-row select {
+	max-width: 190px;
+}
+
+.mark {
+	display: inline-block;
+	margin-left: 6px;
+	color: var(--faint);
+	font-size: 11px;
+	border: 1px solid var(--line-strong);
+	border-radius: 50%;
+	width: 15px;
+	height: 15px;
+	line-height: 13px;
+	text-align: center;
+	cursor: help;
+}
+
+/* ---------- calcs */
+
+.pane.calcs {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.pane.calcs.with-drawer {
+	grid-template-columns: minmax(0, 1fr) 440px;
+}
+
+.calcs-main {
+	overflow-y: auto;
+	padding: 20px 24px 60px;
+}
+
+.calcs-grid {
+	columns: 3 360px;
+	column-gap: 30px;
+}
+
+.calc-section {
+	break-inside: avoid;
+	margin-bottom: 22px;
+}
+
+.calc-section h3 {
+	border-bottom: 1px solid var(--line-strong);
+	padding-bottom: 5px;
+	margin: 10px 0 4px;
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.calc-section .extra {
+	font-family: var(--sans);
+	font-size: 12.5px;
+	color: var(--muted);
+}
+
+.calc-section dl {
+	margin: 0;
+}
+
+.calc-section dl > div {
+	display: flex;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 1px 0;
+	border-bottom: 1px solid #221e1a;
+}
+
+.calc-section dt {
+	color: var(--muted);
+}
+
+.calc-section dd {
+	margin: 0;
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	text-align: right;
+}
+
+.cell {
+	border: 0;
+	background: none;
+	padding: 0 2px;
+	border-radius: 2px;
+	border-bottom: 1px dotted var(--line-strong);
+}
+
+.calc-section dd .cell {
+	min-width: 58px;
+	text-align: right;
+}
+
+.cell.plain {
+	border-bottom: 0;
+}
+
+button.cell:hover,
+.cell.on {
+	background: var(--raised);
+	border-bottom-color: var(--brass);
+}
+
+.drawer {
+	border-left: 1px solid var(--line);
+	background: var(--panel);
+	overflow-y: auto;
+	padding: 18px 18px 60px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.steps {
+	margin: 0;
+	font: 12.5px/1.5 ui-monospace, Consolas, monospace;
+	white-space: pre-wrap;
+	color: var(--muted);
+}
+
+.notes {
+	min-height: 60vh;
+	font: 14px/1.55 var(--sans);
+	max-width: 90ch;
+}
+
+.dialog {
+	width: min(640px, 92vw);
+	background: var(--panel);
+	border: 1px solid var(--line-strong);
+	border-radius: var(--radius);
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	color: var(--text);
+}
+
+@media (max-width: 900px) {
+	.pane.split {
+		grid-template-columns: minmax(0, 1fr);
+		overflow-y: auto;
+	}
+	.split-list,
+	.split-detail {
+		overflow: visible;
+		border-right: 0;
+	}
+	.pane.calcs.with-drawer {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.drawer {
+		position: absolute;
+		inset: 0;
+	}
+	.picker-body {
+		flex-direction: column;
+	}
+}
+
+/* Combo DPS: the value on the sheet and the dialog behind it */
+
+.combo-value {
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline dotted var(--brass);
+	text-underline-offset: 3px;
+}
+
+.dialog.combo {
+	width: min(620px, calc(100vw - 32px));
+	max-height: calc(100vh - 48px);
+	overflow-y: auto;
+}
+
+.combo-card + .combo-card {
+	margin-top: 18px;
+	padding-top: 16px;
+	border-top: 1px solid var(--line);
+}
+
+.combo-card header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 16px;
+}
+
+.combo-total {
+	font-size: 22px;
+	color: var(--brass-bright);
+}
+
+.combo-card h4 {
+	margin: 14px 0 4px;
+	font-size: 13px;
+	color: var(--muted);
+	font-weight: 600;
+}
+
+.combo-card ul {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--text);
+}
+
+.combo-card li + li {
+	margin-top: 3px;
+}
+
+.combo-card table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.combo-card td {
+	padding: 3px 0;
+	border-top: 1px solid var(--line);
+}
+
+.combo-card td:nth-child(2) {
+	text-align: right;
+	font-weight: 600;
+	padding-left: 12px;
+	white-space: nowrap;
+}
+
+.combo-card .share {
+	width: 92px;
+	padding-left: 16px;
+	text-align: right;
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.combo-card .alone td {
+	color: var(--muted);
+	font-weight: 400;
+}
+
+.combo-card details {
+	margin-top: 14px;
+}
+
+.combo-card summary {
+	cursor: pointer;
+	color: var(--brass);
+}
+
+/* The item filter: labels look the way they do on the ground in the game. */
+.item-filter .guide-steps th {
+	width: 120px;
+	padding-right: 12px;
+}
+
+.drop-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 10px;
+	padding: 3px 0;
+}
+
+.drop {
+	border: 1px solid;
+	padding: 1px 8px;
+	color: #f4ead2;
+}
+
+/* Search texts for the game */
+.highlights .guide-steps th {
+	width: 120px;
+	padding-right: 12px;
+}
+
+.search-text {
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	gap: 4px 12px;
+}
+
+.search-text code {
+	grid-column: 1;
+	padding: 6px 8px;
+	border: 1px solid var(--line);
+	overflow-wrap: anywhere;
+	user-select: all;
+	font-size: 12px;
+}
+
+.search-text b {
+	grid-column: 1 / -1;
+	font-weight: 600;
+}

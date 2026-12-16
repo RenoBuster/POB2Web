@@ -1,0 +1,9 @@
+{
+  "name": "Grave Commander - minion army",
+  "summary": "Witch (Lich). Skeletal Snipers lay gas clouds on your command, the Arsonist sets them off. 366k Army DPS (a model, see the notes), 19.5k effective hit pool, capped elemental resistances.",
+  "className": "Witch",
+  "ascendancy": "Lich",
+  "level": 90,
+  "mainSkill": "Skeletal Sniper",
+  "gear": "Mid"
+}

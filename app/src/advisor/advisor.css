@@ -1,0 +1,282 @@
+/* The assistant column. */
+
+.advisor {
+	grid-area: advisor;
+	border-left: 1px solid var(--line);
+	background: var(--panel);
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+
+.advisor-head {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border-bottom: 1px solid var(--line);
+}
+
+.advisor-settings {
+	padding: 12px;
+	border-bottom: 1px solid var(--line);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	background: var(--raised);
+}
+
+.advisor-settings label {
+	display: grid;
+	grid-template-columns: 92px minmax(0, 1fr);
+	align-items: center;
+	gap: 8px;
+}
+
+.advisor-settings label span {
+	color: var(--muted);
+}
+
+.advisor-log {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 14px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.advisor-empty {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	color: var(--muted);
+}
+
+.starters {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.starters button {
+	text-align: left;
+	white-space: normal;
+}
+
+.msg {
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.msg.user {
+	align-self: flex-end;
+	max-width: 88%;
+	background: var(--raised);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	padding: 7px 10px;
+	white-space: pre-wrap;
+}
+
+.msg.notice {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.msg.error {
+	color: var(--danger);
+	border-left: 2px solid var(--danger);
+	padding-left: 10px;
+}
+
+.msg.activity {
+	color: var(--brass);
+	font-size: 13px;
+}
+
+.md p {
+	margin: 0 0 9px;
+}
+
+.md p:last-child {
+	margin-bottom: 0;
+}
+
+.md h4 {
+	font-family: var(--serif);
+	font-weight: 500;
+	font-size: 15px;
+	margin: 12px 0 5px;
+}
+
+.md ul,
+.md ol {
+	margin: 0 0 9px;
+	padding-left: 20px;
+}
+
+.md li {
+	margin-bottom: 3px;
+}
+
+.md code {
+	font: 12.5px ui-monospace, Consolas, monospace;
+	background: var(--field);
+	padding: 0 4px;
+	border-radius: 2px;
+}
+
+.card {
+	border: 1px solid var(--line-strong);
+	border-left: 3px solid var(--brass);
+	border-radius: var(--radius);
+	background: var(--bg);
+	padding: 10px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+}
+
+.card.applied {
+	border-left-color: var(--good);
+}
+
+.card.proposal.dismissed {
+	opacity: 0.55;
+}
+
+.card.proposal.applied {
+	border-left-color: var(--good);
+}
+
+.card h3 {
+	font-size: 16px;
+}
+
+.card p {
+	color: var(--muted);
+}
+
+.steps-list {
+	margin: 0;
+	padding-left: 18px;
+	font-size: 13px;
+}
+
+.steps-list .more,
+.diff .more {
+	color: var(--faint);
+	list-style: none;
+}
+
+.diff {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 13px;
+}
+
+.diff td {
+	padding: 1.5px 0;
+	border-top: 1px solid var(--line);
+}
+
+.diff td.num {
+	text-align: right;
+	white-space: nowrap;
+	padding-left: 10px;
+	font-weight: 600;
+}
+
+.diff td.before {
+	color: var(--faint);
+	font-weight: 400;
+}
+
+.advisor-input {
+	border-top: 1px solid var(--line);
+	padding: 10px 12px 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.advisor-input textarea {
+	font: inherit;
+	resize: none;
+}
+
+@media (max-width: 900px) {
+	.advisor {
+		position: fixed;
+		inset: 0;
+		z-index: 40;
+		border-left: 0;
+	}
+}
+
+.advisor-via {
+	display: flex;
+	padding: 10px 12px 0;
+}
+
+.advisor-via button {
+	flex: 1;
+	white-space: normal;
+}
+
+.connector {
+	padding: 12px;
+	border-bottom: 1px solid var(--line);
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+.connector input {
+	font: 12px ui-monospace, Consolas, monospace;
+}
+
+.connector-steps {
+	margin: 0;
+	padding-left: 20px;
+	color: var(--muted);
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.legend.warn {
+	color: #d9b36a;
+	border-left: 2px solid #d9b36a;
+	padding-left: 9px;
+}
+
+.connector-state {
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.connector-state.on {
+	color: var(--good);
+}
+
+.linked::before {
+	content: "";
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--good);
+	margin-right: 6px;
+}
+
+.advisor-settings label.check.wide {
+	display: flex;
+}
+
+.connector .link {
+	align-self: flex-start;
+}

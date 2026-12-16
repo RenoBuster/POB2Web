@@ -1,0 +1,32 @@
+// Opens a minion build and checks the Army DPS row, its dialog, the planner and the Count column.
+import { readFileSync } from "node:fs";
+import { open, BASE } from "./browser.mjs";
+const { browser, page, problems, shot, sleep, clickText } = await open();
+await page.goto(BASE, { waitUntil: "networkidle0" });
+console.log(await shot("60-presets"));
+await page.evaluate((text) => {
+	const area = document.querySelector("textarea");
+	Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(area, text);
+	area.dispatchEvent(new Event("input", { bubbles: true }));
+}, readFileSync(process.argv[2], "utf8"));
+await clickText("Import", "button.primary");
+await page.waitForSelector(".combo-value", { timeout: 30000 });
+await sleep(1500);
+console.log(await shot("61-army-sheet"));
+await page.click(".combo-value");
+await page.waitForSelector(".dialog.combo", { timeout: 15000 });
+await sleep(2500);
+console.log(await shot("62-army-dialog"));
+await page.evaluate(() => { for (const d of document.querySelectorAll(".dialog.combo details")) d.open = true; document.querySelector(".dialog.combo").scrollTo(0, 99999); });
+await sleep(300);
+console.log(await shot("63-army-details"));
+await clickText("Try every combination", "button").catch((e) => console.log("planner button:", e.message));
+await sleep(6000);
+console.log(await shot("64-army-plan"));
+await page.keyboard.press("Escape");
+await sleep(300);
+await clickText("Skills", "button");
+await sleep(1500);
+console.log(await shot("65-army-skills"));
+console.log("problems:", problems);
+await browser.close();

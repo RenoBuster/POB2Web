@@ -1,0 +1,653 @@
+// Self-check: starts the calculation engine and walks through everything the web app relies on,
+// using the builds in web/tests/fixtures. Run inside the image before a new version goes live:
+//   node dist/selfcheck.js
+// Exit code 0 means every check passed. The update task only switches versions on 0.
+import { LIMIT as SEARCH_LIMIT, highlights as lightsUp, makeHighlights, type HighlightFacts } from "./highlight/make.js";
+import { steady } from "./steady.js";
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+
+process.env.POB_DATA_DIR ??= mkdtempSync(join(tmpdir(), "pob2-selfcheck-"));
+process.env.POB_MAX_WORKERS ??= "2";
+// The check is about this version, not about what can be downloaded today.
+process.env.POB_FILTER_UPDATES = "false";
+
+const { config } = await import("./config.js");
+const { SessionManager } = await import("./sessions.js");
+const { runActions, diffSummaries } = await import("./ai/actions.js");
+const { makeFilter } = await import("./filter/make.js");
+const { STRICTNESS, baseFilter } = await import("./filter/base.js");
+const { judge, parseFilter } = await import("./filter/syntax.js");
+
+const fixtureDir = process.env.POB_FIXTURES ?? join(config.repoRoot, "web", "tests", "fixtures");
+const sessions = new SessionManager();
+const failures: string[] = [];
+const notes: string[] = [];
+let checks = 0;
+
+function check(condition: unknown, what: string): void {
+	checks++;
+	if (!condition) failures.push(what);
+}
+
+const num = (value: unknown) => typeof value === "number" && Number.isFinite(value);
+
+async function attempt(what: string, work: () => Promise<void>): Promise<void> {
+	try {
+		await work();
+	} catch (error) {
+		checks++;
+		failures.push(`${what}: ${error instanceof Error ? error.message : String(error)}`);
+	}
+}
+
+async function checkBuild(name: string, xml: string): Promise<void> {
+	const created = await sessions.create({ kind: "xml", xml, name });
+	const id = created.id;
+	const call = async <T = any>(method: string, params: unknown = {}) => (await sessions.call<T>(id, method, params)).result;
+	const summary = created.summary as any;
+
+	check(summary.className && summary.level >= 1, `${name}: summary has class and level`);
+	check(summary.stats.length > 10, `${name}: character sheet has rows`);
+	check(num(summary.output.Life) && summary.output.Life > 0, `${name}: Life is a positive number`);
+	check(num(summary.output.TotalDPS) || num(summary.output.CombinedDPS), `${name}: DPS is a number`);
+	check(summary.points.passives?.used > 0, `${name}: passive points are counted`);
+
+	await attempt(`${name}: read views`, async () => {
+		const skills = await call("skills.list");
+		check(skills.groups.length > 0 && skills.groups.some((group: any) => group.gems.length > 0), `${name}: skills are listed`);
+		const items = await call("items.list");
+		check(items.slots.length >= 10 && items.items.length > 0, `${name}: items are listed`);
+		const tree = await call("tree.state");
+		check(tree.allocated.length > 20, `${name}: allocated passives are listed`);
+		const schema = await call("config.schema");
+		check(schema.sections.length >= 3, `${name}: config options are offered`);
+		const calcs = await call("calcs.sections");
+		check(calcs.sections.length >= 10, `${name}: calc sections are produced`);
+		const firstCell = calcs.sections.flatMap((section: any) => section.subSections).flatMap((sub: any) => sub.rows).flatMap((row: any) => row.cells).find((cell: any) => cell.hasBreakdown);
+		if (firstCell) await call("calcs.breakdown", { ref: firstCell.ref });
+		const item = items.items.find((entry: any) => entry.equippedIn);
+		const tip = await call("items.tooltip", { itemId: item.id, slot: item.equippedIn });
+		check(tip.lines.length > 3, `${name}: item tooltip has content`);
+	});
+
+	await attempt(`${name}: tree editing`, async () => {
+		const ranked = await call("tree.rank", { stats: [num(summary.output.FullDPS) && summary.output.FullDPS > 0 ? "FullDPS" : "TotalDPS"], maxPoints: 4, limit: 3, seconds: 20 });
+		check(Array.isArray(ranked.ranked), `${name}: passives can be ranked`);
+		const search = await call("tree.search", { query: "life", limit: 5 });
+		check(search.nodes.length > 0, `${name}: passive search finds something`);
+		const target = ranked.ranked[0] ?? search.nodes.find((node: any) => !node.allocated && node.pathDist);
+		if (!target) return;
+		const tip = await call("tree.tooltip", { nodeId: target.id });
+		check(tip.lines.length > 0, `${name}: passive tooltip has content`);
+		const path = await call("tree.path", { nodeId: target.id });
+		check(path.path.length > 0, `${name}: a path to the passive exists`);
+		const before = (await call("build.summary", { output: false })).points.passives.used;
+		const alloc = await call("tree.alloc", { nodeId: target.id });
+		check(alloc.summary.points.passives.used === before + path.path.length, `${name}: allocating spends exactly the path's points`);
+		const undone = await sessions.step(id, "undo");
+		check((undone.summary as any).points.passives.used === before, `${name}: undo restores the tree`);
+	});
+
+	await attempt(`${name}: previews and proposals`, async () => {
+		const skills = await call("skills.list");
+		const main = skills.groups.find((group: any) => group.index === skills.mainSocketGroup) ?? skills.groups[0];
+		const supports = await call("skills.searchGems", { query: "", kind: "support", group: main.index, limit: 5 });
+		check(supports.gems.length > 0, `${name}: support gems are found`);
+		const preview = await call("skills.previewGem", { group: main.index, gemId: supports.gems[0].gemId });
+		check(Array.isArray(preview.changes), `${name}: a gem can be previewed`);
+		const uniques = await call("items.searchUniques", { query: "", slot: "Helmet", limit: 3 });
+		check(uniques.uniques.length > 0, `${name}: uniques are found`);
+		const itemPreview = await call("items.preview", { text: uniques.uniques[0].text });
+		check(Array.isArray(itemPreview.changes), `${name}: an item can be previewed`);
+
+		// Items brought in by the assistant must follow the game's modifier rules.
+		const bases = await call("items.searchBases", { type: "Helmet", limit: 1 });
+		const base = bases.bases[0].name;
+		const families = (await call("items.affixes", { base })).families;
+		const prefixes = families.filter((family: any) => family.kind === "Prefix").slice(0, 4).map((family: any) => ({ id: family.best.id }));
+		const suffixes = families.filter((family: any) => family.kind === "Suffix").slice(0, 2).map((family: any) => ({ id: family.best.id }));
+		check(prefixes.length === 4 && suffixes.length === 2, `${name}: ${base} offers prefixes and suffixes`);
+		const crafted = await call("items.craft", { base, name: "Selfcheck", prefixes: prefixes.slice(0, 3), suffixes });
+		check(crafted.modifiers.length >= 4 && crafted.text.includes("Crafted: true"), `${name}: a rare ${base} can be built from the modifier tables`);
+		const ring = await call("items.craft", { base: "Ruby Ring", name: "Selfcheck ring" });
+		check(ring.implicits.length === 1 && ring.implicits[0].includes("Fire Resistance"), `${name}: a built item has what its base type gives`);
+		check((await call("items.checkPossible", { text: ring.text })).text.includes("Fire Resistance"), `${name}: the base's own modifier survives the check`);
+		const refusal = async (params: unknown, method = "items.craft") => call(method, params).then(() => "", (error: Error) => error.message);
+		check((await refusal({ base, prefixes, suffixes })).includes("at most 3 prefixes"), `${name}: a fourth prefix is refused`);
+		check((await refusal({ base, suffixes: [prefixes[0]] })).includes("is a prefix"), `${name}: a prefix in a suffix place is refused`);
+		check((await refusal({ text: `Rarity: RARE\nFree Text\n${base}\n--------\n+500 to maximum Life` }, "items.checkPossible")).includes("cannot be written freely"), `${name}: a hand-written rare item is refused`);
+		check((await call("items.checkPossible", { text: crafted.text + "\n+500 to maximum Life" })).text.includes("+500") === false, `${name}: extra lines added to a built item are dropped`);
+
+		// A step that breaks the game's rules is refused as a whole and leaves nothing behind.
+		const stateBefore = (await sessions.exportXml(id)).xml;
+		const overGemmed = await sessions
+			.batch(id, (engine) => runActions(engine, [{ type: "set_level", level: 2 }, { type: "set_config", option: "customMods", value: "+500% more Damage" }], []))
+			.then(() => "", (error: Error) => error.message);
+		check(overGemmed.includes("custom modifiers cannot be set"), `${name}: the assistant cannot add custom modifiers`);
+		const tooLow = await sessions
+			.batch(id, (engine) => runActions(engine, [{ type: "set_level", level: 2 }], []))
+			.then(() => "", (error: Error) => error.message);
+		check(tooLow.includes("breaks the rules of the game") && tooLow.includes("needs character level"), `${name}: lowering the level below what gems and items need is refused`);
+		check((await sessions.exportXml(id)).xml === stateBefore, `${name}: a refused step leaves the build untouched`);
+
+		const xmlBefore = (await sessions.exportXml(id)).xml;
+		const measured = await sessions.trial(id, async (engine) => {
+			const before = await engine("build.summary", { output: false });
+			await runActions(engine, [{ type: "set_level", level: 100 }, { type: "set_notes", text: "selfcheck" }], []);
+			return diffSummaries(before, await engine("build.summary", { output: false }));
+		});
+		check(measured.some((change) => change.label === "Level"), `${name}: a trial measures its changes`);
+		check((await sessions.exportXml(id)).xml === xmlBefore, `${name}: a trial leaves the build untouched`);
+	});
+
+	await attempt(`${name}: save and reload give the same numbers`, async () => {
+		const first = await call("build.summary");
+		const exported = await sessions.exportXml(id);
+		const again = await sessions.create({ kind: "xml", xml: exported.xml, name });
+		const second = again.summary as any;
+		let differing = 0;
+		for (const [key, value] of Object.entries(first.output)) {
+			if (typeof value === "number" && Math.abs(value - (second.output[key] ?? NaN)) > Math.max(1e-6, Math.abs(value) * 1e-9)) differing++;
+		}
+		check(differing === 0, `${name}: ${differing} output values differ after save and reload`);
+		await sessions.remove(again.id);
+	});
+
+	await sessions.remove(id);
+}
+
+/** Changed game data (web/engine/overlay.lua) only exists where it was asked for, and has to arrive in the calculation. */
+async function checkVariant(): Promise<void> {
+	await attempt("game data", async () => {
+		const info = await sessions.shared<any>("sys.info", {});
+		const wanted = process.env.POB_VARIANT ?? "";
+		check((info.variant?.name ?? "") === wanted, `the engine runs ${wanted ? `the variant ${wanted}` : "unchanged game data"}`);
+		if (!info.variant) return;
+		check(info.variant.applied.length > 50, `${info.variant.applied.length} changes are applied`);
+		for (const change of info.variant.skipped) {
+			if (String(change.reason).startsWith("could not be applied")) failures.push(`${change.about}: ${change.reason}`);
+			else notes.push(`${change.about}, ${change.what}: ${change.reason}`);
+		}
+		const measure = async (weapon: string, gems: string[]) => {
+			const created = await sessions.create({ kind: "new", classId: info.classes[0].id, level: 90, name: "selfcheck variant" });
+			const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(created.id, method, params)).result;
+			await call("items.add", { text: `Rarity: NORMAL\n${weapon}` });
+			await call("skills.addGroup", { gems: gems.map((name) => ({ name, level: name === gems[0] ? 15 : 1 })) });
+			const summary = await call("build.summary");
+			check(summary.mainSkillName === gems[0], `${gems[0]} becomes the main skill although the weapon brings an attack of its own`);
+			await sessions.remove(created.id);
+			return summary.output;
+		};
+		// 1.4 seconds are added to each use of Spear of Solaris, so it cannot come near one use per second.
+		const slow = await measure("Hardwood Spear", ["Spear of Solaris"]);
+		check(slow.Speed > 0.2 && slow.Speed < 0.7, `Spear of Solaris takes its Added Attack Time (${slow.Speed?.toFixed(2)} per second)`);
+		const plain = await measure("Crude Bow", ["Lightning Arrow"]);
+		const brutal = await measure("Crude Bow", ["Lightning Arrow", "Brutality II"]);
+		check(brutal.TotalDPS > plain.TotalDPS * 0.4 && brutal.TotalDPS < plain.TotalDPS, "Brutality II halves Elemental Damage instead of removing it");
+	});
+}
+
+async function checkNewBuild(): Promise<void> {
+	await attempt("new build", async () => {
+		const info = await sessions.shared<any>("sys.info", {});
+		check(info.classes.length >= 6, "classes are listed");
+		const tree = await sessions.shared<any>("tree.static", { version: info.latestTreeVersion });
+		check(tree.nodes.length > 1000 && tree.connectors.length > 1000, "the passive tree has nodes and connections");
+		check(tree.nodes.every((node: any) => num(node.x) && num(node.y)), "every passive has a position");
+		const sorceress = info.classes.find((entry: any) => entry.name === "Sorceress") ?? info.classes[0];
+		const created = await sessions.create({ kind: "new", classId: sorceress.id, ascendClassId: sorceress.ascendancies[0]?.id, name: "selfcheck" });
+		const id = created.id;
+		const base = (created.summary as any).output.TotalDPS;
+		const gems = (await sessions.call<any>(id, "skills.searchGems", { query: "", kind: "active", limit: 40 })).result.gems;
+		const spell = gems.find((gem: any) => gem.gemType === "Spell") ?? gems[0];
+		const added = (await sessions.call<any>(id, "skills.addGroup", { gems: [{ gemId: spell.gemId }] })).result;
+		check(added.summary.mainSkillName === spell.name, `adding ${spell.name} makes it the main skill`);
+		check(added.summary.output.TotalDPS !== base || added.summary.output.AverageHit > 0, "a skill changes the damage numbers");
+		const level = (await sessions.call<any>(id, "build.setLevel", { level: 60 })).result;
+		check(level.level === 60 && level.output.Life > (created.summary as any).output.Life, "a higher level gives more Life");
+		const config = (await sessions.call<any>(id, "config.set", { var: "enemyIsBoss", value: "None" })).result;
+		check(config.summary.stats.length > 0, "a config option can be changed");
+		// Reading how skills work together and measuring conditions: both only read.
+		const xmlBeforeReading = (await sessions.exportXml(id)).xml;
+		const links = (await sessions.call<any>(id, "skills.interactions", { name: spell.name })).result;
+		check(links.searched > 100 && Array.isArray(links.skills) && Array.isArray(links.supports), `the texts of ${links.searched} gems can be searched for interactions`);
+		check([...links.skills, ...links.supports].every((entry: any) => entry.namesThisSkill || entry.namedByThisSkill || entry.dataStat || entry.shared.length > 0), "every interaction found comes with its evidence");
+		const scan = (await sessions.call<any>(id, "config.scan", {})).result;
+		check(scan.evaluated > 0 && scan.conditions.every((entry: any) => entry.changes.length > 0), `${scan.evaluated} conditions are measured`);
+		const granted = (await sessions.call<any>(id, "skills.addGroup", { gems: [{ name: "Into the Breach" }] })).result;
+		check((await sessions.call<any>(id, "build.violations", {})).result.violations.some((text: string) => text.includes("not a gem that can be socketed")), "a skill that only an ascendancy grants is against the rules");
+		await sessions.call<any>(id, "skills.removeGroup", { group: granted.group });
+		check((await sessions.exportXml(id)).xml === xmlBeforeReading, "reading interactions and measuring conditions leaves the build untouched");
+		await sessions.remove(id);
+	});
+
+	// All minions together (engine/api/army.lua).
+	await attempt("army", async () => {
+		const info = await sessions.shared<any>("sys.info", {});
+		const witch = info.classes.find((entry: any) => entry.name === "Witch") ?? info.classes[0];
+		const created = await sessions.create({ kind: "new", classId: witch.id, level: 90, name: "selfcheck army" });
+		const id = created.id;
+		const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(id, method, params)).result;
+		for (const [name, count] of [["Skeletal Sniper", 2], ["Skeletal Arsonist", 1], ["Skeletal Brute", 1], ["Skeletal Frost Mage", 1], ["Skeletal Storm Mage", 1]] as const) await call("skills.addGroup", { gems: [{ name, level: 20, count }, ...(name === "Skeletal Storm Mage" ? [{ name: "Sacrificial Lamb II" }] : [])] });
+		const before = (await sessions.exportXml(id)).xml;
+		const army = await call("army.get");
+		const shown = (await call("build.summary")).output;
+		check(army.army && army.units.length === 5, `${army.units?.length} kinds of minions are found`);
+		// What the model calls one minion's damage must be what the calculator shows for it.
+		const single = (await call("skills.compare")).skills;
+		check((await sessions.exportXml(id)).xml === before, "calculating the army leaves the build untouched");
+		for (const unit of army.units) {
+			const own = single.find((entry: any) => entry.group === unit.group)?.minionDPS ?? 0;
+			check(own > 0 && Math.abs(own - unit.dpsEach) < 0.01, `one ${unit.name} is rated exactly as by the calculator`);
+		}
+		check(Math.abs(army.parts.reduce((sum: number, part: any) => sum + part.dps, 0) - army.dps) < 0.01, "the parts of the army add up");
+		check(shown.ArmyDPS === undefined || Math.abs(shown.ArmyDPS - army.dps) < 0.01, "the character sheet shows the same army");
+		if (!army.parts.some((part: any) => part.label.startsWith("Gas Arrow"))) notes.push("the gas cloud of the Skeletal Sniper is no longer recognised: look at engine/api/army.lua");
+		const roar = army.facts.find((entry: any) => entry.label.startsWith("Shattering Roar: one"));
+		// The engine reads the wrong line of this table (about 4 damage); corrected it is in the hundreds.
+		check(roar === undefined || roar.value > 50, "the warcry of the Skeletal Brute uses the damage of its level");
+		// A buff that only helps must never make the army weaker (it once did: the engine misreads decimals).
+		const archon = (await call("tree.search", { query: "Archon of Undeath", limit: 3 })).nodes.find((node: any) => node.name === "Archon of Undeath");
+		if (archon) {
+			await call("tree.alloc", { nodeId: archon.id });
+			const with_buff = await call("army.get");
+			check(with_buff.archonUptime > 0 && with_buff.dps > army.dps, `Archon of Undeath helps the army (${Math.round(army.dps)} -> ${Math.round(with_buff.dps)})`);
+			// A what-if that changes nothing must give the same army, also with buffs that feed themselves.
+			const sniper = (await call("skills.list")).groups.find((group: any) => group.gems[0]?.name === "Skeletal Sniper");
+			await call("skills.setMain", { group: sniper.index });
+			const same = await call("skills.previewGem", { group: sniper.index, name: "Meat Shield I" });
+			const shift = same.changes.find((change: any) => change.stat === "ArmyDPS");
+			check(shift === undefined || shift.after < shift.before, "a support that lowers damage lowers the army, whatever buffs are running");
+			await call("tree.reset");
+		}
+		const plan = await call("army.plan", { spirit: 250 });
+		check(plan.spiritUsed <= 250 && plan.dps > 0, `${plan.armiesTried} armies are tried for a Spirit budget`);
+		// The quick adjustment used for rankings must not promise more than the planner finds.
+		const main = (await call("skills.list")).groups.find((group: any) => group.gems[0]?.name === "Skeletal Sniper");
+		await call("skills.setMain", { group: main.index });
+		const beforePlan = (await sessions.exportXml(id)).xml;
+		const quick = (await call("build.summary")).output.ArmyBestDPS;
+		const thorough = await call("army.plan");
+		check(quick <= thorough.dps * 1.001, "the army adjusted to the Spirit is not better than the best one planned");
+		check((await sessions.exportXml(id)).xml === beforePlan, "planning the army leaves the build untouched");
+		await sessions.remove(id);
+	});
+
+	// Monsters that fight for the player (engine/api/minions.lua, engine/minion_damage.lua).
+	await attempt("spectres", async () => {
+		const info = await sessions.shared<any>("sys.info", {});
+		const witch = info.classes.find((entry: any) => entry.name === "Witch") ?? info.classes[0];
+		const infernalist = witch.ascendancies.find((entry: any) => entry.name === "Infernalist");
+		const created = await sessions.create({ kind: "new", classId: witch.id, ascendClassId: infernalist?.id, level: 90, name: "selfcheck spectres" });
+		const id = created.id;
+		const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(id, method, params)).result;
+		const { group } = await call("skills.addGroup", { gems: [{ name: "Spectre", level: 20 }, { name: "Muster" }] });
+		const missing = async () => (await call("build.violations")).violations.some((text: string) => text.includes("needs a monster"));
+		check(await missing(), "a Spectre gem without a monster is against the rules");
+		await call("minions.choose", { group, monster: "Vaal Guard" });
+		check(!(await missing()), "with a monster chosen it is fine");
+		const refused = await call("minions.choose", { group, monster: "Mighty Silverfist" }).then(() => false, () => true);
+		check(refused, "a unique monster cannot be bound");
+		const before = (await sessions.exportXml(id)).xml;
+		const alone = (await call("army.get")).units[0];
+		check(alone?.name === "Vaal Guard" && alone.dpsEach > 0, "the army rates the chosen monster");
+		const ranked = await call("minions.rank", { group, by: "dps", limit: 5 });
+		check(ranked.rated > 300 && ranked.monsters[0].dps > ranked.monsters[4].dps * 0.99 && ranked.monsters[4].dps > 0, `${ranked.rated} monsters are measured in one build`);
+		check((await sessions.exportXml(id)).xml === before, "ranking monsters leaves the build untouched");
+		const whole = await call("army.get");
+		check(Math.abs(whole.parts.reduce((sum: number, part: any) => sum + part.dps, 0) - whole.dps) < 0.01, "the parts of an army of spectres add up, Muster included");
+		// "Supported Spells deal 30% more" must not help a monster that attacks, whatever the engine says.
+		await call("skills.addGem", { group, name: "Controlled Destruction" });
+		check((await call("army.get")).units[0].dpsEach <= alone.dpsEach * 1.001, "a support for spells does not raise the attacks of a spectre");
+		// Minions that come and go: Raging Spirits need a fire spell of one's own, swarms need nothing.
+		await call("skills.addGroup", { gems: [{ name: "Raging Spirits", level: 10 }] });
+		await call("skills.addGroup", { gems: [{ name: "Ravenous Swarm", level: 10 }] });
+		const idle = (await call("army.get")).units as any[];
+		check((idle.find((unit) => unit.name === "Raging Spirits")?.bodies ?? -1) === 0, "without a fire spell there are no Raging Spirits");
+		check(idle.find((unit) => unit.name === "Ravenous Swarm")?.bodies >= 3, "Ravenous Swarm of level 10 has several swarms");
+		await call("skills.addGroup", { gems: [{ name: "Flame Wall", level: 1 }] });
+		const busy = await call("army.get");
+		const spirits = busy.units.find((unit: any) => unit.name === "Raging Spirits");
+		check(spirits.bodies > 4 && spirits.bodies <= 10 && spirits.dps > 0, `with Flame Wall there are ${Math.round(spirits.bodies)} Raging Spirits`);
+		check(busy.assumptions.some((text: string) => text.includes("Raging Spirits at a time")) && busy.variants.some((entry: any) => entry.label.startsWith("You cast nothing")), "the army says what the spirits rest on");
+		// A curse calls one spirit, with Spell Cascade two; and what a minion survives is told and rated.
+		await call("skills.setMain", { group });
+		await call("skills.addGroup", { gems: [{ name: "Elemental Weakness", level: 10 }] });
+		const groups = (await call("skills.list")).groups as any[];
+		const at = (name: string) => groups.find((entry) => entry.gems[0]?.name === name)!.index;
+		await call("skills.updateGroup", { group: at("Flame Wall"), enabled: false });
+		const perCast = async () => Number(/\((\d) of them each\)/.exec((await call("army.get")).assumptions.find((text: string) => text.includes("Raging Spirits at a time")) ?? "")?.[1]);
+		const single = await perCast();
+		await call("skills.addGem", { group: at("Elemental Weakness"), name: "Spell Cascade" });
+		check(single === 1 && (await perCast()) === 2, "Elemental Weakness calls one Raging Spirit per cast, two with Spell Cascade");
+		const tough = (await call("build.summary")).output.ArmyElementalMaximumHitTaken;
+		const frenzy = (await call("skills.previewGem", { group, name: "Feeding Frenzy II" })).changes.find((change: any) => change.stat === "ArmyElementalMaximumHitTaken");
+		check(tough > 0 && (frenzy === undefined || frenzy.after < frenzy.before), `the hit that kills a minion is known (${Math.round(tough)}) and Feeding Frenzy lowers it`);
+		const own = (await call("tree.state")).own as { name: string }[];
+		check(own.length > 0 && own.length < 200, `${own.length} passives have another name for a Witch, and the page is told`);
+		const pack = infernalist && (await call("tree.search", { query: "Loyal Pack", ascendancyOnly: true, limit: 3 })).nodes.find((node: any) => node.name === "Loyal Pack");
+		if (pack) {
+			await call("tree.alloc", { nodeId: pack.id });
+			const hounds = (await call("army.get")).units.find((unit: any) => unit.name === "Infernal Hound");
+			check(hounds?.count === 3, "Loyal Pack brings two more Infernal Hounds");
+			const planned = (await call("army.plan", { spirit: 100 })).units.find((unit: any) => unit.name === "Infernal Hound");
+			check(planned?.best === 3, "the planner keeps all of them");
+			// A passive that grants a skill takes it along when it goes (the engine's what-if keeps it).
+			const hellhound = (await call("tree.search", { query: "Loyal Hellhound", ascendancyOnly: true, limit: 3 })).nodes.find((node: any) => node.name === "Loyal Hellhound");
+			const gone = (await call("tree.preview", { remove: [hellhound.id] })).changes.find((change: any) => change.stat === "ArmyDPS");
+			check(gone !== undefined && gone.after < gone.before, "without Loyal Hellhound the army has no Infernal Hounds");
+			check((await call("army.get")).units.some((unit: any) => unit.name === "Infernal Hound" && unit.count === 3), "and looking at that changes nothing");
+		} else notes.push("the passive Loyal Pack was not found: look at houndsOf in engine/api/army.lua");
+		await sessions.remove(id);
+	});
+
+	// Sets, notes and the file for the planner in the game (engine/api/sets.lua, engine/api/guide.lua).
+	await attempt("in-game guide", async () => {
+		const xml = await readFile(join(config.repoRoot, "web", "presets", "vaal-guard-infernalist.xml"), "utf8");
+		const { id } = await sessions.create({ kind: "xml", xml, name: "selfcheck guide" });
+		const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(id, method, params)).result;
+		const before = (await sessions.exportXml(id)).xml;
+		const damage = (await call("build.summary")).output.ArmyDPS;
+		const guide = await sessions.trial(id, (inner) => inner<any>("guide.make", { name: "Self: check?", seconds: 30 }));
+		check(steady((await sessions.exportXml(id)).xml) === steady(before), "making a guide leaves the build untouched");
+		check(guide.fileName === "Self- check-.build", "the file has a name Windows accepts");
+		// The same build as it is on the way, for scripts/walk.py.
+		const early = await sessions.trial(id, async (inner) => {
+			const stand = await inner<any>("guide.at", { level: 20, steps: guide.steps });
+			const { output } = await inner<any>("build.summary", {});
+			const used = (await inner<any>("tree.state", {})).allocated.length;
+			return { stand, output, used, rules: (await inner<any>("build.violations", {})).violations as string[] };
+		});
+		check(early.stand.level === 20 && early.stand.skills === "Level 11-42" && early.stand.monsterLife > 0, `at level 20 the build uses its set for that level (${early.stand.skills})`);
+		check(early.used < 60 && early.output.ArmyDPS > 0 && early.output.ArmyDPS < damage / 10, `at level 20 it has ${early.used} passives and ${Math.round(early.output.ArmyDPS)} Army DPS`);
+		check(!early.rules.some((text) => /gem level|passives need character level (2[3-9]|[3-9])/.test(text)), "and no gem or passive that comes later");
+		const file = JSON.parse(guide.file);
+		const tree = await call("tree.state");
+		check(file.passives.length === tree.allocated.length || file.passives.length === tree.allocated.length - 2, `${file.passives.length} passives of ${tree.allocated.length} are in the guide`);
+		const ids = file.passives.map((entry: any) => entry.id);
+		check(new Set(ids).size === ids.length, "every passive is in it once");
+		check(ids.every((name: string) => /^[A-Za-z_]+\w*$/.test(name)) && file.passives.filter((entry: any) => /\d/.test(entry.id)).length > ids.length * 0.9, "the passives carry the ids of the game, not their names");
+		check(file.ascendancy === "Witch1", "the ascendancy carries the id of the game");
+		// Switching an attribute passive there and back (it once only took effect after reloading).
+		const choice = tree.allocated.find((entry: any) => entry.attr);
+		const attributes = async () => { const { Str, Dex, Int } = (await call("build.summary")).output; return [Str, Dex, Int].join("/"); };
+		const was = await attributes();
+		await call("tree.setAttribute", { nodeId: choice.id, attribute: "dex" });
+		const dexterous = await attributes();
+		await call("tree.setAttribute", { nodeId: choice.id, attribute: "str" });
+		const strong = await attributes();
+		await call("tree.setAttribute", { nodeId: choice.id, attribute: choice.attr });
+		check(dexterous !== was && strong !== dexterous && (await attributes()) === was, "an attribute passive can be switched back and forth");
+		check(file.skills.every((entry: any) => /^Metadata\/Items\/Gems?\//.test(entry.id) && entry.level_interval[0] <= entry.level_interval[1]), "skills have ids and levels");
+		const steps = guide.steps.filter((step: any) => step.kind === "passive");
+		check(steps.every((step: any, index: number) => step.step === index + 1 && (index === 0 || step.level >= steps[index - 1].level)), "the steps count up, and so do their levels");
+		// The game only marks passives inside their level range: at every level the way to the next target
+		// has to be among them, beyond what the character has taken already.
+		const shownFrom = file.passives.filter((entry: any) => !/^Ascendancy/.test(entry.id)).map((entry: any) => entry.level_interval[0] as number);
+		const lastLevel = steps[steps.length - 1].level as number;
+		const blind = Array.from({ length: lastLevel - 1 }, (_, index) => index + 1).filter((level) => shownFrom.filter((from: number) => from <= level).length <= steps.filter((step: any) => step.level <= level).length);
+		check(blind.length === 0, `the next passives are marked at every level${blind.length ? `, but not at ${blind.join(", ")}` : ""}`);
+		// Every passive must touch one that was taken before it.
+		const general = await sessions.shared<any>("tree.static", { version: tree.treeVersion });
+		const start = general.classes.find((entry: any) => entry.id === tree.classId)?.startNodeId;
+		const linked = new Map<number, number[]>();
+		for (const link of general.connectors) for (const [a, b] of [[link.a, link.b], [link.b, link.a]] as const) linked.set(a, [...(linked.get(a) ?? []), b]);
+		const taken = new Set<number>([start]);
+		const loose = steps.filter((step: any) => {
+			// The connections from the class itself are not drawn, so the first passive may stand alone.
+			const fits = taken.size === 1 || (linked.get(step.nodeId) ?? []).some((other) => taken.has(other));
+			taken.add(step.nodeId);
+			return !fits;
+		});
+		check(loose.length <= 1, `each passive is next to one that was taken before (${loose.length} are not)`);
+		check(guide.stretches >= 3 && guide.complete, `the guide has ${guide.stretches} stages of skills`);
+		const sets = await call("sets.get");
+		const first = sets.skills.sets[0];
+		await call("sets.use", { kind: "skills", id: first.id });
+		check((await call("skills.list")).groups.length > 0, "another skill set can be opened");
+		await call("sets.copy", { kind: "skills", title: "Copy" });
+		check((await call("sets.get")).skills.sets.length === sets.skills.sets.length + 1, "a set can be copied");
+		await call("sets.remove", { kind: "skills" });
+		await call("sets.use", { kind: "skills", id: sets.skills.active });
+		check(Math.abs((await call("build.summary")).output.ArmyDPS - damage) < 0.01, "back in the first set the numbers are the same");
+		await call("items.setNote", { slot: "Boots", note: "  A note\n" });
+		check((await call("items.list")).slots.find((slot: any) => slot.slot === "Boots").note === "A note", "an item slot keeps its note");
+		await sessions.remove(id);
+	});
+
+	// The order of the passives must not leave a caster without mana (engine/api/guide.lua).
+	await attempt("guide of a caster", async () => {
+		const xml = await readFile(join(config.repoRoot, "web", "presets", "raging-swarm-lich.xml"), "utf8");
+		const { id } = await sessions.create({ kind: "xml", xml, name: "selfcheck caster" });
+		const guide = await sessions.trial(id, (inner) => inner<any>("guide.make", { seconds: 30 }));
+		const level = (name: string) => guide.steps.find((step: any) => step.name === name && step.kind === "ascendancy")?.level ?? 0;
+		check(level("Soulless Form") > 0 && level("Soulless Form") < level("Necromantic Conduit"), "Soulless Form comes before Necromantic Conduit");
+		const file = JSON.parse(guide.file);
+		const wall = file.skills.find((entry: any) => entry.id.endsWith("SkillGemFlameWall"));
+		check(wall.additional_text.includes("Keep it at level 1"), "a gem that is kept low on purpose is said to stay low");
+		check(file.skills.find((entry: any) => entry.id.endsWith("SkillGemSkeletalArsonist")).additional_text.includes("Uncut Skill Gem") && file.skills.find((entry: any) => entry.id.endsWith("SkillGemRagingSpirits")).additional_text.includes("Uncut Spirit Gem"), "minions come from skill gems, buffs from spirit gems");
+		// Ravenous Swarm takes its Spirit in every weapon set, and without a word about it nobody finds out why nothing switches on.
+		const says = (gem: string) => file.skills.find((entry: any) => entry.id.endsWith(gem)).additional_text as string;
+		check(says("SkillGemRavenousSwarm").includes("in every weapon set") && says("SkillGemRagingSpirits").includes("with your sceptre") && says("SkillGemRagingSpirits").includes("Ravenous Swarm") && !says("SkillGemFlameWall").includes("weapon set"), "the guide explains which skills take Spirit in every weapon set");
+		await sessions.remove(id);
+	});
+
+	// Search texts that highlight useful items (engine/api/highlight.lua, src/highlight).
+	await attempt("search texts", async () => {
+		for (const [file, stage, expected] of [["vaal-guard-infernalist.xml", 4, "Level of all Minion Skills"], ["storm-ranger-campaign.xml", 1, "Lightning Damage"]] as const) {
+			const { id } = await sessions.create({ kind: "xml", xml: await readFile(join(config.repoRoot, "web", "presets", file), "utf8"), name: "selfcheck search" });
+			const before = (await sessions.exportXml(id)).xml;
+			// The first stage brings the lines to compare with, and must not change what the next one finds.
+			const facts = await sessions.trial(id, async (inner) => {
+				const first = await inner<HighlightFacts>("highlight.facts", { stage: 1, seconds: stage > 1 ? 1 : 40 });
+				return stage > 1 ? { ...(await inner<HighlightFacts>("highlight.facts", { stage, seconds: 40 })), lines: first.lines } : first;
+			});
+			check(steady((await sessions.exportXml(id)).xml) === steady(before), `${file}: measuring modifiers leaves the build untouched`);
+			check(facts.measured > 40 && facts.notes.length === 0, `${file}: ${facts.measured} modifiers are measured at one stage${facts.notes.length ? `: ${facts.notes.join(" ")}` : ""}`);
+			const searches = (await makeHighlights(facts)).stages[0]!.searches;
+			const of = (name: string) => searches.find((entry) => entry.id === name);
+			check(searches.length === 3 && searches.every((entry) => entry.text.length <= SEARCH_LIMIT), `${file}: three search texts, none too long for the box (${searches.map((entry) => entry.text.length).join(", ")})`);
+			check(of("power")?.finds.some((entry) => entry.text.includes(expected)) ?? false, `${file}: the modifier that matters most is looked for`);
+			check(facts.stages[0]!.modifiers.some((entry) => /^\+#% to Cold Resistance$/.test(entry.text) && (entry.least ?? 0) >= 25), `${file}: at high levels low rolls are not worth a look`);
+			const samples = new Map(facts.stages[0]!.modifiers.map((entry) => [entry.text, entry.sample]));
+			const [strong, safe] = [of("power")!, of("defence")!].map((entry) => entry.finds.map((find) => samples.get(find.text)!));
+			check(strong!.every((line) => lightsUp(of("power")!.text, [line])) && safe!.every((line) => lightsUp(of("defence")!.text, [line])), `${file}: everything it promises to find lights up`);
+			const names = new Set([...of("power")!.finds, ...of("defence")!.finds].map((find) => find.text));
+			const wrong = facts.lines.filter((line) => !names.has(line.replace(/\d+(\.\d+)?/g, "#")) && lightsUp(of("power")!.text, [line]));
+			check(wrong.length === 0, `${file}: nothing else lights up${wrong.length ? `, but: ${wrong.slice(0, 3).join("; ")}` : ""}`);
+			const [one, other] = [true, false].map((power) => samples.get(of("both")!.finds.find((find) => of("power")!.finds.some((entry) => entry.text === find.text) === power)!.text)!);
+			check(lightsUp(of("both")!.text, [one!, other!]) && !lightsUp(of("both")!.text, [one!]) && !lightsUp(of("both")!.text, [other!]), `${file}: the third text wants something of both kinds`);
+			await sessions.remove(id);
+		}
+	});
+
+	// The item filter (engine/api/filter.lua, src/filter). Items are sent through the finished file the
+	// way the game does it, and through the plain base filter for comparison.
+	await attempt("item filter", async () => {
+		const listed = await readFile(join(config.repoRoot, "web", "engine", "game_items.lua"), "utf8");
+		const open = async (folder: string, file: string) => {
+			const { id } = await sessions.create({ kind: "xml", xml: await readFile(join(config.repoRoot, "web", folder, file), "utf8"), name: "selfcheck filter" });
+			return { id, facts: (await sessions.call<any>(id, "filter.facts", {})).result };
+		};
+		const lich = await open("presets", "raging-swarm-lich.xml");
+		const before = (await sessions.exportXml(lich.id)).xml;
+		await sessions.call(lich.id, "filter.facts", {});
+		check((await sessions.exportXml(lich.id)).xml === before, "reading what a filter needs leaves the build untouched");
+		check(lich.facts.stages.length === 4 && lich.facts.notes.length === 0, `the filter follows ${lich.facts.stages.length} stages of gear${lich.facts.notes.length ? `: ${lich.facts.notes.join(" ")}` : ""}`);
+
+		const PINK = "255 120 190";
+		const pink = (verdict: any) => verdict.shown && verdict.look.SetBorderColor?.join(" ") === PINK;
+		const made = await makeFilter(lich.facts, { name: "Self: check?", strictness: 2, others: "small" });
+		const filter = parseFilter(made.file);
+		check(made.fileName === "Self- check-.filter", "the filter has a name Windows accepts");
+		check(filter.problems.length === 0 && !/[^\S\n\t ]/.test(made.file), "the filter is written correctly");
+		check(made.file.includes("Permission is hereby granted"), "the licence of the base filter is in the file");
+		const tiara = { Class: "Helmets", BaseType: "Ancestral Tiara", BaseEnergyShield: 100, DropLevel: 80, ItemLevel: 81, AreaLevel: 80 };
+		const sceptre = { Class: "Sceptres", BaseType: "Ochre Sceptre", DropLevel: 21, ItemLevel: 23, AreaLevel: 23 };
+		const bow = { Class: "Bows", BaseType: "Crude Bow", DropLevel: 1, ItemLevel: 23, AreaLevel: 23 };
+		check(pink(judge(filter, { ...tiara, Rarity: "Rare", UnidentifiedItemTier: 4 })) && judge(filter, { ...tiara, Rarity: "Rare", UnidentifiedItemTier: 4 }).look.PlayAlertSound, "a high-tier rare for the build rings the bell");
+		check(judge(filter, { ...tiara, Rarity: "Normal" }).shown && judge(filter, { ...tiara, Rarity: "Rare" }).shown, "bases of the build are shown in maps");
+		check(pink(judge(filter, { ...sceptre, Rarity: "Rare" })) && !pink(judge(filter, { ...sceptre, Rarity: "Rare", AreaLevel: 60, ItemLevel: 60 })), "a rare weapon is marked as long as it fits the area");
+		check(!pink(judge(filter, { ...bow, Rarity: "Rare" })) && judge(filter, { ...bow, Rarity: "Rare" }).shown, "a rare weapon for other builds is there, but not marked");
+		const hiding = parseFilter((await makeFilter(lich.facts, { name: "x", strictness: 2, others: "hide" })).file);
+		check(!judge(hiding, { ...bow, Rarity: "Magic" }).shown && judge(hiding, { ...bow, Rarity: "Magic", Quality: 12 }).shown && judge(hiding, { ...bow, Rarity: "Rare" }).shown, "hiding gear for other builds leaves rares and items with quality");
+
+		// Seen in the first act: plain weapons no witch would touch lay there at full size.
+		for (const [Class, BaseType] of [["Talismans", "Changeling Talisman"], ["Two Hand Swords", "Corroded Longsword"]]) {
+			check([1, 2, 4, 30].every((AreaLevel) => !judge(hiding, { Class: Class!, BaseType: BaseType!, Rarity: "Normal", AreaLevel, ItemLevel: AreaLevel }).shown), `${BaseType} is hidden from the first area on`);
+		}
+		check(judge(hiding, { Class: "Sceptres", BaseType: "Rattling Sceptre", Rarity: "Normal", AreaLevel: 2, ItemLevel: 2 }).shown, "the first sceptre is not");
+		const iron = { Class: "Helmets", BaseType: "Soldier Greathelm", BaseArmour: 80, DropLevel: 12 };
+		check(judge(hiding, { ...iron, Rarity: "Rare", AreaLevel: 14, ItemLevel: 14 }).look.SetFontSize?.[0] === "26", "rare armour for other builds is there, but small");
+		check(!judge(hiding, { Class: "Rings", BaseType: "Emerald Ring", Rarity: "Normal", DropLevel: 26, AreaLevel: 40, ItemLevel: 40 }).shown && judge(hiding, { Class: "Rings", BaseType: "Emerald Ring", Rarity: "Magic", DropLevel: 26, AreaLevel: 40, ItemLevel: 40 }).shown, "plain jewellery the build does not use is hidden, magic jewellery is not");
+		for (const strictness of [0, 2, 4, 6]) {
+			const first = parseFilter((await makeFilter(lich.facts, { name: "x", strictness, others: "hide" })).file);
+			const ring = judge(first, { Class: "Rings", BaseType: "Iron Ring", Rarity: "Normal", AreaLevel: 12, ItemLevel: 12 });
+			check(ring.shown && !ring.look.PlayAlertSound, `${STRICTNESS[strictness]}: plain jewellery the build uses is shown, without a sound`);
+		}
+		// A character that reaches maps cannot wear the last bases yet, and the strict base filters hide the rest.
+		const veryStrict = parseFilter((await makeFilter(lich.facts, { name: "x", strictness: 4, others: "hide" })).file);
+		check(pink(judge(veryStrict, { Class: "Helmets", BaseType: "Skycrown Tiara", BaseEnergyShield: 80, DropLevel: 65, Rarity: "Rare", UnidentifiedItemTier: 1, AreaLevel: 66, ItemLevel: 66 })), "gear that can be worn in the first maps is marked, even in a strict filter");
+
+		// Currency must never be hidden before maps, whatever the base filter does with it.
+		for (const strictness of [2, 4, 6]) {
+			const plain = parseFilter((await baseFilter(strictness)).text);
+			const strict = parseFilter((await makeFilter(lich.facts, { name: "x", strictness, others: "hide" })).file);
+			const missing = new Set<string>();
+			for (const Class of ["Stackable Currency", "Augment", "Omen", "Skill Gems", "Support Gems"]) {
+				const names = plain.blocks.filter((block) => block.conditions.some((condition) => condition.key === "Class" && condition.values.includes(Class))).flatMap((block) => block.conditions.filter((condition) => condition.key === "BaseType" && condition.operator === "==").flatMap((condition) => condition.values));
+				for (const BaseType of new Set(names)) for (const AreaLevel of [1, 8, 27, 45, 64]) if (!judge(strict, { Class, BaseType, AreaLevel, ItemLevel: AreaLevel, StackSize: 1 }).shown) missing.add(BaseType);
+			}
+			for (const BaseType of ["Gold", "Uncut Skill Gem", "Uncut Spirit Gem", "Uncut Support Gem"]) for (const StackSize of [1, 99, 300, 5000]) for (const AreaLevel of [1, 27, 64]) if (!judge(strict, { Class: "", BaseType, AreaLevel, ItemLevel: AreaLevel, StackSize, GemLevel: 5 }).shown) missing.add(BaseType);
+			for (const BaseType of ["Heavy Belt", "Sapphire Ring", "Ruby", "Silk Robe", "Crude Bow"]) for (const AreaLevel of [5, 30, 64]) if (!judge(strict, { Class: "", BaseType, Rarity: "Unique", AreaLevel, ItemLevel: AreaLevel }).shown) missing.add(`unique ${BaseType}`);
+			if (!judge(strict, { Class: "Waystones", BaseType: "Waystone (Tier 1)", WaystoneTier: 1, AreaLevel: 64, ItemLevel: 64 }).shown) missing.add("the first waystones");
+			check(missing.size === 0, `${STRICTNESS[strictness]}: hidden before maps: ${[...missing].slice(0, 5).join(", ")}`);
+		}
+
+		const onOwn = await makeFilter(lich.facts, { name: "x", strictness: 2, others: "hide", own: "Mine.filter" });
+		const alone = parseFilter(onOwn.file);
+		check(alone.imports[0] === "Mine.filter" && alone.blocks.every((block) => block.show) && !alone.problems.length, "on top of an own filter nothing is hidden");
+
+		// Whatever the base filter shows or rings the bell for, ours does too.
+		const bases: { BaseType: string; Class: string; DropLevel: number; BaseArmour: number; BaseEvasion: number; BaseEnergyShield: number }[] = [];
+		for (const [type, Class] of [["Helmet", "Helmets"], ["Bow", "Bows"], ["Sceptre", "Sceptres"], ["Ring", "Rings"], ["Amulet", "Amulets"], ["Charm", "Charms"], ["Body Armour", "Body Armours"]]) {
+			for (const base of (await sessions.call<any>(lich.id, "items.searchBases", { type, limit: 200 })).result.bases) {
+				bases.push({ BaseType: base.name, Class: Class!, DropLevel: base.levelReq ?? 1, BaseArmour: base.armour ?? 0, BaseEvasion: base.evasion ?? 0, BaseEnergyShield: base.energyShield ?? 0 });
+			}
+		}
+		const warrior = await open(join("tests", "fixtures"), "warrior-warbringer.xml");
+		for (const { facts, what } of [{ facts: lich.facts, what: "lich" }, { facts: warrior.facts, what: "warrior" }]) {
+			for (const strictness of [0, 2, 5]) {
+				const plain = parseFilter((await baseFilter(strictness)).text);
+				const ours = parseFilter((await makeFilter(facts, { name: "x", strictness, others: "small" })).file);
+				const lost: string[] = [];
+				for (const base of bases) {
+					for (const AreaLevel of [8, 40, 68, 81]) {
+						if (base.DropLevel > AreaLevel) continue;
+						for (const Rarity of ["Normal", "Magic", "Rare", "Unique"] as const) {
+							for (const UnidentifiedItemTier of AreaLevel > 64 && (Rarity === "Magic" || Rarity === "Rare") ? [1, 2, 3, 5] : [0]) {
+								const item = { ...base, AreaLevel, ItemLevel: AreaLevel, Rarity, UnidentifiedItemTier };
+								const [was, is] = [judge(plain, item), judge(ours, item)];
+								if ((was.shown && !is.shown) || (was.look.PlayAlertSound && !is.look.PlayAlertSound)) lost.push(`${Rarity} ${base.BaseType} in area ${AreaLevel}`);
+							}
+						}
+					}
+				}
+				check(lost.length === 0, `${what}, ${STRICTNESS[strictness]}: ${lost.length} items are worse off than with the base filter${lost.length ? `, such as ${lost.slice(0, 3).join(", ")}` : ""}`);
+			}
+		}
+		const marked = await makeFilter(warrior.facts, { name: "x", strictness: 2, others: "small" });
+		const warriors = parseFilter(marked.file);
+		check(pink(judge(warriors, { Class: "Support Gems", BaseType: "Kaom's Madness", AreaLevel: 70 })), "a lineage support of the build is marked");
+		check(pink(judge(warriors, { Class: "Tower Shields", BaseType: "Heraldric Tower Shield", Rarity: "Unique", AreaLevel: 40 })), "the base of a unique of the build is marked");
+		check(pink(judge(warriors, { Class: "Augment", BaseType: "Greater Iron Rune", AreaLevel: 70 })), "a rune of the build is marked");
+		const strictWarrior = parseFilter((await makeFilter(warrior.facts, { name: "x", strictness: 4, others: "hide" })).file);
+		check(pink(judge(strictWarrior, { Class: "Charms", BaseType: "Thawing Charm", Rarity: "Magic", AreaLevel: 30, ItemLevel: 30 })), "a charm of the build is marked on the way, even in a strict filter");
+
+		// A name the game does not know keeps the whole filter from loading.
+		const start = warriors.blocks.length - parseFilter((await baseFilter(2)).text).blocks.length;
+		const known = new Set(parseFilter((await baseFilter(0)).text).blocks.flatMap((block) => block.conditions.flatMap((condition) => condition.values)));
+		const strange = warriors.blocks.slice(0, start).flatMap((block) => block.conditions.filter((condition) => condition.key === "BaseType").flatMap((condition) => condition.values)).filter((name) => !known.has(name) && !listed.includes(`"${name}"`));
+		if (strange.length) notes.push(`the item filter names things that are in no list of the game's items: ${[...new Set(strange)].join(", ")}; run web/scripts/filter-data.py`);
+		await sessions.remove(lich.id);
+		await sessions.remove(warrior.id);
+	});
+
+	// Two skills used in turn (engine/api/combos.lua). Both pairs are recognised by the game data, so
+	// an update that changes the data in a way the model does not expect shows up here.
+	await attempt("skill combos", async () => {
+		const info = await sessions.shared<any>("sys.info", {});
+		const ranger = info.classes.find((entry: any) => entry.name === "Ranger") ?? info.classes[0];
+		const created = await sessions.create({ kind: "new", classId: ranger.id, level: 60, name: "selfcheck combos" });
+		const id = created.id;
+		const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(id, method, params)).result;
+		const bows = await call("items.searchBases", { type: "Bow", maxLevel: 40, limit: 1 });
+		await call("items.add", { text: `Rarity: NORMAL\n${bows.bases[0].name}` });
+		for (const name of ["Lightning Arrow", "Lightning Rod", "Gas Arrow", "Detonating Arrow"]) await call("skills.addGroup", { gems: [{ name, level: 10 }] });
+		const alone = (await call("skills.compare")).skills;
+		const before = (await sessions.exportXml(id)).xml;
+		const { combos } = await call("combos.get");
+		for (const [trigger, planter] of [["Lightning Arrow", "Lightning Rod"], ["Detonating Arrow", "Gas Arrow"]] as const) {
+			const combo = combos.find((entry: any) => entry.trigger === trigger && entry.planter === planter);
+			// Losing a pair only hides our additional value, so it must not hold back an engine update.
+			if (!combo) {
+				notes.push(`${trigger} with ${planter} is no longer recognised: look at engine/api/combos.lua`);
+				continue;
+			}
+			for (const [name, value] of [[trigger, combo.alone.trigger], [planter, combo.alone.planter]] as const) {
+				const own = alone.find((entry: any) => entry.skill === name)?.totalDPS ?? 0;
+				check(own > 0 && Math.abs(own - value) < 0.01, `${name} alone is rated exactly as by the calculator`);
+			}
+			check(Math.abs(combo.parts.reduce((sum: number, part: any) => sum + part.dps, 0) - combo.dps) < 0.01, `the parts of ${combo.title} add up`);
+			check(combo.assumptions.length > 0 && combo.variants.length > 0, `${combo.title} names its assumptions`);
+		}
+		check((await sessions.exportXml(id)).xml === before, "calculating combos leaves the build untouched");
+		const main = await call("skills.setMain", { group: (await call("skills.list")).groups.find((group: any) => group.gems[0]?.name === "Lightning Rod").index });
+		if (combos.some((entry: any) => entry.planter === "Lightning Rod")) check((main.summary ?? main).output.ComboDPS > 0, "the combo is on the character sheet of its main skill");
+		await sessions.remove(id);
+	});
+}
+
+const started = Date.now();
+try {
+	await sessions.start();
+	await checkVariant();
+	await checkNewBuild();
+	const files = (await readdir(fixtureDir).catch(() => [] as string[])).filter((file) => file.endsWith(".xml")).sort();
+	check(files.length > 0, `fixtures found in ${fixtureDir}`);
+	for (const file of files) {
+		await attempt(file, async () => checkBuild(file.replace(/\.xml$/, ""), await readFile(join(fixtureDir, file), "utf8")));
+	}
+	// The builds that ship with the site have to open and to keep to the rules of the game. New game
+	// data can make one of them invalid; that is ours to correct and must not hold back the update.
+	const presetDir = join(config.repoRoot, "web", "presets");
+	for (const file of (await readdir(presetDir).catch(() => [] as string[])).filter((entry) => entry.endsWith(".xml")).sort()) {
+		await attempt(`ready-made build ${file}`, async () => {
+			const created = await sessions.create({ kind: "xml", xml: await readFile(join(presetDir, file), "utf8"), name: file });
+			check(num((created.summary as any).output.TotalEHP), `ready-made build ${file} opens`);
+			const { violations } = (await sessions.call<any>(created.id, "build.violations", {})).result;
+			for (const violation of violations) notes.push(`ready-made build ${file} is against the rules: ${violation}`);
+			// That only looks at the skill set that is open. Supports that no gem gives any more hide in the other skill sets.
+			const gone = new Set<string>();
+			for (const set of (await sessions.call<any>(created.id, "sets.get", {})).result.skills.sets) {
+				await sessions.call(created.id, "sets.use", { kind: "skills", id: set.id });
+				for (const group of (await sessions.call<any>(created.id, "skills.list", {})).result.groups) {
+					for (const gem of group.gems) if (gem.cannotBeCut) gone.add(`${gem.name} (skill set ${set.title})`);
+				}
+			}
+			for (const gem of gone) notes.push(`ready-made build ${file} uses a support that no uncut gem gives: ${gem}`);
+			await sessions.remove(created.id);
+		});
+	}
+} catch (error) {
+	failures.push(`self-check aborted: ${error instanceof Error ? error.message : String(error)}`);
+} finally {
+	sessions.shutdown();
+}
+
+const report = { ok: failures.length === 0, engine: sessions.engineVersion, checks, failures, notes, seconds: Math.round((Date.now() - started) / 100) / 10 };
+console.log(JSON.stringify(report, null, 2));
+process.exit(report.ok ? 0 : 1);

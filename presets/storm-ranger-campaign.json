@@ -1,0 +1,9 @@
+{
+  "name": "Storm Ranger - campaign to endgame",
+  "summary": "Ranger (Deadeye). Lightning Arrow sets off Lightning Rod arrows, both from level 1, no respec. Checked at level 15, 45 and 90. At 90 with Mid gear: 258k Combo DPS (a model, see the notes), 13.3k effective hit pool, capped elemental resistances.",
+  "className": "Ranger",
+  "ascendancy": "Deadeye",
+  "level": 90,
+  "mainSkill": "Lightning Arrow",
+  "gear": "Mid"
+}

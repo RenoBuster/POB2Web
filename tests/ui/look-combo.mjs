@@ -1,0 +1,30 @@
+// Opens a build with a skill pair that can be modelled and checks the Combo DPS row and its dialog.
+import { readFileSync } from "node:fs";
+import { open, BASE } from "./browser.mjs";
+const { browser, page, problems, shot, sleep, clickText } = await open();
+await page.goto(BASE, { waitUntil: "networkidle0" });
+await page.evaluate((text) => {
+	const area = document.querySelector("textarea");
+	Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(area, text);
+	area.dispatchEvent(new Event("input", { bubbles: true }));
+}, readFileSync(process.argv[2], "utf8"));
+await clickText("Import", "button.primary");
+await page.waitForSelector(".combo-value", { timeout: 30000 });
+await sleep(1500);
+console.log(await shot("40-combo-sheet"));
+await page.click(".combo-value");
+await page.waitForSelector(".combo-card", { timeout: 15000 });
+await sleep(400);
+console.log(await shot("41-combo-dialog"));
+await page.click(".combo-card summary");
+await page.evaluate(() => document.querySelector(".dialog.combo").scrollTo(0, 99999));
+await sleep(300);
+console.log(await shot("42-combo-details"));
+await page.keyboard.press("Escape");
+await sleep(300);
+console.log("dialog closed:", (await page.$(".dialog.combo")) === null, "| combo value:", await page.$eval(".combo-value", (e) => e.textContent));
+await page.evaluate(() => { const s = document.querySelector("#main-skill"); const o = [...s.options].find((x) => !/Lightning (Arrow|Rod)/.test(x.textContent)); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, o.value); s.dispatchEvent(new Event("change", { bubbles: true })); });
+await sleep(2000);
+console.log("row hidden for another main skill:", (await page.$(".combo-value")) === null);
+console.log("problems:", problems);
+await browser.close();

@@ -1,0 +1,9 @@
+{
+  "name": "Wyvern Shaman - Oil Barrage",
+  "summary": "Druid (Shaman), level 90. Shapeshift attack build around one talisman, all gear graded Mid. 152k Hit DPS against a pinnacle boss, 11.3k effective hit pool, capped resistances.",
+  "className": "Druid",
+  "ascendancy": "Shaman",
+  "level": 90,
+  "mainSkill": "Oil Barrage",
+  "gear": "Mid"
+}

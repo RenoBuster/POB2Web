@@ -1,0 +1,61 @@
+# Facts about the game that its data does not tell
+
+Path of Exile 2 at patch 1.0 (December 2026). Everything that can be read from the data files is left out; ask the engine for that. "Seen in the game" was tried by a player, "guides" was read in several player guides and not tried by us, "open" is an assumption that a number here rests on.
+
+Add to this list when you learn something, with the date. Correct it when a patch changes it.
+
+## The build planner in the game (`.build` files)
+
+| Fact | How we know |
+|---|---|
+| Passives outside their `level_interval` are hidden. The active ones get turquoise rings and lines between them. | Seen in the game, 14 Dec 2026 |
+| With a range per single point there is nothing to see. A whole stretch of the way has to become active at once. | Seen in the game, 14 Dec 2026 |
+| A passive has the fields `id`, `level_interval`, `weapon_set` and `additional_text`, nothing else. Which attribute to choose can only be said in the text. | Official description of the format |
+| Meta gems are not shown. Skills that an ascendancy grants are not cut from gems, so what to socket into them is said at the passive. | Official description, and our decision |
+| How long a note may be before it becomes hard to read. | Open |
+
+## Spirit and skills
+
+| Fact | How we know |
+|---|---|
+| Some skills (`ReserveInAllSets`: Ravenous Swarm, Convalescence, Blink and others) take their Spirit in every weapon set. A sceptre gives its Spirit only in the set it is in. A second buff then does not switch on although there seems to be enough. Tick the others only for the set with the sceptre. | Seen in the game, 15 Dec 2026 |
+| The first two Skeletal Warriors of a sceptre are free, each further one costs Spirit. | Data, and guides |
+| Minions and Bind Spectre are cut from Uncut Skill Gems, buffs such as Raging Spirits from Uncut Spirit Gems. The first of those is level 4, for character level 10. | poe2db, guides |
+| Support gems of tier 1 to 5 drop from item level 1, 16, 33, 45 and 55. Ascendancy points come with trials of area level 22, 38, 60 and 80. | poe2db |
+| Each support of one colour needs 5 of its attribute, added up over all of them. | Data |
+| How often a Demon Magus casts. He makes the player pay half the mana. | Open |
+
+## Minions
+
+| Fact | How we know |
+|---|---|
+| Raging Spirits only come when the player casts a fire spell. Flame Wall brings two per cast at any gem level. Elemental Weakness brings one, two with Spell Cascade. Ten at most. | Guides |
+| Last Gasp on Raging Spirits protects them from a deadly hit. It does not make them live longer otherwise. | One player's statement, 2025 |
+| Vaal Guards that throw grenades live in the Library of Kamasa and in Utzaal (Act 3) and in maps. Three different monsters have this name. | Data, and guides |
+| All three grenades of a throw hit the target. | Open. The notes give the number for one of three as well. |
+| Each Skeletal Sniper has its own cooldown for its command. | Open. Without it the Grave Commander does less than half. |
+| Unholy Might from Necromantic Conduit only reaches allies in the Presence (4 metres at first) and stops at Low Mana (35%). | Data, and guides |
+| Danse Macabre needs a second Skeleton, otherwise Pain Offering does nothing. | Data |
+
+## The search box of stash and vendors
+
+| Fact | How we know |
+|---|---|
+| `"a\|b"` finds either, `"a" "b"` needs both, `"!a"` excludes. Upper and lower case do not matter. `^`, `$`, `\d`, `.+` and `[3-9]` work. | Guides, Dec 2026 |
+| At most 250 characters. An older guide says 50. | Guides, Dec 2026. Open |
+| Whether items in the inventory light up as well. | Open |
+
+## Item filters
+
+| Fact | How we know |
+|---|---|
+| The first block that matches an item decides. | Official description |
+| A name the game does not know can keep the whole filter from loading. | Official description, and guides |
+| Unidentified items only show base, item level and tier. | Official description |
+
+## What players did
+
+A snapshot of poe.ninja from 13 and 14 December 2026, to judge a build by. It ages quickly.
+
+- Of 2,258 characters with Vaal Guards 90% were Infernalists and 3% Liches. 71% had Raging Spirits, 71% Ravenous Swarm.
+- 23 strong Infernalists: their Vaal Guards survived an elemental hit of 7,300 to 37,100, half of them 14,000 or more. 22 had Loyal Hellhound, 22 Vassal of K'Tash, 21 a Skeletal Cleric, and all of them passives for the life or resistances of their minions.

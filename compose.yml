@@ -1,0 +1,34 @@
+# Path of Building 2 - web version.
+#   docker compose -f web/compose.yml up -d --build
+#
+# Settings (environment or a .env file next to this file):
+#   POB_PORT           port on the host (default 8092)
+#   POB_MAX_WORKERS    builds held in memory at once, each needs roughly 300 MB (default 6)
+#   POB_UPSTREAM_DIR   checkout of PathOfBuilding-PoE2 to build from (default: this repository)
+#   POB_STATE_DIR      folder where the update task writes its status (default ./state)
+name: pob2-web
+services:
+  pob2-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        upstream: ${POB_UPSTREAM_DIR:-..}
+    image: pob2-web:${POB_IMAGE_TAG:-latest}
+    container_name: pob2-web
+    restart: unless-stopped
+    ports:
+      - "${POB_PORT:-8092}:8092"
+    environment:
+      POB_MAX_WORKERS: "${POB_MAX_WORKERS:-6}"
+      POB_IDLE_MINUTES: "${POB_IDLE_MINUTES:-20}"
+      POB_AI_ALLOW_PRIVATE: "${POB_AI_ALLOW_PRIVATE:-true}"
+      POB_FILTER_UPDATES: "${POB_FILTER_UPDATES:-true}"
+    volumes:
+      - pob2-data:/data
+      - ${POB_STATE_DIR:-./state}:/state:ro
+    security_opt:
+      - no-new-privileges:true
+    init: true
+volumes:
+  pob2-data:

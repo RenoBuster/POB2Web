@@ -1,0 +1,27 @@
+# Adds HTTPS with an automatic Let's Encrypt certificate (Caddy) in front of the web app.
+# Used automatically by scripts/update.sh when POB_DOMAIN is set in ~/pob2-web/settings.env.
+#   POB_DOMAIN=pob.example.org docker compose -f web/compose.yml -f web/compose.https.yml up -d
+#
+# Needs: the domain pointing to this host, and ports 80 and 443 reachable from the internet.
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: pob2-caddy
+    restart: unless-stopped
+    depends_on:
+      - pob2-web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      POB_DOMAIN: "${POB_DOMAIN:?Set POB_DOMAIN to the public domain name}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  caddy-data:
+  caddy-config:

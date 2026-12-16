@@ -1,0 +1,1713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build ascendClassName="Infernalist" characterLevelAutoMode="false" className="Witch" level="90" mainSocketGroup="1" targetVersion="0_1" viewMode="TREE">
+		<Spectre id="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving"/>
+		<PlayerStat stat="ActiveMinionLimit" value="0"/>
+		<PlayerStat stat="AverageHit" value="0"/>
+		<PlayerStat stat="AverageBurstDamage" value="0"/>
+		<PlayerStat stat="Speed" value="0.94117647058824"/>
+		<PlayerStat stat="CritMultiplier" value="2"/>
+		<PlayerStat stat="HitChance" value="100"/>
+		<PlayerStat stat="TotalDPS" value="0"/>
+		<PlayerStat stat="TotalDot" value="0"/>
+		<PlayerStat stat="WithBleedDPS" value="0"/>
+		<PlayerStat stat="WithIgniteDPS" value="0"/>
+		<PlayerStat stat="WithPoisonDPS" value="0"/>
+		<PlayerStat stat="TotalDotDPS" value="0"/>
+		<PlayerStat stat="CullingDPS" value="0"/>
+		<PlayerStat stat="ReservationDPS" value="0"/>
+		<PlayerStat stat="CombinedDPS" value="0"/>
+		<PlayerStat stat="ManaCost" value="0"/>
+		<PlayerStat stat="ManaPercentCost" value="0"/>
+		<PlayerStat stat="ManaPerSecondCost" value="0"/>
+		<PlayerStat stat="ManaPercentPerSecondCost" value="0"/>
+		<PlayerStat stat="LifeCost" value="0"/>
+		<PlayerStat stat="LifePercentCost" value="0"/>
+		<PlayerStat stat="LifePerSecondCost" value="0"/>
+		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
+		<PlayerStat stat="ESCost" value="0"/>
+		<PlayerStat stat="ESPercentCost" value="0"/>
+		<PlayerStat stat="ESPerSecondCost" value="0"/>
+		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
+		<PlayerStat stat="WardCost" value="0"/>
+		<PlayerStat stat="WardPercentCost" value="0"/>
+		<PlayerStat stat="WardPerSecondCost" value="0"/>
+		<PlayerStat stat="RageCost" value="0"/>
+		<PlayerStat stat="SoulCost" value="0"/>
+		<PlayerStat stat="Str" value="47"/>
+		<PlayerStat stat="ReqStr" value="45"/>
+		<PlayerStat stat="Dex" value="7"/>
+		<PlayerStat stat="ReqDex" value="5"/>
+		<PlayerStat stat="Int" value="167"/>
+		<PlayerStat stat="ReqInt" value="157"/>
+		<PlayerStat stat="Devotion" value="0"/>
+		<PlayerStat stat="Tribute" value="0"/>
+		<PlayerStat stat="TotalEHP" value="16957.336932888"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="9113"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="28977"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="28976"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="28977"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="10154"/>
+		<PlayerStat stat="Nightguard" value="0"/>
+		<PlayerStat stat="ReservedNightguard" value="0"/>
+		<PlayerStat stat="Spirit" value="412"/>
+		<PlayerStat stat="SpiritUnreserved" value="17"/>
+		<PlayerStat stat="SpiritUnreservedPercent" value="4.126213592233"/>
+		<PlayerStat stat="Life" value="1687"/>
+		<PlayerStat stat="Spec:LifeInc" value="11"/>
+		<PlayerStat stat="LifeUnreserved" value="1130"/>
+		<PlayerStat stat="LifeRecoverable" value="1130"/>
+		<PlayerStat stat="LifeUnreservedPercent" value="66.982809721399"/>
+		<PlayerStat stat="LifeRegenRecovery" value="0"/>
+		<PlayerStat stat="LifeLeechGainRate" value="0"/>
+		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
+		<PlayerStat stat="LifeLeechDuration" value="1"/>
+		<PlayerStat stat="Mana" value="688"/>
+		<PlayerStat stat="Spec:ManaInc" value="-10"/>
+		<PlayerStat stat="ManaUnreserved" value="688"/>
+		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
+		<PlayerStat stat="ManaRegenRecovery" value="41"/>
+		<PlayerStat stat="ManaLeechGainRate" value="0"/>
+		<PlayerStat stat="ManaLeechAmountTotal" value="0"/>
+		<PlayerStat stat="ManaLeechDuration" value="1"/>
+		<PlayerStat stat="EnergyShield" value="6885"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="6885"/>
+		<PlayerStat stat="Spec:EnergyShieldInc" value="331"/>
+		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechGainRate" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechAmountTotal" value="0"/>
+		<PlayerStat stat="EnergyShieldLeechDuration" value="1"/>
+		<PlayerStat stat="Ward" value="0"/>
+		<PlayerStat stat="WardRegenRecovery" value="0"/>
+		<PlayerStat stat="Rage" value="0"/>
+		<PlayerStat stat="RageRegenRecovery" value="0"/>
+		<PlayerStat stat="Evasion" value="7"/>
+		<PlayerStat stat="Spec:EvasionInc" value="0"/>
+		<PlayerStat stat="EvadeChance" value="0"/>
+		<PlayerStat stat="MeleeEvadeChance" value="0"/>
+		<PlayerStat stat="ProjectileEvadeChance" value="0"/>
+		<PlayerStat stat="SpellEvadeChance" value="0"/>
+		<PlayerStat stat="SpellProjectileEvadeChance" value="0"/>
+		<PlayerStat stat="DeflectionRating" value="0"/>
+		<PlayerStat stat="DeflectChance" value="0"/>
+		<PlayerStat stat="Armour" value="160"/>
+		<PlayerStat stat="Spec:ArmourInc" value="0"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="2"/>
+		<PlayerStat stat="EffectiveBlockChance" value="0"/>
+		<PlayerStat stat="EffectiveSpellBlockChance" value="0"/>
+		<PlayerStat stat="AttackDodgeChance" value="0"/>
+		<PlayerStat stat="SpellDodgeChance" value="0"/>
+		<PlayerStat stat="EffectiveSpellSuppressionChance" value="0"/>
+		<PlayerStat stat="FireResist" value="75"/>
+		<PlayerStat stat="FireResistOverCap" value="5"/>
+		<PlayerStat stat="ColdResist" value="75"/>
+		<PlayerStat stat="ColdResistOverCap" value="5"/>
+		<PlayerStat stat="LightningResist" value="75"/>
+		<PlayerStat stat="LightningResistOverCap" value="5"/>
+		<PlayerStat stat="ChaosResist" value="54"/>
+		<PlayerStat stat="ChaosResistOverCap" value="0"/>
+		<PlayerStat stat="EffectiveMovementSpeedMod" value="1.242"/>
+		<PlayerStat stat="PresenceRadiusMetres" value="4"/>
+		<PlayerStat stat="FullDPS" value="0"/>
+		<PlayerStat stat="FullDotDPS" value="0"/>
+		<PlayerStat stat="PowerCharges" value="0"/>
+		<PlayerStat stat="PowerChargesMax" value="3"/>
+		<PlayerStat stat="FrenzyCharges" value="0"/>
+		<PlayerStat stat="FrenzyChargesMax" value="3"/>
+		<PlayerStat stat="EnduranceCharges" value="0"/>
+		<PlayerStat stat="EnduranceChargesMax" value="3"/>
+		<PlayerStat stat="ActiveMinionLimit" value="0"/>
+		<MinionStat stat="AverageDamage" value="7167.4338725"/>
+		<MinionStat stat="Speed" value="0.81333333333333"/>
+		<MinionStat stat="Speed" value="0.81333333333333"/>
+		<MinionStat stat="TotalDPS" value="5829.5128829667"/>
+		<MinionStat stat="TotalDot" value="0"/>
+		<MinionStat stat="WithBleedDPS" value="5829.5128829667"/>
+		<MinionStat stat="WithIgniteDPS" value="5829.5128829667"/>
+		<MinionStat stat="WithPoisonDPS" value="5829.5128829667"/>
+		<MinionStat stat="TotalDotDPS" value="0"/>
+		<MinionStat stat="CullingDPS" value="0"/>
+		<MinionStat stat="ReservationDPS" value="0"/>
+		<MinionStat stat="CombinedDPS" value="5829.5128829667"/>
+		<MinionStat stat="Life" value="5934"/>
+		<MinionStat stat="LifeRegenRecovery" value="0"/>
+		<MinionStat stat="LifeLeechGainRate" value="0"/>
+		<MinionStat stat="EnergyShield" value="0"/>
+		<MinionStat stat="EnergyShieldRegenRecovery" value="0"/>
+		<MinionStat stat="EnergyShieldLeechGainRate" value="0"/>
+		<Buffs buffList="Rage" combatList="" curseList="Oil Grenade, Vulnerability"/>
+		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback="" socketFilterDistance="0"/>
+	</Build>
+	<Calcs>
+		<Input name="misc_buffMode" string="EFFECTIVE"/>
+		<Input name="skill_number" number="1"/>
+		<Section collapsed="false" id="SkillSelect" subsection="ViewSkillDetails"/>
+		<Section collapsed="false" id="HitDamage" subsection="SkillHitDamage"/>
+		<Section collapsed="false" id="Warcries" subsection="EmpoweredStats"/>
+		<Section collapsed="false" id="Dot" subsection="SkillDamageoverTime"/>
+		<Section collapsed="false" id="Speed" subsection="AttackCastRate"/>
+		<Section collapsed="false" id="Crit" subsection="Crits"/>
+		<Section collapsed="false" id="Impale" subsection="Impale"/>
+		<Section collapsed="false" id="SkillTypeStats" subsection="SkilltypespecificStats"/>
+		<Section collapsed="false" id="HitChance" subsection="Accuracy"/>
+		<Section collapsed="false" id="Bleed" subsection="Bleed"/>
+		<Section collapsed="false" id="Poison" subsection="Poison"/>
+		<Section collapsed="false" id="Ignite" subsection="Ignite"/>
+		<Section collapsed="false" id="Decay" subsection="Decay"/>
+		<Section collapsed="false" id="DecayDebuff" subsection="DecayDebuff"/>
+		<Section collapsed="false" id="LeechGain" subsection="LeechGainonHit"/>
+		<Section collapsed="false" id="EleAilments" subsection="NonDamagingAilments"/>
+		<Section collapsed="false" id="MiscEffects" subsection="OtherEffects"/>
+		<Section collapsed="false" id="Attributes" subsection="Attributes"/>
+		<Section collapsed="false" id="Life" subsection="Life"/>
+		<Section collapsed="false" id="Mana" subsection="Mana"/>
+		<Section collapsed="false" id="Spirit" subsection="Spirit"/>
+		<Section collapsed="false" id="EnergyShield" subsection="EnergyShield"/>
+		<Section collapsed="false" id="Ward" subsection="RunicWard"/>
+		<Section collapsed="false" id="Resist" subsection="Resists"/>
+		<Section collapsed="false" id="Armour" subsection="Armour"/>
+		<Section collapsed="false" id="Evasion" subsection="Evasion"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="DamageAvoidance"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="Block"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="Dodge"/>
+		<Section collapsed="false" id="DamageAvoidance" subsection="Deflection"/>
+		<Section collapsed="false" id="Flasks" subsection="Flasks"/>
+		<Section collapsed="true" id="Flasks" subsection="UtilityFlasks"/>
+		<Section collapsed="true" id="Flasks" subsection="LifeFlasks"/>
+		<Section collapsed="true" id="Flasks" subsection="ManaFlasks"/>
+		<Section collapsed="true" id="Flasks" subsection="Charms"/>
+		<Section collapsed="true" id="Rage" subsection="Rage"/>
+		<Section collapsed="true" id="Charges" subsection="Charges"/>
+		<Section collapsed="true" id="Charges" subsection="Endurance"/>
+		<Section collapsed="true" id="Charges" subsection="Frenzy"/>
+		<Section collapsed="true" id="Charges" subsection="Power"/>
+		<Section collapsed="false" id="MiscDefences" subsection="OtherDefences"/>
+		<Section collapsed="false" id="MiscDefences" subsection="StunDuration"/>
+		<Section collapsed="true" id="MiscDefences" subsection="OtherAvoidance"/>
+		<Section collapsed="true" id="MiscDefences" subsection="OtherAilmentDefences"/>
+		<Section collapsed="false" id="DamageTaken" subsection="DamageTaken"/>
+		<Section collapsed="false" id="DamageTaken" subsection="DamagingHits"/>
+		<Section collapsed="false" id="DamageTaken" subsection="EffectiveHealthPool"/>
+		<Section collapsed="false" id="DamageTaken" subsection="MaximumHitTaken"/>
+		<Section collapsed="true" id="DamageTaken" subsection="RecoupandHitTakenOverTime"/>
+		<Section collapsed="false" id="DamageTaken" subsection="DotsandBuildDegens"/>
+		<Section collapsed="true" id="DamageTaken" subsection="EnemyDegens"/>
+	</Calcs>
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Default">
+			<Placeholder name="ChillStacks" number="1"/>
+			<Placeholder name="ScorchStacks" number="1"/>
+			<Placeholder name="ShockStacks" number="1"/>
+			<Placeholder name="conditionCorruptingCryStages" number="10"/>
+			<Placeholder name="demonFormStacks" number="10"/>
+			<Placeholder name="enemyArmour" number="8063"/>
+			<Placeholder name="enemyChaosDamage" number="386"/>
+			<Placeholder name="enemyChaosResist" number="0"/>
+			<Placeholder name="enemyColdDamage" number="965"/>
+			<Placeholder name="enemyColdPen" number="3"/>
+			<Placeholder name="enemyColdResist" number="50"/>
+			<Placeholder name="enemyCritChance" number="5"/>
+			<Placeholder name="enemyCritDamage" number="30"/>
+			<Placeholder name="enemyCriticalWeaknessStacks" number="10"/>
+			<Placeholder name="enemyDamageRollRange" number="70"/>
+			<Placeholder name="enemyDistance" number="20"/>
+			<Placeholder name="enemyEvasion" number="1175"/>
+			<Placeholder name="enemyFireDamage" number="965"/>
+			<Placeholder name="enemyFirePen" number="3"/>
+			<Placeholder name="enemyFireResist" number="50"/>
+			<Placeholder name="enemyLevel" number="82"/>
+			<Placeholder name="enemyLightningDamage" number="965"/>
+			<Placeholder name="enemyLightningPen" number="3"/>
+			<Placeholder name="enemyLightningResist" number="50"/>
+			<Placeholder name="enemyPhysicalDamage" number="965"/>
+			<Placeholder name="enemySpeed" number="700"/>
+			<Placeholder name="monsterPower" number="20"/>
+			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
+			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierStunnedRecently" number="1"/>
+			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
+			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
+			<Placeholder name="sigilOfPowerStages" number="1"/>
+			<CustomModifierBlock enabled="true" title="Default">
+				
+			</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+	<Import exportParty="false" useGeneratedItemText="true"/>
+	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
+		<Item id="3">
+			Rarity: RARE
+Grave Crown
+Ancestral Tiara
+Energy Shield: 322
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent5
+Prefix: {range:0.5}LocalIncreasedEnergyShield6
+Prefix: None
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevel1
+Suffix: {range:0.5}ChaosResist4
+Suffix: None
+Item Level: 82
+Quality: 20
+LevelReq: 80
+Implicits: 0
+{tags:defences,energy_shield}{prefix}+45 to maximum Energy Shield
+{tags:defences,energy_shield}{prefix}74% increased Energy Shield
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:chaos_resistance,chaos,resistance}{suffix}+18% to Chaos Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="5">
+			Rarity: RARE
+Grave Grips
+Sirenscale Gloves
+Energy Shield: 194
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedEnergyShield5
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent5
+Prefix: None
+Suffix: {range:0.5}FireResist6
+Suffix: {range:0.5}ColdResist6
+Suffix: None
+Item Level: 82
+Quality: 20
+LevelReq: 80
+Implicits: 0
+{tags:defences,energy_shield}{prefix}+39 to maximum Energy Shield
+{tags:defences,energy_shield}{prefix}74% increased Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+33% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+33% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="6">
+			Rarity: RARE
+Grave Steps
+Sekhema Sandals
+Energy Shield: 173
+Crafted: true
+Prefix: {range:0.5}MovementVelocity4
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent5
+Prefix: None
+Suffix: {range:0.5}FireResist6
+Suffix: {range:0.5}LightningResist6
+Suffix: None
+Item Level: 82
+Quality: 20
+LevelReq: 80
+Implicits: 0
+{tags:speed}{prefix}25% increased Movement Speed
+{tags:defences,energy_shield}{prefix}74% increased Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+33% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+33% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="7">
+			Rarity: RARE
+Grave Charm
+Azure Amulet
+Crafted: true
+Prefix: {range:0.5}IncreasedSpirit3
+Prefix: {range:0.5}IncreasedEnergyShieldPercent5
+Prefix: None
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevel1
+Suffix: {range:0.5}AllResistances4
+Suffix: None
+Item Level: 82
+LevelReq: 43
+Implicits: 1
+{tags:resource,mana}{range:0.5}(20-30)% increased Mana Regeneration Rate
+{tags:defences,energy_shield}{prefix}36% increased maximum Energy Shield
+{prefix}+40 to Spirit
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}{suffix}+13% to all Elemental Resistances
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="11">
+			Rarity: RARE
+Gravecall
+Hallowed Sceptre
+Spirit: 153
+Crafted: true
+Prefix: {range:0.5}None
+Prefix: {range:0.5}LocalIncreasedSpiritPercent6
+Prefix: None
+Suffix: {range:0.5}NearbyAlliesCriticalStrikeChance4
+Suffix: {range:0.5}NearbyAlliesCriticalMultiplier4
+Suffix: None
+Item Level: 82
+Quality: 20
+LevelReq: 61
+Implicits: 1
+{range:0.5}Grants Skill: Level (1-20) Skeletal Warrior Minion
+{prefix}53% increased Spirit
+{tags:critical}{suffix}Allies in your Presence have 27% increased Critical Hit Chance
+{tags:damage,critical}{suffix}Allies in your Presence have 27% increased Critical Damage Bonus
+{tags:minion,gem}{prefix}+2 to Level of all Minion Skills
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="12">
+			Rarity: RARE
+Grave Lantern
+Tasalian Focus
+Energy Shield: 330
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedEnergyShield8
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent5
+Prefix: None
+Suffix: {range:0.5}ChaosResist4
+Suffix: {range:0.5}ColdResist6
+Suffix: None
+Item Level: 82
+Quality: 20
+LevelReq: 80
+Implicits: 0
+{tags:defences,energy_shield}{prefix}+67 to maximum Energy Shield
+{tags:defences,energy_shield}{prefix}74% increased Energy Shield
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+33% to Cold Resistance
+{tags:chaos_resistance,chaos,resistance}{suffix}+18% to Chaos Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="13">
+			Rarity: RARE
+Grave Robe
+Feathered Raiment
+Energy Shield: 341
+Crafted: true
+Prefix: {range:0.5}IncreasedSpirit6
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent6
+Prefix: None
+Suffix: {range:0.5}LightningResist6
+Suffix: {range:0.5}ChaosResist4
+Suffix: None
+Item Level: 82
+Quality: 20
+LevelReq: 80
+Implicits: 1
+{tags:resource,life,mana}{range:0.5}(5-10)% of Damage is taken from Mana before Life
+{tags:defences,energy_shield}{prefix}86% increased Energy Shield
+{prefix}+52 to Spirit
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+33% to Lightning Resistance
+{tags:chaos_resistance,chaos,resistance}{suffix}+18% to Chaos Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="15">
+			Rarity: RARE
+Grave Band
+Prismatic Ring
+Crafted: true
+Prefix: {range:0.5}MinionDamage6
+Prefix: {range:0.5}IncreasedLife6
+Prefix: None
+Suffix: {range:0.5}LightningResist6
+Suffix: {range:0.5}MinionCriticalStrikeChanceRing4
+Suffix: None
+Item Level: 82
+LevelReq: 52
+Implicits: 1
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}{range:0.5}+(7-10)% to all Elemental Resistances
+{tags:resource,life}{prefix}+90 to maximum Life
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+33% to Lightning Resistance
+{tags:minion_damage,damage,minion}{prefix}Minions deal 23% increased Damage
+{tags:minion,critical}{suffix}Minions have 33% increased Critical Hit Chance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="16">
+			Rarity: RARE
+Grave Belt
+Plate Belt
+Charm Slots: 2
+Crafted: true
+Prefix: {range:0.5}IncreasedLife8
+Prefix: {range:0.5}IncreasedEnergyShield8
+Prefix: None
+Suffix: {range:0.5}MinionGemLevelBelt1
+Suffix: {range:0.5}FireResist6
+Suffix: None
+Item Level: 82
+LevelReq: 52
+Implicits: 2
+{tags:defences,armour}{range:0.5}+(140-180) to Armour
+{tags:charm}{range:0.5}Has (1-3) Charm Slot
+{tags:defences,energy_shield}{prefix}+66 to maximum Energy Shield
+{tags:resource,life}{prefix}+130 to maximum Life
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+33% to Fire Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="17">
+			Rarity: RARE
+Grave Loop
+Prismatic Ring
+Crafted: true
+Prefix: {range:0.5}MinionDamage6
+Prefix: {range:0.5}IncreasedLife6
+Prefix: None
+Suffix: {range:0.5}ColdResist6
+Suffix: {range:0.5}MinionCriticalStrikeChanceRing4
+Suffix: None
+Item Level: 82
+LevelReq: 52
+Implicits: 1
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}{range:0.5}+(7-10)% to all Elemental Resistances
+{tags:resource,life}{prefix}+90 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+33% to Cold Resistance
+{tags:minion_damage,damage,minion}{prefix}Minions deal 23% increased Damage
+{tags:minion,critical}{suffix}Minions have 33% increased Critical Hit Chance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="41">
+			Rarity: RARE
+Grave Novice
+Rattling Sceptre
+Spirit: 123
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedSpiritPercent1
+Prefix: {range:0.5}NearbyAlliesAllDamage1
+Prefix: None
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevelWeapon1
+Suffix: {range:0.5}ManaRegeneration1
+Suffix: None
+Item Level: 8
+Quality: 0
+LevelReq: 1
+Implicits: 1
+{range:0.5}Grants Skill: Level (1-20) Skeletal Warrior Minion
+{prefix}23% increased Spirit
+{tags:damage}{prefix}Allies in your Presence deal 30% increased Damage
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:resource,mana}{suffix}15% increased Mana Regeneration Rate
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="42">
+			Rarity: RARE
+Grave Novice
+Woven Focus
+Energy Shield: 35
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent1
+Prefix: {range:0.5}LocalIncreasedEnergyShield1
+Prefix: None
+Suffix: {range:0.5}FireResist1
+Suffix: {range:0.5}LightningResist1
+Suffix: None
+Item Level: 8
+Quality: 0
+LevelReq: 6
+Implicits: 0
+{tags:defences,energy_shield}{prefix}+14 to maximum Energy Shield
+{tags:defences,energy_shield}{prefix}21% increased Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+8% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="43">
+			Rarity: RARE
+Grave Novice
+Twig Circlet
+Energy Shield: 23
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent1
+Prefix: None
+Suffix: {range:0.5}FireResist1
+Suffix: {range:0.5}ColdResist1
+Suffix: None
+Item Level: 8
+Quality: 0
+LevelReq: 1
+Implicits: 0
+{tags:defences,energy_shield}{prefix}21% increased Energy Shield
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+8% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+8% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="44">
+			Rarity: RARE
+Grave Novice
+Feathered Robe
+Energy Shield: 35
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: None
+Prefix: None
+Suffix: {range:0.5}LightningResist1
+Suffix: {range:0.5}ColdResist1
+Suffix: None
+Item Level: 8
+Quality: 0
+LevelReq: 5
+Implicits: 0
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+8% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+		</Item>
+		<Item id="45">
+			Rarity: RARE
+Grave Novice
+Torn Gloves
+Energy Shield: 11
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent1
+Prefix: None
+Suffix: {range:0.5}FireResist1
+Suffix: {range:0.5}ColdResist1
+Suffix: None
+Item Level: 8
+Quality: 0
+LevelReq: 1
+Implicits: 0
+{tags:defences,energy_shield}{prefix}21% increased Energy Shield
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+8% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+8% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="46">
+			Rarity: RARE
+Grave Novice
+Straw Sandals
+Energy Shield: 14
+Crafted: true
+Prefix: {range:0.5}MovementVelocity1
+Prefix: {range:0.5}IncreasedLife1
+Prefix: None
+Suffix: {range:0.5}ColdResist1
+Suffix: {range:0.5}LightningResist1
+Suffix: None
+Item Level: 8
+Quality: 0
+LevelReq: 0
+Implicits: 0
+{tags:speed}{prefix}10% increased Movement Speed
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+8% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="47">
+			Rarity: RARE
+Grave Novice
+Amber Amulet
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: None
+Prefix: None
+Suffix: {range:0.5}LightningResist1
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevel1
+Suffix: None
+Item Level: 8
+LevelReq: 8
+Implicits: 1
+{tags:attribute}{range:0.5}+(10-15) to Strength
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="48">
+			Rarity: RARE
+Grave Novice
+Ruby Ring
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: None
+Prefix: None
+Suffix: {range:0.5}FireResist1
+Suffix: {range:0.5}LightningResist1
+Suffix: None
+Item Level: 8
+LevelReq: 8
+Implicits: 1
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{range:0.5}+(20-30)% to Fire Resistance
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+8% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="49">
+			Rarity: RARE
+Grave Novice
+Iron Ring
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: None
+Prefix: None
+Suffix: {range:0.5}ColdResist1
+Suffix: {range:0.5}LightningResist1
+Suffix: None
+Item Level: 8
+LevelReq: 0
+Implicits: 1
+{tags:physical_damage,damage,physical,attack}Adds 1 to 4 Physical Damage to Attacks
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+8% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="50">
+			Rarity: RARE
+Grave Novice
+Rawhide Belt
+Charm Slots: 2
+Crafted: true
+Prefix: {range:0.5}IncreasedLife1
+Prefix: {range:0.5}IncreasedEnergyShield1
+Prefix: None
+Suffix: {range:0.5}FireResist1
+Suffix: {range:0.5}LightningResist1
+Suffix: None
+Item Level: 8
+LevelReq: 0
+Implicits: 2
+{tags:flask,resource,life}{range:0.5}(20-30)% increased Life Recovery from Flasks
+{tags:charm}{range:0.5}Has (1-3) Charm Slot
+{tags:defences,energy_shield}{prefix}+11 to maximum Energy Shield
+{tags:resource,life}{prefix}+15 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+8% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+8% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="51">
+			Rarity: RARE
+Grave Keeper
+Ochre Sceptre
+Spirit: 130
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedSpiritPercent2
+Prefix: {range:0.5}NearbyAlliesAllDamage2
+Prefix: None
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevelWeapon1
+Suffix: {range:0.5}ManaRegeneration2
+Suffix: None
+Item Level: 30
+Quality: 0
+LevelReq: 21
+Implicits: 1
+{range:0.5}Grants Skill: Level (1-20) Skeletal Warrior Minion
+{prefix}30% increased Spirit
+{tags:damage}{prefix}Allies in your Presence deal 40% increased Damage
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:resource,mana}{suffix}25% increased Mana Regeneration Rate
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="52">
+			Rarity: RARE
+Grave Keeper
+Crystal Focus
+Energy Shield: 69
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent1
+Prefix: {range:0.5}LocalIncreasedEnergyShield3
+Prefix: None
+Suffix: {range:0.5}FireResist2
+Suffix: {range:0.5}LightningResist2
+Suffix: None
+Item Level: 30
+Quality: 0
+LevelReq: 26
+Implicits: 0
+{tags:defences,energy_shield}{prefix}+28 to maximum Energy Shield
+{tags:defences,energy_shield}{prefix}21% increased Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+13% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="53">
+			Rarity: RARE
+Grave Keeper
+Chain Tiara
+Energy Shield: 57
+Crafted: true
+Prefix: {range:0.5}IncreasedLife3
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent1
+Prefix: None
+Suffix: {range:0.5}FireResist2
+Suffix: {range:0.5}ColdResist2
+Suffix: None
+Item Level: 30
+Quality: 0
+LevelReq: 26
+Implicits: 0
+{tags:defences,energy_shield}{prefix}21% increased Energy Shield
+{tags:resource,life}{prefix}+35 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+13% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+13% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="54">
+			Rarity: RARE
+Grave Keeper
+Keth Raiment
+Energy Shield: 74
+Crafted: true
+Prefix: {range:0.5}IncreasedLife3
+Prefix: {range:0.5}IncreasedSpirit1
+Prefix: None
+Suffix: {range:0.5}LightningResist2
+Suffix: {range:0.5}ColdResist2
+Suffix: None
+Item Level: 30
+Quality: 0
+LevelReq: 28
+Implicits: 0
+{tags:resource,life}{prefix}+35 to maximum Life
+{prefix}+32 to Spirit
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+13% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="55">
+			Rarity: RARE
+Grave Keeper
+Jewelled Gloves
+Energy Shield: 28
+Crafted: true
+Prefix: {range:0.5}IncreasedLife3
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent1
+Prefix: None
+Suffix: {range:0.5}FireResist2
+Suffix: {range:0.5}ColdResist2
+Suffix: None
+Item Level: 30
+Quality: 0
+LevelReq: 26
+Implicits: 0
+{tags:defences,energy_shield}{prefix}21% increased Energy Shield
+{tags:resource,life}{prefix}+35 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+13% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+13% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="56">
+			Rarity: RARE
+Grave Keeper
+Silk Slippers
+Energy Shield: 36
+Crafted: true
+Prefix: {range:0.5}MovementVelocity1
+Prefix: {range:0.5}IncreasedLife3
+Prefix: None
+Suffix: {range:0.5}ColdResist2
+Suffix: {range:0.5}LightningResist2
+Suffix: None
+Item Level: 30
+Quality: 0
+LevelReq: 27
+Implicits: 0
+{tags:speed}{prefix}10% increased Movement Speed
+{tags:resource,life}{prefix}+35 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+13% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="57">
+			Rarity: RARE
+Grave Keeper
+Pearlescent Amulet
+Crafted: true
+Prefix: {range:0.5}IncreasedLife3
+Prefix: {range:0.5}IncreasedSpirit1
+Prefix: None
+Suffix: {range:0.5}LightningResist2
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevel1
+Suffix: None
+Item Level: 30
+LevelReq: 30
+Implicits: 1
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}{range:0.5}+(7-10)% to all Elemental Resistances
+{tags:resource,life}{prefix}+35 to maximum Life
+{prefix}+32 to Spirit
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="58">
+			Rarity: RARE
+Grave Keeper
+Topaz Ring
+Crafted: true
+Prefix: {range:0.5}MinionDamage1
+Prefix: {range:0.5}IncreasedLife3
+Prefix: None
+Suffix: {range:0.5}FireResist2
+Suffix: {range:0.5}LightningResist2
+Suffix: None
+Item Level: 30
+LevelReq: 16
+Implicits: 1
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{range:0.5}+(20-30)% to Lightning Resistance
+{tags:resource,life}{prefix}+35 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+13% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+{tags:minion_damage,damage,minion}{prefix}Minions deal 8% increased Damage
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="59">
+			Rarity: RARE
+Grave Keeper
+Topaz Ring
+Crafted: true
+Prefix: {range:0.5}MinionDamage1
+Prefix: {range:0.5}IncreasedLife3
+Prefix: None
+Suffix: {range:0.5}ColdResist2
+Suffix: {range:0.5}LightningResist2
+Suffix: None
+Item Level: 30
+LevelReq: 16
+Implicits: 1
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{range:0.5}+(20-30)% to Lightning Resistance
+{tags:resource,life}{prefix}+35 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+13% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+{tags:minion_damage,damage,minion}{prefix}Minions deal 8% increased Damage
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="60">
+			Rarity: RARE
+Grave Keeper
+Plate Belt
+Charm Slots: 2
+Crafted: true
+Prefix: {range:0.5}IncreasedLife3
+Prefix: {range:0.5}IncreasedEnergyShield3
+Prefix: None
+Suffix: {range:0.5}FireResist2
+Suffix: {range:0.5}LightningResist2
+Suffix: None
+Item Level: 30
+LevelReq: 24
+Implicits: 2
+{tags:defences,armour}{range:0.5}+(140-180) to Armour
+{tags:charm}{range:0.5}Has (1-3) Charm Slot
+{tags:defences,energy_shield}{prefix}+23 to maximum Energy Shield
+{tags:resource,life}{prefix}+35 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+13% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+13% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<Item id="61">
+			Rarity: RARE
+Grave Warden
+Aromatic Sceptre
+Spirit: 142
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedSpiritPercent4
+Prefix: {range:0.5}NearbyAlliesAllDamage4
+Prefix: None
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevelWeapon1
+Suffix: {range:0.5}ManaRegeneration3
+Suffix: None
+Item Level: 52
+Quality: 0
+LevelReq: 52
+Implicits: 1
+{range:0.5}Grants Skill: Level (1-20) Skeletal Warrior Minion
+{prefix}42% increased Spirit
+{tags:damage}{prefix}Allies in your Presence deal 60% increased Damage
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:resource,mana}{suffix}35% increased Mana Regeneration Rate
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="62">
+			Rarity: RARE
+Grave Warden
+Attuned Focus
+Energy Shield: 131
+Crafted: true
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent3
+Prefix: {range:0.5}LocalIncreasedEnergyShield5
+Prefix: None
+Suffix: {range:0.5}FireResist4
+Suffix: {range:0.5}LightningResist4
+Suffix: None
+Item Level: 52
+Quality: 0
+LevelReq: 52
+Implicits: 0
+{tags:defences,energy_shield}{prefix}+39 to maximum Energy Shield
+{tags:defences,energy_shield}{prefix}49% increased Energy Shield
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+23% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="63">
+			Rarity: RARE
+Grave Warden
+Noble Circlet
+Energy Shield: 116
+Crafted: true
+Prefix: {range:0.5}IncreasedLife6
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent3
+Prefix: None
+Suffix: {range:0.5}FireResist4
+Suffix: {range:0.5}ColdResist4
+Suffix: None
+Item Level: 52
+Quality: 0
+LevelReq: 52
+Implicits: 0
+{tags:defences,energy_shield}{prefix}49% increased Energy Shield
+{tags:resource,life}{prefix}+77 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+23% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+23% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="64">
+			Rarity: RARE
+Grave Warden
+Imperial Robe
+Energy Shield: 119
+Crafted: true
+Prefix: {range:0.5}IncreasedLife6
+Prefix: {range:0.5}IncreasedSpirit3
+Prefix: None
+Suffix: {range:0.5}LightningResist4
+Suffix: {range:0.5}ColdResist4
+Suffix: None
+Item Level: 52
+Quality: 0
+LevelReq: 52
+Implicits: 0
+{tags:resource,life}{prefix}+77 to maximum Life
+{prefix}+40 to Spirit
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+23% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="65">
+			Rarity: RARE
+Grave Warden
+Embroidered Gloves
+Energy Shield: 58
+Crafted: true
+Prefix: {range:0.5}IncreasedLife6
+Prefix: {range:0.5}LocalIncreasedEnergyShieldPercent3
+Prefix: None
+Suffix: {range:0.5}FireResist4
+Suffix: {range:0.5}ColdResist4
+Suffix: None
+Item Level: 52
+Quality: 0
+LevelReq: 52
+Implicits: 0
+{tags:defences,energy_shield}{prefix}49% increased Energy Shield
+{tags:resource,life}{prefix}+77 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+23% to Fire Resistance
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+23% to Cold Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="66">
+			Rarity: RARE
+Grave Warden
+Studded Sandals
+Energy Shield: 58
+Crafted: true
+Prefix: {range:0.5}MovementVelocity3
+Prefix: {range:0.5}IncreasedLife6
+Prefix: None
+Suffix: {range:0.5}ColdResist4
+Suffix: {range:0.5}LightningResist4
+Suffix: None
+Item Level: 52
+Quality: 0
+LevelReq: 52
+Implicits: 0
+{tags:speed}{prefix}20% increased Movement Speed
+{tags:resource,life}{prefix}+77 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+23% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="67">
+			Rarity: RARE
+Grave Warden
+Portent Amulet
+Crafted: true
+Prefix: {range:0.5}IncreasedLife6
+Prefix: {range:0.5}IncreasedSpirit3
+Prefix: None
+Suffix: {range:0.5}LightningResist4
+Suffix: {range:0.5}GlobalMinionSpellSkillGemLevel1
+Item Level: 52
+LevelReq: 42
+Implicits: 8
+-1 Suffix Modifier allowed
+{variant:1}{range:0.5}Grants Skill: Level (1-20) Wolf Pack
+{variant:2}{range:0.5}Grants Skill: Level (1-20) Blink
+{variant:3}{range:0.5}Grants Skill: Level (1-20) Elemental Invocation
+{variant:4}{range:0.5}Grants Skill: Level (1-20) Elemental Conflux
+{variant:5}{range:0.5}Grants Skill: Level (1-20) Sacrifice
+{variant:6}{range:0.5}Grants Skill: Level (1-20) Mirage Archer
+{variant:7}{range:0.5}Grants Skill: Level (1-20) Feral Invocation
+{tags:resource,life}{prefix}+77 to maximum Life
+{prefix}+40 to Spirit
+{tags:minion,gem}{suffix}+1 to Level of all Minion Skills
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+			<ModRange id="7" range="0.5"/>
+			<ModRange id="8" range="0.5"/>
+			<ModRange id="9" range="0.5"/>
+			<ModRange id="10" range="0.5"/>
+			<ModRange id="11" range="0.5"/>
+			<ModRange id="12" range="0.5"/>
+		</Item>
+		<Item id="68">
+			Rarity: RARE
+Grave Warden
+Prismatic Ring
+Crafted: true
+Prefix: {range:0.5}MinionDamage3
+Prefix: {range:0.5}IncreasedLife6
+Prefix: None
+Suffix: {range:0.5}FireResist4
+Suffix: {range:0.5}LightningResist4
+Suffix: None
+Item Level: 52
+LevelReq: 35
+Implicits: 1
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}{range:0.5}+(7-10)% to all Elemental Resistances
+{tags:resource,life}{prefix}+77 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+23% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+{tags:minion_damage,damage,minion}{prefix}Minions deal 14% increased Damage
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="69">
+			Rarity: RARE
+Grave Warden
+Prismatic Ring
+Crafted: true
+Prefix: {range:0.5}MinionDamage3
+Prefix: {range:0.5}IncreasedLife6
+Prefix: None
+Suffix: {range:0.5}ColdResist4
+Suffix: {range:0.5}LightningResist4
+Suffix: None
+Item Level: 52
+LevelReq: 35
+Implicits: 1
+{tags:cold_resistance,elemental_resistance,fire_resistance,lightning_resistance,elemental,fire,cold,lightning,resistance}{range:0.5}+(7-10)% to all Elemental Resistances
+{tags:resource,life}{prefix}+77 to maximum Life
+{tags:cold_resistance,elemental_resistance,elemental,cold,resistance}{suffix}+23% to Cold Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+{tags:minion_damage,damage,minion}{prefix}Minions deal 14% increased Damage
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+		</Item>
+		<Item id="70">
+			Rarity: RARE
+Grave Warden
+Heavy Belt
+Charm Slots: 2
+Crafted: true
+Prefix: {range:0.5}IncreasedLife6
+Prefix: {range:0.5}IncreasedEnergyShield5
+Prefix: None
+Suffix: {range:0.5}FireResist4
+Suffix: {range:0.5}LightningResist4
+Suffix: None
+Item Level: 52
+LevelReq: 50
+Implicits: 2
+{range:0.5}(20-30)% increased Stun Threshold
+{tags:charm}{range:0.5}Has (1-3) Charm Slot
+{tags:defences,energy_shield}{prefix}+38 to maximum Energy Shield
+{tags:resource,life}{prefix}+77 to maximum Life
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}{suffix}+23% to Fire Resistance
+{tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}{suffix}+23% to Lightning Resistance
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+			<ModRange id="5" range="0.5"/>
+			<ModRange id="6" range="0.5"/>
+		</Item>
+		<ItemSet id="1" title="Level 65+" weaponSet="1">
+			<Slot itemId="11" itemPbURL="" name="Weapon 1" note="The most important item. Use a sceptre that grants Skeletal Warriors: Hallowed Sceptre. Two of them are free, and Pain Offering needs one.
+Look for, in this order:
+1. +Level of all Minion Skills
+2. Allies in your Presence deal increased Damage
+3. Allies in your Presence have increased Critical Hit Chance and Attack Speed
+Each tier better on levels and damage is worth more than anything else you can buy."/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
+			<Slot itemId="12" itemPbURL="" name="Weapon 2"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
+			<Slot itemId="3" itemPbURL="" name="Helmet"/>
+			<Slot itemId="13" itemPbURL="" name="Body Armour" note="Energy Shield and Spirit. 45 more Spirit is one more Vaal Guard."/>
+			<Slot itemId="5" itemPbURL="" name="Gloves"/>
+			<Slot itemId="6" itemPbURL="" name="Boots" note="Later: Bones of Ullr (unique). A Vaal Guard then costs less Spirit and a sixth one fits. It has no resistances, so get those elsewhere first."/>
+			<Slot itemId="7" itemPbURL="" name="Amulet" note="Spirit and +Level of all Minion Skills."/>
+			<Slot itemId="17" itemPbURL="" name="Ring 1" note="Minions deal increased Damage and Minions have increased Critical Hit Chance."/>
+			<Slot itemId="15" itemPbURL="" name="Ring 2" note="Minions deal increased Damage and Minions have increased Critical Hit Chance."/>
+			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
+			<Slot itemId="16" itemPbURL="" name="Belt"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
+			<RuneSlot runeName="None" slotName="Gloves Rune #1"/>
+			<RuneSlot runeName="None" slotName="Boots Rune #1"/>
+		</ItemSet>
+		<ItemSet id="2" title="Level 1-13" weaponSet="1">
+			<Slot itemId="41" itemPbURL="" name="Weapon 1" note="Use a sceptre that grants Skeletal Warriors: Rattling Sceptre, from level 12 Lupine Sceptre. Two of them are free, and Pain Offering needs one.
+Look for, in this order:
+1. +Level of all Minion Skills
+2. Allies in your Presence deal increased Damage
+3. increased Spirit"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
+			<Slot itemId="42" itemPbURL="" name="Weapon 2" note="Any focus with Energy Shield."/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
+			<Slot itemId="43" itemPbURL="" name="Helmet"/>
+			<Slot itemId="44" itemPbURL="" name="Body Armour" note="Life first. Take any piece with Spirit."/>
+			<Slot itemId="45" itemPbURL="" name="Gloves"/>
+			<Slot itemId="46" itemPbURL="" name="Boots" note="Movement Speed first."/>
+			<Slot itemId="47" itemPbURL="" name="Amulet" note="Spirit and +Level of all Minion Skills."/>
+			<Slot itemId="48" itemPbURL="" name="Ring 1" note="Resistances, or Minions deal increased Damage."/>
+			<Slot itemId="49" itemPbURL="" name="Ring 2"/>
+			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
+			<Slot itemId="50" itemPbURL="" name="Belt"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
+			<RuneSlot runeName="None" slotName="Gloves Rune #1"/>
+			<RuneSlot runeName="None" slotName="Boots Rune #1"/>
+		</ItemSet>
+		<ItemSet id="3" title="Level 14-42" weaponSet="1">
+			<Slot itemId="51" itemPbURL="" name="Weapon 1" note="Use a sceptre that grants Skeletal Warriors: Lupine, Ochre from level 21, Devouring from level 33. Two of them are free, and Pain Offering needs one.
+Look for, in this order:
+1. +Level of all Minion Skills
+2. Allies in your Presence deal increased Damage
+3. increased Spirit"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
+			<Slot itemId="52" itemPbURL="" name="Weapon 2" note="Any focus with Energy Shield and resistances."/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
+			<Slot itemId="53" itemPbURL="" name="Helmet" note="Energy Shield, Life and whatever elemental resistance you are short of."/>
+			<Slot itemId="54" itemPbURL="" name="Body Armour" note="Spirit first: about 45 more is one more Skeletal Arsonist. Then Energy Shield, Life, resistances."/>
+			<Slot itemId="55" itemPbURL="" name="Gloves" note="Energy Shield, Life and whatever elemental resistance you are short of."/>
+			<Slot itemId="56" itemPbURL="" name="Boots" note="Movement Speed first."/>
+			<Slot itemId="57" itemPbURL="" name="Amulet" note="Spirit first, then +Level of all Minion Skills."/>
+			<Slot itemId="58" itemPbURL="" name="Ring 1" note="Minions deal increased Damage, then resistances."/>
+			<Slot itemId="59" itemPbURL="" name="Ring 2" note="Minions deal increased Damage, then resistances."/>
+			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
+			<Slot itemId="60" itemPbURL="" name="Belt" note="Energy Shield, Life and whatever elemental resistance you are short of."/>
+			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
+			<RuneSlot runeName="None" slotName="Gloves Rune #1"/>
+			<RuneSlot runeName="None" slotName="Boots Rune #1"/>
+		</ItemSet>
+		<ItemSet id="4" title="Level 43-64" weaponSet="1">
+			<Slot itemId="61" itemPbURL="" name="Weapon 1" note="Use a sceptre that grants Skeletal Warriors: Devotional from level 45, Aromatic from level 52, Pious from level 58. Two of them are free, and Pain Offering needs one.
+Look for, in this order:
+1. +Level of all Minion Skills
+2. Allies in your Presence deal increased Damage
+3. increased Spirit"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3"/>
+			<Slot itemId="62" itemPbURL="" name="Weapon 2" note="Energy Shield and resistances."/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap"/>
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3"/>
+			<Slot itemId="63" itemPbURL="" name="Helmet" note="+Level of all Minion Skills if you find it. Energy Shield, Life and whatever elemental resistance you are short of."/>
+			<Slot itemId="64" itemPbURL="" name="Body Armour" note="Spirit first: 45 more is one more Vaal Guard. Then Energy Shield and resistances."/>
+			<Slot itemId="65" itemPbURL="" name="Gloves" note="Energy Shield, Life and whatever elemental resistance you are short of."/>
+			<Slot itemId="66" itemPbURL="" name="Boots" note="Movement Speed first."/>
+			<Slot itemId="67" itemPbURL="" name="Amulet" note="Spirit and +Level of all Minion Skills."/>
+			<Slot itemId="68" itemPbURL="" name="Ring 1" note="Minions deal increased Damage, then resistances. Aim for 75% of each element before maps."/>
+			<Slot itemId="69" itemPbURL="" name="Ring 2" note="Minions deal increased Damage, then resistances."/>
+			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
+			<Slot itemId="70" itemPbURL="" name="Belt" note="+Level of all Minion Skills if you find it. Energy Shield, Life and whatever elemental resistance you are short of."/>
+			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
+			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
+			<Slot itemId="0" itemPbURL="" name="Arm 2"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 1"/>
+			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
+			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
+			<RuneSlot runeName="None" slotName="Gloves Rune #1"/>
+			<RuneSlot runeName="None" slotName="Boots Rune #1"/>
+		</ItemSet>
+		<TradeSearchWeights/>
+	</Items>
+	<Notes>
+		Vaal Guard Battery - Witch, Infernalist, from level 1 to the endgame (built by the assistant with the calculator, then checked against what other players do)
+
+Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0.
+
+How it plays: from level 43 on your army works alone. Eight Vaal Guards throw Explosive Grenades, three at a time, an Infernal Hound, Ravenous Swarm and the two Skeletal Warriors of the sceptre fight next to them, and a Demon Magus curses the enemies for you. The only thing you cast is Pain Offering, in long fights. Stay within 4 metres of the enemies for Ravenous Swarm, or have a ninth Vaal Guard instead and keep your distance.
+
+The way
+- Level 1-5: Skeletal Snipers, Contagion, Unearth.
+- Level 6-10: Skeletal Arsonists, Contagion with Essence Drain. The slowest part; it ends at level 11.
+- Level 11-42: Raging Spirits, which you call with a level 1 Flame Wall, Ravenous Swarm, Skeletal Arsonists. Pain Offering from level 14.
+- From level 43: Vaal Guards. Raging Spirits, Flame Wall and the Skeletal Arsonists go.
+- Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, then Altered Flesh and Beidat&apos;s Will.
+Share, &quot;Follow it in the game&quot; turns all this into a file for the build planner inside Path of Exile 2, with a note at every gem, item slot and important passive.
+
+Where to get the spectre: bind a Vaal Guard that throws grenades. According to the game data it lives in the Library of Kamasa and in Utzaal (both Act 3) and in maps. Several monsters are called Vaal Guard; this is the one with Explosive Grenade and Oil Grenade.
+
+Numbers at level 90
+- Army DPS 541,067: 420,995 from 8 Vaal Guards, 101,094 from Ravenous Swarm, 16,591 from the Infernal Hound.
+- What your minions survive: an elemental hit of 20,748 (Vaal Guard), 21,906 (Infernal Hound), 18,769 (Ravenous Swarm).
+- Effective hit pool 16,957, Energy Shield 6,885, Life 1,687. Elemental resistances 75%, chaos 54%.
+- Spirit 395 of 412. Each Vaal Guard costs 45.
+- On the way, with ordinary gear for the level: 51 at level 8, 366 at 11, 1,174 at 20, 3,312 at 30, 9,654 at 42, 13,590 at 43, 28,767 at 50, 169,157 at 65, 378,828 at 80. That is the life of 4 to 7 normal monsters of your level every second between level 11 and 42, and 9 or more from level 43 on.
+
+Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no jewels, no gem quality, no lineage supports. The sets for lower levels hold what you can find there.
+
+Notable passives: Insightfulness, Illuminated Crown, Pure Energy, Melding, Power of the Dead, Dampening Shield, Growing Swarm, Silent Guardian, Heavy Buffer, Entropic Incarnation, Grip of Evil, Lord of Horrors, Restless Dead, Expendable Army, Bringer of Order, Armed Force, Raw Destruction, Relentless Fallen, Crystalline Flesh, Patient Barrier, Living Death.
+Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, Altered Flesh, Beidat&apos;s Will.
+
+The two skills from the ascendancy
+- Infernal Hound: give it supports like any other minion. Here: Feeding Frenzy II, Fire Attunement, Rage III, Hulking Minions, Minion Splash II.
+- Demon Magus: in this build Vulnerability stands as a skill of its own, so that the guide for the game lists it. In the game socket it with him. Add the support Loyalty: he takes 10% of the hits that would hurt you; that is not in the numbers. You pay half the mana of his casts.
+
+Do others play this? (poe.ninja, league Conquerors of Wraeclast, 13 and 14 December 2026)
+- 90% of 2,258 characters with Vaal Guards are Infernalists. This ascendancy is their usual one: of 23 strong Infernalists that were looked at, 22 have Loyal Hellhound and 22 Vassal of K&apos;Tash.
+- Their Vaal Guards survive elemental hits of 7,300 to 37,100, half of them 14,000 or more. Passives for the minions&apos; lives are in nearly all of these builds, and since this check in this one too.
+- The campaign follows the same way as Maxroll&apos;s Minion Army Infernalist guide for 1.0: Raging Spirits, Ravenous Swarm, Skeletal Arsonists, then Vaal Guards at the end of Act 3.
+- Where this build differs: half of the 23 keep casting for Raging Spirits in the endgame. Here that would be 596,304 instead of 541,067, for three quarters of your time. And it uses Heft and Brutality II on the Vaal Guards where most take Rapid Attacks II and Fire Attunement.
+
+Know before you play
+- Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes. It has nobody hitting back.
+- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 264,635.
+- If you keep your distance, Ravenous Swarm does nothing: 439,973. With a ninth Vaal Guard in its place: 492,598.
+- Without Pain Offering: 432,963. Without Vulnerability: 515,459.
+- Danse Macabre makes Pain Offering stronger but needs two Skeletons. With only one alive Pain Offering does nothing.
+- Mana: Pain Offering costs about 85, you regenerate 41 per second. How often the Demon Magus casts is not in the data; if your mana runs dry, take the curse out of him.
+
+Gear and upgrades, all else the same
+- T5 406,740 (effective hit pool 8,691, resistances 44%), T3 541,067 (16,957), T2 707,074 (19,608), T1 1,256,087 (22,675).
+- 20% quality on Spectre 626,586; Bones of Ullr (boots) with ten Vaal Guards 647,510, but two resistances drop to 47%; Enfolding Dawn (body armour) with nine 594,885, effective hit pool 12,256.
+	</Notes>
+	<Party ShowAdvanceTools="false" append="false" destination="All"/>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+		<SkillSet id="1" title="Level 43+">
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="8" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" level="20" nameSpec="Spectre: Vaal Guard" note="Go and get them as soon as you reach the Library of Kamasa or Utzaal (Act 3, area level 43). Several monsters are called Vaal Guard; take the one that throws grenades.
+They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of them at first, 6 from about level 65, 8 with Beidat&apos;s Will." quality="0" skillId="SummonSpectrePlayer" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SummonSpectre"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemMuster" level="1" nameSpec="Muster" note="Worth more the more kinds of Undead minions you have. Keep the Skeletal Warriors." quality="0" skillId="SupportMusterPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MusterSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" level="1" nameSpec="Multishot II" note="Three grenades a throw instead of one." quality="0" skillId="SupportMultishotPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MultishotSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:17754">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound" level="20" nameSpec="Summon Infernal Hound" quality="0" skillId="SummonInfernalHoundPlayer" skillMinion="SummonedHellhound" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AscendancySummonInfernalHound"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemRageThree" level="1" nameSpec="Rage III" quality="0" skillId="SupportRagePlayerThree" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RageSupportThree"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo" level="1" nameSpec="Minion Splash II" quality="0" skillId="SupportMinionMeleeSplashPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMeleeSplashSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemPainOffering" level="20" nameSpec="Pain Offering" note="The only thing you cast yourself. Keep it up in long fights, and place it next to your minions, not among the enemies." quality="0" skillId="PainOfferingPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PainOffering"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemDanseMacabre" level="1" nameSpec="Danse Macabre" note="Stronger, but it needs two Skeletons. With only one alive Pain Offering does nothing, so keep both Skeletal Warriors." quality="0" skillId="SupportDanseMacabrePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DanseMacabreSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" level="1" nameSpec="Prolonged Duration II" quality="0" skillId="ProlongedDurationSupportPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ProlongedDurationSupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemInspirationTwo" level="1" nameSpec="Efficiency II" quality="0" skillId="SupportEfficiencyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="EfficiencySupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="20" nameSpec="Ravenous Swarm" note="Take it out at level 43 for one more Vaal Guard, and put it back in at about level 60, when the Spirit is enough for both. It fights by itself, but only enemies within 4 metres of you. If you would rather keep your distance, have one more Vaal Guard instead." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMastery" level="1" nameSpec="Minion Mastery" quality="0" skillId="SupportMinionMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMasterySupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemVulnerability" level="20" nameSpec="Vulnerability" note="Do not cast it yourself: socket it with your Demon Magus (passive Vassal of K&apos;Tash). He curses the enemies, and you pay half the mana." quality="0" skillId="VulnerabilityPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Vulnerability"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:11:Gravecall, Hallowed Sceptre">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="11" nameSpec="Skeletal Warrior" quality="0" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:10:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:12:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:13:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:14:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:15:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:16:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:17:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:18:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:19:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:1:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:20:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:21:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:22:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:23:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:24:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:25:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:26:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:27:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:28:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:29:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:30:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:31:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet id="2" title="Level 1-5">
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:17754">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound" level="20" nameSpec="Summon Infernal Hound" quality="0" skillId="SummonInfernalHoundPlayer" skillMinion="SummonedHellhound" skillMinionCalcs="SummonedHellhound" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AscendancySummonInfernalHound"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:11:Gravecall, Hallowed Sceptre">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="11" nameSpec="Skeletal Warrior" quality="0" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="3" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalSniper" level="2" nameSpec="Skeletal Sniper" note="Your first minions. Have 3. They shoot by themselves; you need no commands." quality="0" skillId="SummonSkeletalSnipersPlayer" skillMinion="RaisedSkeletonSniper" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalSniper"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempo" level="1" nameSpec="Rapid Attacks I" quality="0" skillId="SupportRapidAttacksPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RapidAttacksSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemContagion" level="2" nameSpec="Contagion" note="Put it on one enemy. When that enemy dies, it spreads to the others." quality="0" skillId="ContagionPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Contagion"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemUnearth" level="2" nameSpec="Unearth" note="Cast it over corpses. The bones become Bone Constructs that fight for you for 15 seconds." quality="0" skillId="UnearthPlayer" skillMinion="UnearthBoneConstruct" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Unearth"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet id="3" title="Level 6-10">
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:17754">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound" level="20" nameSpec="Summon Infernal Hound" quality="0" skillId="SummonInfernalHoundPlayer" skillMinion="SummonedHellhound" skillMinionCalcs="SummonedHellhound" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AscendancySummonInfernalHound"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:11:Gravecall, Hallowed Sceptre">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="11" nameSpec="Skeletal Warrior" quality="0" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="2" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" level="3" nameSpec="Skeletal Arsonist" note="Replace the Skeletal Snipers with these. Have 2. They stay with you until level 42." quality="0" skillId="SummonSkeletalArsonistsPlayer" skillMinion="RaisedSkeletonArsonist" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalArsonist"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempo" level="1" nameSpec="Rapid Attacks I" quality="0" skillId="SupportRapidAttacksPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RapidAttacksSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemContagion" level="3" nameSpec="Contagion" note="Put it on one enemy. When that enemy dies, it spreads to the others." quality="0" skillId="ContagionPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Contagion"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemEssenceDrain" level="3" nameSpec="Essence Drain" note="Cast it on an enemy that has Contagion. When the enemy dies, Contagion spreads this too." quality="0" skillId="EssenceDrainPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="EssenceDrain"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			</Skill>
+		</SkillSet>
+		<SkillSet id="4" title="Level 11-42">
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:17754">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound" level="20" nameSpec="Summon Infernal Hound" quality="0" skillId="SummonInfernalHoundPlayer" skillMinion="SummonedHellhound" skillMinionCalcs="SummonedHellhound" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AscendancySummonInfernalHound"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:11:Gravecall, Hallowed Sceptre">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="11" nameSpec="Skeletal Warrior" quality="0" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRagingSpirits" level="8" nameSpec="Raging Spirits" note="The motor of the campaign. Make it from your first Uncut Spirit Gem.
+The spirits only come when you cast a fire spell yourself: cast Flame Wall at the enemies. Every cast brings two, ten at most, and they live for 5 seconds. So in a fight, keep casting. From level 43 on the Vaal Guards do this work and you can stop.
+If they die too early, socket Last Gasp instead of Elemental Armament: they then fight on for 4 seconds after a deadly hit. Most players of this combination use it." quality="0" skillId="RagingSpiritsPlayer" skillMinion="SummonedRagingSpirit" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RagingSpirits"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPrimalArmamentTwo" level="1" nameSpec="Elemental Armament II" quality="0" skillId="SupportElementalArmamentPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalArmamentSupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemFlameWall" level="1" nameSpec="Flame Wall" note="Only here to call Raging Spirits. Leave the gem at level 1: how many spirits come does not depend on it, and it costs 10 mana instead of 100. It needs no supports." quality="0" skillId="FlameWallPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FlameWall"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="8" nameSpec="Ravenous Swarm" note="From your second Uncut Spirit Gem. It fights by itself, but only enemies within 4 metres of you. Stay close to the fight." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempo" level="1" nameSpec="Rapid Attacks I" quality="0" skillId="SupportRapidAttacksPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RapidAttacksSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="2" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" level="8" nameSpec="Skeletal Arsonist" note="Raging Spirits and Ravenous Swarm come first, for 30 Spirit each. Put these on what is left, at about 44 Spirit each: none if you have 100 Spirit, 1 with 130, 2 with 160, 3 with 220, 4 with 250." quality="0" skillId="SummonSkeletalArsonistsPlayer" skillMinion="RaisedSkeletonArsonist" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalArsonist"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPrimalArmamentTwo" level="1" nameSpec="Elemental Armament II" quality="0" skillId="SupportElementalArmamentPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalArmamentSupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemPainOffering" level="8" nameSpec="Pain Offering" note="Keep it up in long fights. It skewers a Skeleton, so always have a Skeletal Warrior. Place it next to your minions, not among the enemies." quality="0" skillId="PainOfferingPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PainOffering"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemElementalWeakness" level="8" nameSpec="Elemental Weakness" note="Curse rare enemies and bosses with it. As soon as you have the Demon Magus (passive Vassal of K&apos;Tash), socket it with him: he casts it for you, at half the mana." quality="0" skillId="ElementalWeaknessPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalWeakness"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Tree activeSpec="1">
+		<Spec ascendClassId="1" ascendancyInternalId="Witch1" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,517,752,1218,1433,1447,1755,1823,2254,3025,3215,3443,3823,4140,4271,4725,4739,5314,5695,6715,7424,7793,8616,8737,8854,8983,9065,9642,10192,11672,11679,13174,14543,14666,14945,15408,15782,15809,15885,17229,17378,17394,17501,17672,17754,18348,18845,19006,19355,22314,22393,22783,22821,23382,23880,26945,27491,28092,28458,29009,29148,30720,31175,32699,33240,33612,34199,34493,34840,35896,36994,37594,37974,38732,38972,39037,39461,39470,40200,40894,41372,41965,43557,43842,44344,44495,46554,46628,46644,46819,47155,47420,48030,48565,48611,49088,49512,49593,50104,50720,50816,51184,54036,54447,54453,54964,55180,56935,57710,59093,59362,60230,61026,61042,61842,62230,62436,62677,62887,63545,64653,65328" secondaryAscendClassId="nil" treeVersion="1_0">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAABgEBeQBfAHQCBQLwBMIFmQWnBtsHHwjOC9EMjw1zDu8QLBCvEnUSgxTCFj8aOx0AHnEhqCIhIpYjFyNpJaon0C2YLZ8zdjjPOUo6YTwwPaY9wT4NQ01D4kPyRF1FCEVaR6xJnUo-S5tXKld5WP9ZJVtWXUhpQWtjbbxvKnFRcdx4AHnHgdiDTIWXhr2IGIw4kIKS2pRWl0yYPJh9miWaLp0In76hnKPtqiWrQq04rc-12rYktjS247gzuTy7nr21veO_wMFowbnDuMYgxoDH8NMU1LXWtNeM3mfhbubV5-LrRu5i7nLxkvMW8-T01fWn-Dn8jf8wAAA=
+			</URL>
+			<Sockets/>
+			<Overrides>
+				<AttributeOverride dexNodes="" intNodes="1433,3025,4140,5314,8616,11679,14543,17672,23382,29148,34840,35896,44344,44495,46554,46628,46819,49512,50104,59093,59362,61042,62677" strNodes="11672,15782,15885,29009,38732,39037,56935,57710"/>
+			</Overrides>
+			<Notes>
+				<Note nodeId="46644">
+					Reserves a third of your Life and turns Life into Spirit: two more Vaal Guards.
+				</Note>
+				<Note nodeId="17754">
+					The hound costs no Spirit. It takes supports like any other minion, in this order: Feeding Frenzy, Hulking Minions, Fire Attunement, Rage III, Minion Splash.
+				</Note>
+				<Note nodeId="18348">
+					Physical, Cold and Lightning damage partly become Fire damage, so keep the Fire resistance at its maximum.
+				</Note>
+				<Note nodeId="13174">
+					A Demon Magus who casts the spells you socket with him: Elemental Weakness at first, Vulnerability from level 43. Add the support Loyalty: he then takes 10% of the hits that would hurt you.
+If your mana runs dry, take a spell out of him: you pay for his casts.
+				</Note>
+				<Note nodeId="38972">
+					Dead minions are back a quarter sooner.
+				</Note>
+				<Note nodeId="55180">
+					Vaal Guards are slow on their feet. This helps them keep up, and they throw more often.
+				</Note>
+				<Note nodeId="33240">
+					Your minions cost less Spirit from here on. See if one more fits.
+				</Note>
+				<Note nodeId="62887">
+					For your minions&apos; lives. With this, Silent Guardian and Crystalline Flesh a Vaal Guard survives five times as much.
+				</Note>
+				<Note nodeId="10694">
+					Two more Infernal Hounds, also free.
+				</Note>
+				<Note nodeId="14945">
+					Larger explosions, and Vaal Guards throw more often.
+				</Note>
+				<Note nodeId="61026">
+					For your minions&apos; lives. Dead minions deal nothing, so do not skip these.
+				</Note>
+			</Notes>
+		</Spec>
+	</Tree>
+	<TreeView searchStr="" showStatDifferences="true" zoomLevel="3" zoomX="0" zoomY="0"/>
+</PathOfBuilding2>

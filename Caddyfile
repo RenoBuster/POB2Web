@@ -1,0 +1,20 @@
+# HTTPS in front of the web app. Caddy obtains and renews the Let's Encrypt certificate for
+# POB_DOMAIN by itself. For that the domain must point to this host and ports 80 and 443 must
+# reach it from the internet.
+
+{$POB_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	reverse_proxy pob2-web:8092 {
+		# The assistant's answers are streamed; pass them on as they arrive.
+		flush_interval -1
+	}
+}

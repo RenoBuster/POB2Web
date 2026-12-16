@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vite/
+state/
+# Settings of one machine, such as POB_BACKEND for the dev server
+.env
+.env.local
+# The connector address acts like a password
+.mcp.json
+__pycache__/

@@ -1,0 +1,6 @@
+# Development override: the engine bridge is read from the host folder, so a container
+# restart is enough to pick up changes to web/engine.
+services:
+  pob2-web:
+    volumes:
+      - ./engine:/app/web/engine:ro

@@ -1,0 +1,9 @@
+{
+  "name": "Raging Swarm Lich - starter to endgame",
+  "summary": "Witch (Lich). Cast Elemental Weakness, and Raging Spirits, a swarm and Vaal Guards do the rest. One path from level 1 to 90 without a respec or a required item, with stages and notes to follow inside the game. 664k Army DPS (a model, see the notes), 14.2k effective hit pool, capped elemental resistances.",
+  "className": "Witch",
+  "ascendancy": "Lich",
+  "level": 90,
+  "mainSkill": "Spectre: Vaal Guard",
+  "gear": "Mid"
+}

@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/.vite
+**/.env
+**/.env.local
+docs
+scripts
+state
+tests/ui
+tests/*.mjs
+tests/*.py
+compose*.yml
+Caddyfile
