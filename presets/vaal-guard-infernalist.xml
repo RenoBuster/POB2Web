@@ -51,8 +51,8 @@
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="412"/>
-		<PlayerStat stat="SpiritUnreserved" value="17"/>
-		<PlayerStat stat="SpiritUnreservedPercent" value="4.126213592233"/>
+		<PlayerStat stat="SpiritUnreserved" value="0"/>
+		<PlayerStat stat="SpiritUnreservedPercent" value="0"/>
 		<PlayerStat stat="Life" value="1687"/>
 		<PlayerStat stat="Spec:LifeInc" value="11"/>
 		<PlayerStat stat="LifeUnreserved" value="1130"/>
@@ -117,30 +117,30 @@
 		<PlayerStat stat="EnduranceCharges" value="0"/>
 		<PlayerStat stat="EnduranceChargesMax" value="3"/>
 		<PlayerStat stat="ActiveMinionLimit" value="0"/>
-		<MinionStat stat="AverageDamage" value="7167.4338725"/>
+		<MinionStat stat="AverageDamage" value="6886.2412771264"/>
 		<MinionStat stat="Speed" value="0.81333333333333"/>
 		<MinionStat stat="Speed" value="0.81333333333333"/>
-		<MinionStat stat="TotalDPS" value="5829.5128829667"/>
+		<MinionStat stat="TotalDPS" value="5600.8095720628"/>
 		<MinionStat stat="TotalDot" value="0"/>
-		<MinionStat stat="WithBleedDPS" value="5829.5128829667"/>
-		<MinionStat stat="WithIgniteDPS" value="5829.5128829667"/>
-		<MinionStat stat="WithPoisonDPS" value="5829.5128829667"/>
+		<MinionStat stat="WithBleedDPS" value="5600.8095720628"/>
+		<MinionStat stat="WithIgniteDPS" value="5600.8095720628"/>
+		<MinionStat stat="WithPoisonDPS" value="5600.8095720628"/>
 		<MinionStat stat="TotalDotDPS" value="0"/>
 		<MinionStat stat="CullingDPS" value="0"/>
 		<MinionStat stat="ReservationDPS" value="0"/>
-		<MinionStat stat="CombinedDPS" value="5829.5128829667"/>
+		<MinionStat stat="CombinedDPS" value="5600.8095720628"/>
 		<MinionStat stat="Life" value="5934"/>
 		<MinionStat stat="LifeRegenRecovery" value="0"/>
 		<MinionStat stat="LifeLeechGainRate" value="0"/>
 		<MinionStat stat="EnergyShield" value="0"/>
 		<MinionStat stat="EnergyShieldRegenRecovery" value="0"/>
 		<MinionStat stat="EnergyShieldLeechGainRate" value="0"/>
-		<Buffs buffList="Rage" combatList="" curseList="Oil Grenade, Vulnerability"/>
+		<Buffs buffList="Rage" combatList="" curseList="Oil Grenade, Enfeeble"/>
 		<TimelessData devotionVariant1="1" devotionVariant2="1" searchList="" searchListFallback="" socketFilterDistance="0"/>
 	</Build>
 	<Calcs>
 		<Input name="misc_buffMode" string="EFFECTIVE"/>
-		<Input name="skill_number" number="1"/>
+		<Input name="skill_number" number="3"/>
 		<Section collapsed="false" id="SkillSelect" subsection="ViewSkillDetails"/>
 		<Section collapsed="false" id="HitDamage" subsection="SkillHitDamage"/>
 		<Section collapsed="false" id="Warcries" subsection="EmpoweredStats"/>
@@ -1263,6 +1263,118 @@ Implicits: 2
 			<ModRange id="5" range="0.5"/>
 			<ModRange id="6" range="0.5"/>
 		</Item>
+		<Item id="1">
+			Rarity: MAGIC
+Sunny Sapphire Charm of the Foliage
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive1
+Suffix: {range:0.5}FlaskFillChargesPerMinute1
+Item Level: 10
+Quality: 0
+LevelReq: 8
+Implicits: 1
+Used when you take Cold damage from a Hit
+{suffix}Gains 0.15 Charges per Second
+{tags:charm}{prefix}Also grants 55 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="2">
+			Rarity: MAGIC
+Bright Ruby Charm of the Verdant
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive3
+Suffix: {range:0.5}FlaskFillChargesPerMinute2
+Item Level: 36
+Quality: 0
+LevelReq: 28
+Implicits: 1
+Used when you take Fire damage from a Hit
+{suffix}Gains 0.20 Charges per Second
+{tags:charm}{prefix}Also grants 174 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="4">
+			Rarity: MAGIC
+Bright Sapphire Charm of the Verdant
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive3
+Suffix: {range:0.5}FlaskFillChargesPerMinute2
+Item Level: 36
+Quality: 0
+LevelReq: 28
+Implicits: 1
+Used when you take Cold damage from a Hit
+{suffix}Gains 0.20 Charges per Second
+{tags:charm}{prefix}Also grants 174 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="8">
+			Rarity: MAGIC
+Lustrous Ruby Charm of the Sylvan
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive5
+Suffix: {range:0.5}FlaskFillChargesPerMinute3
+Item Level: 60
+Quality: 0
+LevelReq: 48
+Implicits: 1
+Used when you take Fire damage from a Hit
+{suffix}Gains 0.25 Charges per Second
+{tags:charm}{prefix}Also grants 308 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="9">
+			Rarity: MAGIC
+Lustrous Thawing Charm of the Sylvan
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive5
+Suffix: {range:0.5}FlaskFillChargesPerMinute3
+Item Level: 60
+Quality: 0
+LevelReq: 48
+Implicits: 1
+Used when you become Frozen
+{suffix}Gains 0.25 Charges per Second
+{tags:charm}{prefix}Also grants 308 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="10">
+			Rarity: MAGIC
+Sunburst Ruby Charm of the Sylvan
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive6
+Suffix: {range:0.5}FlaskFillChargesPerMinute3
+Item Level: 75
+Quality: 0
+LevelReq: 60
+Implicits: 1
+Used when you take Fire damage from a Hit
+{suffix}Gains 0.25 Charges per Second
+{tags:charm}{prefix}Also grants 428 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
+		<Item id="14">
+			Rarity: MAGIC
+Sunburst Thawing Charm of the Sylvan
+Crafted: true
+Prefix: {range:0.5}CharmGuardWhileActive6
+Suffix: {range:0.5}FlaskFillChargesPerMinute3
+Item Level: 75
+Quality: 0
+LevelReq: 60
+Implicits: 1
+Used when you become Frozen
+{suffix}Gains 0.25 Charges per Second
+{tags:charm}{prefix}Also grants 428 Guard
+			<ModRange id="3" range="0.5"/>
+			<ModRange id="4" range="0.5"/>
+		</Item>
 		<ItemSet id="1" title="Level 65+" weaponSet="1">
 			<Slot itemId="11" itemPbURL="" name="Weapon 1" note="The most important item. Use a sceptre that grants Skeletal Warriors: Hallowed Sceptre. Two of them are free, and Pain Offering needs one.
 Look for, in this order:
@@ -1284,8 +1396,8 @@ Each tier better on levels and damage is worth more than anything else you can b
 			<Slot itemId="15" itemPbURL="" name="Ring 2" note="Minions deal increased Damage and Minions have increased Critical Hit Chance."/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="16" itemPbURL="" name="Belt"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="10" itemPbURL="" name="Charm 1" note="Triggers when a Fire hit lands on you. With Altered Flesh (ascendancy) part of all other damage reaches you as Fire, so it then triggers on other hits as well. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
+			<Slot itemId="14" itemPbURL="" name="Charm 2" note="Ends a Freeze. Standing still is what kills you. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
@@ -1321,7 +1433,7 @@ Look for, in this order:
 			<Slot itemId="49" itemPbURL="" name="Ring 2"/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="50" itemPbURL="" name="Belt"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
+			<Slot itemId="1" itemPbURL="" name="Charm 1" note="Triggers when a Cold hit lands on you. Look for two modifiers: &quot;Also grants Guard&quot;, which takes damage before you do, and &quot;Gains Charges per Second&quot;. Charges for kills do little here: your minions do the killing. Until you find a second charm slot, have the charm for the resistance you are short of."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
@@ -1358,8 +1470,8 @@ Look for, in this order:
 			<Slot itemId="59" itemPbURL="" name="Ring 2" note="Minions deal increased Damage, then resistances."/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="60" itemPbURL="" name="Belt" note="Energy Shield, Life and whatever elemental resistance you are short of."/>
-			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="2" itemPbURL="" name="Charm 1" note="Triggers when a Fire hit lands on you. With Altered Flesh (ascendancy) part of all other damage reaches you as Fire, so it then triggers on other hits as well. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
+			<Slot itemId="4" itemPbURL="" name="Charm 2" note="Triggers when a Cold hit lands on you. Look for two modifiers: &quot;Also grants Guard&quot;, which takes damage before you do, and &quot;Gains Charges per Second&quot;. Charges for kills do little here: your minions do the killing. Until you find a second charm slot, have the charm for the resistance you are short of."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
@@ -1395,8 +1507,8 @@ Look for, in this order:
 			<Slot itemId="69" itemPbURL="" name="Ring 2" note="Minions deal increased Damage, then resistances."/>
 			<Slot itemId="0" itemPbURL="" name="Ring 3"/>
 			<Slot itemId="70" itemPbURL="" name="Belt" note="+Level of all Minion Skills if you find it. Energy Shield, Life and whatever elemental resistance you are short of."/>
-			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
-			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
+			<Slot itemId="8" itemPbURL="" name="Charm 1" note="Triggers when a Fire hit lands on you. With Altered Flesh (ascendancy) part of all other damage reaches you as Fire, so it then triggers on other hits as well. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
+			<Slot itemId="9" itemPbURL="" name="Charm 2" note="Ends a Freeze. Standing still is what kills you. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
@@ -1424,19 +1536,27 @@ How it plays: from level 43 on your army works alone. Eight Vaal Guards throw Ex
 The way
 - Level 1-5: Skeletal Snipers, Contagion, Unearth.
 - Level 6-10: Skeletal Arsonists, Contagion with Essence Drain. The slowest part; it ends at level 11.
-- Level 11-42: Raging Spirits, which you call with a level 1 Flame Wall, Ravenous Swarm, Skeletal Arsonists. Pain Offering from level 14.
-- From level 43: Vaal Guards. Raging Spirits, Flame Wall and the Skeletal Arsonists go.
+- Level 11-42: Raging Spirits, which you call with a level 1 Flame Wall, Ravenous Swarm, Skeletal Arsonists. Pain Offering from level 14. Contagion may stay until about level 20 to open fights against large groups.
+- From level 43: Vaal Guards. Raging Spirits, Flame Wall and the Skeletal Arsonists go. A Skeletal Cleric from level 52, as soon as 17 Spirit are left.
 - Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, then Altered Flesh and Beidat&apos;s Will.
 Share, &quot;Follow it in the game&quot; turns all this into a file for the build planner inside Path of Exile 2, with a note at every gem, item slot and important passive.
 
 Where to get the spectre: bind a Vaal Guard that throws grenades. According to the game data it lives in the Library of Kamasa and in Utzaal (both Act 3) and in maps. Several monsters are called Vaal Guard; this is the one with Explosive Grenade and Oil Grenade.
 
 Numbers at level 90
-- Army DPS 541,067: 420,995 from 8 Vaal Guards, 101,094 from Ravenous Swarm, 16,591 from the Infernal Hound.
+- Army DPS 541,738: 433,693 from 8 Vaal Guards, 91,700 from Ravenous Swarm, 15,062 from the Infernal Hound.
 - What your minions survive: an elemental hit of 20,748 (Vaal Guard), 21,906 (Infernal Hound), 18,769 (Ravenous Swarm).
-- Effective hit pool 16,957, Energy Shield 6,885, Life 1,687. Elemental resistances 75%, chaos 54%.
-- Spirit 395 of 412. Each Vaal Guard costs 45.
-- On the way, with ordinary gear for the level: 51 at level 8, 366 at 11, 1,174 at 20, 3,312 at 30, 9,654 at 42, 13,590 at 43, 28,767 at 50, 169,157 at 65, 378,828 at 80. That is the life of 4 to 7 normal monsters of your level every second between level 11 and 42, and 9 or more from level 43 on.
+- Effective hit pool 16,957 against the strongest bosses, 27,038 against normal monsters that your Demon Magus has cursed. Energy Shield 6,885, Life 1,687. Elemental resistances 75%, chaos 54%.
+- All 412 Spirit are in use. Each Vaal Guard costs 45, the Skeletal Cleric 17.
+- On the way, with the gear of each stage: 44 at level 8, 356 at level 11, 1,150 at level 20, 3,184 at level 30, 9,531 at level 42, 15,417 at level 43, 27,749 at level 50, 161,187 at level 65, 360,644 at level 80. That is the life of 5 to 7 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
+
+How you stay alive
+- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage. Without it the effective hit pool against them is 18,596 instead of 27,038. The calculator does not count it against unique bosses. With Vulnerability instead you deal 567,386.
+- Charms with Guard: Ruby and Thawing in the endgame. They are not in the numbers.
+- If you still die a lot: one Vaal Guard less (487,526) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
+
+Strength, Dexterity, Intelligence
+- The tree gives exactly what gems and gear of this plan need: 47 Strength, 7 Dexterity, 167 Intelligence. Attributes on your own items change that. In the game, every small attribute passive says how much you need at that point and what to choose instead.
 
 Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no jewels, no gem quality, no lineage supports. The sets for lower levels hold what you can find there.
 
@@ -1445,32 +1565,33 @@ Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, Altered Flesh, Beidat&apos;s
 
 The two skills from the ascendancy
 - Infernal Hound: give it supports like any other minion. Here: Feeding Frenzy II, Fire Attunement, Rage III, Hulking Minions, Minion Splash II.
-- Demon Magus: in this build Vulnerability stands as a skill of its own, so that the guide for the game lists it. In the game socket it with him. Add the support Loyalty: he takes 10% of the hits that would hurt you; that is not in the numbers. You pay half the mana of his casts.
+- Demon Magus: in this build Enfeeble stands as a skill of its own, so that the guide for the game lists it. In the game socket it with him. Add the support Loyalty: he takes 10% of the hits that would hurt you; that is not in the numbers. You pay half the mana of his casts.
 
 Do others play this? (poe.ninja, league Conquerors of Wraeclast, 13 and 14 December 2026)
 - 90% of 2,258 characters with Vaal Guards are Infernalists. This ascendancy is their usual one: of 23 strong Infernalists that were looked at, 22 have Loyal Hellhound and 22 Vassal of K&apos;Tash.
 - Their Vaal Guards survive elemental hits of 7,300 to 37,100, half of them 14,000 or more. Passives for the minions&apos; lives are in nearly all of these builds, and since this check in this one too.
 - The campaign follows the same way as Maxroll&apos;s Minion Army Infernalist guide for 1.0: Raging Spirits, Ravenous Swarm, Skeletal Arsonists, then Vaal Guards at the end of Act 3.
-- Where this build differs: half of the 23 keep casting for Raging Spirits in the endgame. Here that would be 596,304 instead of 541,067, for three quarters of your time. And it uses Heft and Brutality II on the Vaal Guards where most take Rapid Attacks II and Fire Attunement.
+- Where this build differs: half of the 23 keep casting for Raging Spirits in the endgame. Here that would be about a tenth more damage, for three quarters of your time. And it uses Heft and Brutality II on the Vaal Guards where most take Rapid Attacks II and Fire Attunement.
 
 Know before you play
 - Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes. It has nobody hitting back.
-- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 264,635.
-- If you keep your distance, Ravenous Swarm does nothing: 439,973. With a ninth Vaal Guard in its place: 492,598.
-- Without Pain Offering: 432,963. Without Vulnerability: 515,459.
+- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 256,686.
+- If you keep your distance, Ravenous Swarm does nothing: 450,038. With a ninth Vaal Guard instead of it and the Cleric: 474,686.
+- Without Pain Offering: 434,255. Without the Skeletal Cleric: 515,459.
 - Danse Macabre makes Pain Offering stronger but needs two Skeletons. With only one alive Pain Offering does nothing.
 - Mana: Pain Offering costs about 85, you regenerate 41 per second. How often the Demon Magus casts is not in the data; if your mana runs dry, take the curse out of him.
 
-Gear and upgrades, all else the same
-- T5 406,740 (effective hit pool 8,691, resistances 44%), T3 541,067 (16,957), T2 707,074 (19,608), T1 1,256,087 (22,675).
-- 20% quality on Spectre 626,586; Bones of Ullr (boots) with ten Vaal Guards 647,510, but two resistances drop to 47%; Enfolding Dawn (body armour) with nine 594,885, effective hit pool 12,256.
+Gear and upgrades (measured in the version before this one, with Vulnerability and without the Cleric; the shares stay about the same)
+- All modifiers at T5: 75% of the damage, half the effective hit pool, resistances 44%. At T2: 131% and 116%. At T1: 232% and 134%.
+- 20% quality on Spectre: 16% more. Bones of Ullr (boots) with ten Vaal Guards: 20% more, but two resistances drop to 47%. Enfolding Dawn (body armour) with nine: 10% more, but a quarter less effective hit pool.
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
 		<SkillSet id="1" title="Level 43+">
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="8" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" level="20" nameSpec="Spectre: Vaal Guard" note="Go and get them as soon as you reach the Library of Kamasa or Utzaal (Act 3, area level 43). Several monsters are called Vaal Guard; take the one that throws grenades.
-They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of them at first, 6 from about level 65, 8 with Beidat&apos;s Will." quality="0" skillId="SummonSpectrePlayer" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SummonSpectre"/>
+They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of them at first, 6 from about level 65, 8 with Beidat&apos;s Will.
+If you die a lot: one Vaal Guard less, and Convalescence for its Spirit. Press it when your Energy Shield is low and it recharges at once, also while you are being hit. Tick your other Spirit skills only for the weapon set with the sceptre, or it will not switch on." quality="0" skillId="SummonSpectrePlayer" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SummonSpectre"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
@@ -1500,13 +1621,16 @@ They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of th
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemVulnerability" level="20" nameSpec="Vulnerability" note="Do not cast it yourself: socket it with your Demon Magus (passive Vassal of K&apos;Tash). He curses the enemies, and you pay half the mana." quality="0" skillId="VulnerabilityPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Vulnerability"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemEnfeeble" level="20" nameSpec="Enfeeble" note="Do not cast it yourself: socket it with your Demon Magus (passive Vassal of K&apos;Tash). He curses the enemies, and you pay half the mana. Cursed enemies deal about a quarter less damage, to you and to your minions. Against unique bosses the calculator does not count it, so do not rely on it there. When nothing threatens you any more, socket Vulnerability instead for 5% more damage." quality="0" skillId="EnfeeblePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Enfeeble"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:11:Gravecall, Hallowed Sceptre">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="11" nameSpec="Skeletal Warrior" quality="0" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
 			</Skill>
-			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalCleric" level="20" nameSpec="Skeletal Cleric" note="One, with the last 17 Spirit. Heals your minions and brings fallen Skeletons back, so Pain Offering always has one to use. It is also one more kind of Undead for Muster. It comes after the Vaal Guards and Ravenous Swarm, and needs no supports." quality="0" skillId="SummonSkeletalClericsPlayer" skillMinion="RaisedSkeletonCleric" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalCleric"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:10:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
@@ -1631,7 +1755,7 @@ They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of th
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRagingSpirits" level="8" nameSpec="Raging Spirits" note="The motor of the campaign. Make it from your first Uncut Spirit Gem.
 The spirits only come when you cast a fire spell yourself: cast Flame Wall at the enemies. Every cast brings two, ten at most, and they live for 5 seconds. So in a fight, keep casting. From level 43 on the Vaal Guards do this work and you can stop.
-If they die too early, socket Last Gasp instead of Elemental Armament: they then fight on for 4 seconds after a deadly hit. Most players of this combination use it." quality="0" skillId="RagingSpiritsPlayer" skillMinion="SummonedRagingSpirit" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RagingSpirits"/>
+If they die too early, socket Last Gasp instead of Elemental Armament: they then fight on for 4 seconds after a deadly hit. Most players of this combination use it." quality="0" skillId="RagingSpiritsPlayer" skillMinion="SummonedRagingSpirit" skillMinionCalcs="SummonedRagingSpirit" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RagingSpirits"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPrimalArmamentTwo" level="1" nameSpec="Elemental Armament II" quality="0" skillId="SupportElementalArmamentPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalArmamentSupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
@@ -1655,10 +1779,13 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemPainOffering" level="8" nameSpec="Pain Offering" note="Keep it up in long fights. It skewers a Skeleton, so always have a Skeletal Warrior. Place it next to your minions, not among the enemies." quality="0" skillId="PainOfferingPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PainOffering"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemElementalWeakness" level="8" nameSpec="Elemental Weakness" note="Curse rare enemies and bosses with it. As soon as you have the Demon Magus (passive Vassal of K&apos;Tash), socket it with him: he casts it for you, at half the mana." quality="0" skillId="ElementalWeaknessPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalWeakness"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemElementalWeakness" level="8" nameSpec="Elemental Weakness" note="Curse rare enemies and bosses with it. As soon as you have the Demon Magus (passive Vassal of K&apos;Tash), socket it with him: he casts it for you, at half the mana. If you die a lot, socket Enfeeble with him instead: enemies then deal about a fifth less damage." quality="0" skillId="ElementalWeaknessPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalWeakness"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemContagion" level="8" nameSpec="Contagion" note="Optional. Until about level 20 one cast opens a fight against a large group well: it spreads when an enemy dies. Then go back to Flame Wall. Later your minions are faster without it, and you can take it out." quality="0" skillId="ContagionPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Contagion"/>
 			</Skill>
 		</SkillSet>
 	</Skills>

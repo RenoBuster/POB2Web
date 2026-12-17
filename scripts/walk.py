@@ -31,7 +31,7 @@ from pathlib import Path
 
 from engine import with_build
 
-ITEM_LEVEL = re.compile(r", .* needs character level (\d+) \(")
+ITEM_LEVEL = re.compile(r"^(?!.* at gem level ).+ needs character level (\d+) \(")
 LEVELS = "3,6,10,14,18,22,26,30,36,42,46,52,58,65,72,80,90"
 
 

@@ -13,7 +13,7 @@ cd "$ROOT"
 if [ -d web/server/node_modules ] && [ -d web/app/node_modules ]; then
 	(cd web/server && npx tsc -p . --noEmit) && (cd web/app && npx tsc -p . --noEmit) || { echo "type check failed, nothing was deployed"; exit 1; }
 fi
-tar -c --exclude=node_modules --exclude=dist --exclude=.vite --exclude=web/state web | ssh -o BatchMode=yes "$HOST" "mkdir -p $REMOTE/repo && rm -rf $REMOTE/repo/web.new && mkdir $REMOTE/repo/web.new && tar -x -C $REMOTE/repo/web.new && rm -rf $REMOTE/repo/web.old && { [ ! -d $REMOTE/repo/web ] || mv $REMOTE/repo/web $REMOTE/repo/web.old; } && mv $REMOTE/repo/web.new/web $REMOTE/repo/web && rm -rf $REMOTE/repo/web.new $REMOTE/repo/web.old"
+tar -c --exclude=.git --exclude=node_modules --exclude=dist --exclude=.vite --exclude=web/state web | ssh -o BatchMode=yes "$HOST" "mkdir -p $REMOTE/repo && rm -rf $REMOTE/repo/web.new && mkdir $REMOTE/repo/web.new && tar -x -C $REMOTE/repo/web.new && rm -rf $REMOTE/repo/web.old && { [ ! -d $REMOTE/repo/web ] || mv $REMOTE/repo/web $REMOTE/repo/web.old; } && mv $REMOTE/repo/web.new/web $REMOTE/repo/web && rm -rf $REMOTE/repo/web.new $REMOTE/repo/web.old"
 [ "${1:-}" = "--sync" ] && exit 0
 ssh -o BatchMode=yes "$HOST" "POB_HOME=\$HOME/$REMOTE POB_TRACK=$TRACK bash \$HOME/$REMOTE/repo/web/scripts/update.sh --force; tail -n 3 \$HOME/$REMOTE/state/update.json 2>/dev/null"
 # What the self-check noticed without calling it a failure, e.g. a ready-made build that new game data has made invalid.

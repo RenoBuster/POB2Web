@@ -9,4 +9,4 @@ cd "$ROOT"
 if [ "${1:-}" = "--all" ]; then
 	git archive HEAD src runtime/lua spec manifest.xml help.txt changelog.txt | ssh -o BatchMode=yes "$HOST" "mkdir -p $REMOTE/repo && tar -x -C $REMOTE/repo"
 fi
-tar -c --exclude=node_modules --exclude=dist --exclude=.vite web | ssh -o BatchMode=yes "$HOST" "mkdir -p $REMOTE/repo && tar -x -C $REMOTE/repo"
+tar -c --exclude=.git --exclude=node_modules --exclude=dist --exclude=.vite web | ssh -o BatchMode=yes "$HOST" "mkdir -p $REMOTE/repo && tar -x -C $REMOTE/repo"
