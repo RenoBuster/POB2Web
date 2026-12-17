@@ -245,6 +245,24 @@ api.register("items.tooltip", function(params)
 	return { name = item.name, rarity = item.rarity, lines = api.tooltipLines(tooltip) }
 end)
 
+-- Puts something on for a moment, measures, and takes it off again. Items bring skills along, and the engine makes
+-- a group for each of them: one that goes and comes back stands at the end of the list, and then the number of the
+-- main skill is that of another one. So the groups are put back in their order as well.
+function api.tryOn(put, measure, back)
+	local list, main = build.skillsTab.socketGroupList, build.mainSocketGroup
+	local groups = { unpack(list) }
+	put()
+	api.recalc()
+	local ok, result = pcall(measure)
+	back()
+	for index = #list, 1, -1 do list[index] = nil end
+	for index, group in ipairs(groups) do list[index] = group end
+	build.mainSocketGroup = main
+	api.recalc()
+	if not ok then io.stderr:write("trying something on: " .. tostring(result) .. "\n") end
+	return ok, result
+end
+
 -- A new weapon for the main hand does not have to cost the Sceptre that is there: it can go into the other
 -- hand, in place of the Focus or shield. Many minion builds hold a mace and a Sceptre like that. One slot
 -- alone never shows it, so this is tried as well.
@@ -257,13 +275,22 @@ function api.otherHand(item, slotName)
 	if not sceptre or sceptre.type ~= "Sceptre" or not other then return nil end
 	local _, base = api.calculator()
 	local before, left = other.selItemId, tab.items[other.selItemId]
-	other:SetSelItemId(sceptre.id)
-	api.recalc()
-	local ok, output = pcall(function() return (api.calculator())({ repSlotName = slotName, repItem = item }) end)
-	other:SetSelItemId(before or 0)
-	api.recalc()
+	local ok, output = api.tryOn(function() other:SetSelItemId(sceptre.id) end,
+		function() return (api.calculator())({ repSlotName = slotName, repItem = item }) end,
+		function() other:SetSelItemId(before or 0) end)
 	if not ok then return nil end
 	return { keeps = sceptre.name, instead = left and left.name or nil, changes = api.compareOutputs(base, output), breaks = api.breaks(base, output) }
+end
+
+-- The original names the kind for a Focus, a shield or a quiver, and the first flask slot for every flask. This is
+-- the slot it fits into.
+local function fittingSlot(item, name)
+	local tab = itemsTab()
+	if tab.slots[name] and tab:IsItemValidForSlot(item, name) then return name end
+	for _, slot in ipairs(tab.orderedSlots) do
+		if not slot.nodeId and slot:IsShown() and tab:IsItemValidForSlot(item, slot.slotName) then return slot.slotName end
+	end
+	return tab.slots[name] and name or "Weapon 2"
 end
 
 -- Stat changes from equipping an item in a slot, as numbers. Nothing is changed.
@@ -279,6 +306,7 @@ api.register("items.preview", function(params)
 	local slotName = params.slot
 	if not slotName then
 		slotName = tab.GetComparisonSlotNameForItem and tab:GetComparisonSlotNameForItem(item) or item:GetPrimarySlot()
+		slotName = fittingSlot(item, slotName)
 	end
 	local slot = getSlot(slotName)
 	if not tab:IsItemValidForSlot(item, slot.slotName) then
@@ -303,8 +331,7 @@ api.register("items.effects", function(params)
 		api.fail("Only unique items have effects of their own.", "not_unique")
 	end
 	local name = params.slot or (tab.GetComparisonSlotNameForItem and tab:GetComparisonSlotNameForItem(item) or item:GetPrimarySlot())
-	-- For a Focus, a shield or a quiver the original names the kind, not the slot.
-	if not params.slot and not tab.slots[name] then name = "Weapon 2" end
+	if not params.slot then name = fittingSlot(item, name) end
 	local slot = getSlot(name)
 	if not tab:IsItemValidForSlot(item, slot.slotName) then
 		api.fail(item.name .. " cannot be equipped in " .. api.strip(slot.label or slot.slotName) .. ".", "wrong_slot")

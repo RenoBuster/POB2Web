@@ -782,6 +782,10 @@ textarea {
 	border-left-color: var(--brass);
 }
 
+.effect-lines > li.estimate {
+	border-left: 3px dashed var(--brass);
+}
+
 .effect-lines > li.situation,
 .effect-lines > li.counter {
 	border-left-color: var(--muted);

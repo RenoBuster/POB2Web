@@ -22,7 +22,7 @@ interface Spread {
 
 interface EffectLine {
 	line: string;
-	state: "chance" | "explained" | "counted" | "added" | "situation" | "counter" | "elsewhere" | "nothing" | "unread" | "not measured";
+	state: "chance" | "explained" | "counted" | "added" | "estimate" | "situation" | "counter" | "elsewhere" | "nothing" | "unread" | "not measured";
 	changes?: StatChange[];
 	/** What it would be worth on top if the situations in `config` applied. */
 	more?: StatChange[];
@@ -31,6 +31,8 @@ interface EffectLine {
 	why?: string;
 	note?: string;
 	pool?: Pool;
+	/** Of an estimate: the first change with half of what is assumed, and with double. */
+	span?: { low?: StatChange; high?: StatChange };
 }
 
 interface Effects {
@@ -41,11 +43,15 @@ interface Effects {
 	complete: boolean;
 	original: StatChange[];
 	expected?: StatChange[];
+	/** The same with the estimates. */
+	estimated?: StatChange[];
 	everything?: StatChange[];
 	breaks?: Break[];
 	/** Only for what is worn: what would go with it, and what would stop working. */
 	without?: StatChange[];
 	holds?: Break[];
+	/** Only for flasks and charms: how many seconds it lasts. */
+	during?: number;
 }
 
 function describe(entry: EffectLine): string {
@@ -54,6 +60,8 @@ function describe(entry: EffectLine): string {
 			return t("Counted");
 		case "added":
 			return entry.share !== undefined ? t("Added by us, {0}% of the time", Math.round(entry.share * 100)) : t("Added by us");
+		case "estimate":
+			return t("Estimate. It assumes");
 		case "situation":
 			return entry.config?.length ? t("Only in a situation. Config: {0}", entry.config.join(", ")) : t("Only in a situation");
 		case "counter":
@@ -63,7 +71,7 @@ function describe(entry: EffectLine): string {
 		case "nothing":
 			return t("Changes none of the numbers shown here");
 		case "unread":
-			return t("Not calculated");
+			return t(entry.why ? "No number fits" : "Not calculated");
 		case "chance":
 			return t("Depends on luck, not in the numbers above");
 		case "explained":
@@ -74,9 +82,11 @@ function describe(entry: EffectLine): string {
 }
 
 /** What the normal numbers leave out comes first: that is why one looks here. */
-const ORDER: EffectLine["state"][] = ["chance", "added", "situation", "explained", "counter", "unread", "not measured", "counted", "elsewhere", "nothing"];
+const ORDER: EffectLine["state"][] = ["chance", "added", "estimate", "situation", "explained", "counter", "unread", "not measured", "counted", "elsewhere", "nothing"];
 
 const sentence = (text: string) => ` ${text.charAt(0).toUpperCase()}${text.slice(1).replace(/\.$/, "")}.`;
+
+const short = (change: StatChange) => `${change.text}${change.percent !== undefined ? ` (${change.percent > 0 ? "+" : ""}${change.percent.toFixed(1)}%)` : ""}`;
 
 const percent = (value: number) => `${value > 0 ? "+" : ""}${Math.round(value)}%`;
 
@@ -152,6 +162,7 @@ export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: numb
 			)}
 			{effects && (
 				<>
+					{effects.during !== undefined && <p className="hint">{t("All of this only holds while it is in effect: {0} seconds each time.", Math.round(effects.during * 10) / 10)}</p>}
 					<div className="effect-totals">
 						<div>
 							<div className="eyebrow">{effects.replaces === effects.name ? t("Equipped now") : effects.replaces ? t("Replacing {0}", effects.replaces) : t("In the empty slot")}</div>
@@ -164,6 +175,13 @@ export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: numb
 								<div className="eyebrow">{t("With what we add")}</div>
 								<p className="sub">{t("a model, see the lines below")}</p>
 								<Changes changes={effects.expected} limit={4} />
+							</div>
+						)}
+						{effects.estimated && (
+							<div>
+								<div className="eyebrow">{t("With estimates too")}</div>
+								<p className="sub">{t("roughly, in a sample fight")}</p>
+								<Changes changes={effects.estimated} limit={4} />
 							</div>
 						)}
 						{effects.everything && (
@@ -186,11 +204,12 @@ export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: numb
 							<li key={index} className={entry.state === "chance" ? "added" : entry.state.replace(" ", "-")}>
 								<div>{entry.line}</div>
 								<div className="sub">
-									{describe(entry)}.{entry.why ? sentence(entry.why) : ""}
+									{entry.state === "estimate" ? `${describe(entry)}: ${(entry.why ?? "").replace(/\.$/, "")}.` : `${describe(entry)}.${entry.why ? sentence(entry.why) : ""}`}
 									{entry.note ? sentence(entry.note) : ""}
 								</div>
 								{entry.pool && <Luck pool={entry.pool} />}
-								{entry.changes && (entry.changes.length > 0 || entry.state === "added" || entry.state === "situation") && <Changes changes={entry.changes} limit={3} empty={t("That changes none of the numbers shown here.")} />}
+								{entry.changes && (entry.changes.length > 0 || entry.state === "added" || entry.state === "estimate" || entry.state === "situation") && <Changes changes={entry.changes} limit={3} empty={t("That changes none of the numbers shown here.")} />}
+								{entry.span?.low && entry.span.high && <div className="sub">{t("{0} to {1} if it is half of that, or double.", short(entry.span.low), short(entry.span.high))}</div>}
 								{entry.more && entry.more.length > 0 && (
 									<>
 										<div className="sub">{t("In all, if this applies too: {0}", entry.config?.join(", ") ?? "")}</div>

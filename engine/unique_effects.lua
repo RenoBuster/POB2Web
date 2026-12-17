@@ -553,17 +553,14 @@ M.translations = {
 			return { text = ("With your regeneration that is %s Life every 4 seconds, %s per second."):format(thousands(back), thousands(back / 4)) }
 		end,
 	},
-	{ -- The Wanderer
-		pattern = "^Wayfarer$",
-		make = function() return { text = "+5 to Armour and Evasion Rating and +1% to Elemental Resistances for every Waypoint you have discovered. With 50 of them that is +250 and +50%." } end,
-	},
 	{ -- Death's Harp
 		pattern = "^Bow Attacks have %+([%d%.]+)%% Surpassing chance to fire an additional Projectile$",
 		make = function(value) return { text = ("That is %.1f more arrows per attack on average. More targets are hit, one target is not hit more often."):format(value / 100) } end,
 	},
 	{ -- Keeper of the Arc
+		-- 40% less Damage from Hits that falls to 10% over 10 seconds and rises again, and the other way round for Damage over Time.
 		pattern = "^Runic Influx$",
-		make = function() return { text = "Takes turns: first less Damage from Hits, then less Damage over time. How much is not written down; before patch 1.0 it was 40% for 5 seconds each." } end,
+		make = function() return { direct = { modLib.createMod("DamageTakenWhenHit", "MORE", -25, "Unique"), modLib.createMod("DamageTakenOverTime", "MORE", -25, "Unique") }, average = true, why = "25% less of both on average: it goes back and forth between 10% and 40%" } end,
 	},
 	-- Aerisvane's Wings
 	{ pattern = "^Decimating Strike$", make = function() return { text = "Your first hit on an enemy on full Life also takes 5 to 30% of its Life, 17.5% on average. The stronger the enemy, the more that is worth." } end },
@@ -652,6 +649,26 @@ M.remarks = {
 	{ "boosted by", "Only for Wind Skills that use ground surfaces." },
 }
 
+-- Puts the words of an entry into modifiers.
+function M.resolve(made)
+	if not made then return nil end
+	if made.lines then
+		made.mods = { }
+		for _, text in ipairs(made.lines) do
+			local mods, extra = modLib.parseMod(text)
+			if not mods or extra then return nil end -- an engine that no longer knows these words
+			for _, mod in ipairs(mods) do
+				mod = copyTable(mod)
+				if made.tag then table.insert(mod, copyTable(made.tag)) end
+				table.insert(made.mods, mod)
+			end
+		end
+	end
+	made.mods = made.mods or made.direct
+	for _, mod in ipairs(made.mods or { }) do M.global(mod) end
+	return made
+end
+
 -- What a line becomes. `before` is the line above it, `undead` counts the Undead minions of the build.
 function M.translate(line, before, output, undead)
 	for _, entry in ipairs(M.translations) do
@@ -662,23 +679,7 @@ function M.translate(line, before, output, undead)
 			local a, b = found[1], found[2]
 			local made
 			if b then made = entry.make(a, b, output, undead) elseif a then made = entry.make(a, output, undead) else made = entry.make(output, undead) end
-			if not made then return nil end
-			if made.direct then
-				made.mods = made.direct
-				for _, mod in ipairs(made.mods) do M.global(mod) end
-			elseif made.lines then
-				made.mods = { }
-				for _, text in ipairs(made.lines) do
-					local mods, extra = modLib.parseMod(text)
-					if not mods or extra then return nil end -- an engine that no longer knows these words
-					for _, mod in ipairs(mods) do
-						mod = copyTable(mod)
-						if made.tag then table.insert(mod, copyTable(made.tag)) end
-						table.insert(made.mods, M.global(mod))
-					end
-				end
-			end
-			return made
+			return M.resolve(made)
 		end
 	end
 end
@@ -759,5 +760,58 @@ function M.released(mod, isSituation)
 	end)
 	return asked and M.global(copy) or copy
 end
+
+-- For unique_estimates.lua.
+M.tools = {
+	number = number, round = round, thousands = thousands, onEnemy = onEnemy, playerHits = playerHits, hitsIn = hitsIn, atLeastOnce = atLeastOnce,
+	mainSkillIs = mainSkillIs, enemyIs = enemyIs, enemyHas = resistanceOfEnemy, most = most, NO_HITS = NO_HITS, ALREADY = ALREADY,
+	output = function() return build.calcsTab.mainOutput end,
+	skillName = function()
+		local effect = mainSkill()
+		return effect and effect.name or ""
+	end,
+	showsAverage = function()
+		local _, skill = mainSkill()
+		local set = skill and skill.activeEffect and skill.activeEffect.statSet
+		return set and set.skillFlags and set.skillFlags.showAverage or false
+	end,
+	-- What a flask in use recovers in all: "lifeTotal" or "manaTotal".
+	flaskTotal = function(what)
+		for _, name in ipairs({ "Flask 1", "Flask 2" }) do
+			local slot = build.itemsTab.slots[name]
+			local item = slot and build.itemsTab.items[slot.selItemId]
+			if item and item.flaskData and number(item.flaskData[what]) > 0 then return item.flaskData[what] end
+		end
+	end,
+	-- What the Life Flask recovers per second, or nothing.
+	lifeFlask = function()
+		for _, name in ipairs({ "Flask 1", "Flask 2" }) do
+			local slot = build.itemsTab.slots[name]
+			local item = slot and build.itemsTab.items[slot.selItemId]
+			local facts = item and item.flaskData
+			if facts and number(facts.lifeTotal) > 0 and number(facts.duration) > 0 then return facts.lifeTotal / facts.duration end
+		end
+	end,
+	-- The average Thorns damage of one hit.
+	thorns = function()
+		local env = build.calcsTab.mainEnv
+		local modDB, sum = env and env.modDB, 0
+		if not modDB then return 0 end
+		for _, kind in ipairs({ "Physical", "Fire", "Cold", "Lightning", "Chaos" }) do
+			for _, edge in ipairs({ "Min", "Max" }) do
+				for _, entry in ipairs(modDB:Tabulate("BASE", { flags = ModFlag.Thorns }, kind .. edge)) do
+					if bit.band(entry.mod.flags or 0, ModFlag.Thorns) ~= 0 then sum = sum + number(entry.value) / 2 end
+				end
+			end
+		end
+		return sum * (1 + modDB:Sum("INC", { flags = ModFlag.Thorns }, "Damage") / 100)
+	end,
+	damageOf = function(output)
+		for _, stat in ipairs({ "ArmyBestDPS", "ArmyDPS", "ComboDPS", "CombinedDPS", "TotalDPS" }) do
+			if number(output[stat]) > 0 then return output[stat] end
+		end
+		return 0
+	end,
+}
 
 return M

@@ -63,6 +63,15 @@ local function edit(raw, change)
 		if lines[2] ~= change.was then return nil, "its base is no longer " .. change.was end
 		lines[2] = change.base
 	end
+	-- An original without implicits has no line that says how many there are. It belongs below the head of the item.
+	if change.implicits then
+		local head, counted = 2, false
+		for index, line in ipairs(lines) do
+			counted = counted or line:match("^Implicits: %d") ~= nil
+			if index == head + 1 and (line:match("^%u%l+: ") or line:match("^Requires ") or line:match("^LevelReq")) then head = index end
+		end
+		if not counted then table.insert(lines, head + 1, "Implicits: 0") end
+	end
 	local cut = { }
 	for _, line in ipairs(change.cut or { }) do cut[line] = true end
 	local out, placed, skip = { }, false, 0

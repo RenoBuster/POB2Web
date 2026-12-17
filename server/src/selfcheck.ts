@@ -491,6 +491,16 @@ async function checkNewBuild(): Promise<void> {
 		check(stolen?.pool?.best[0]?.changes.length > 0, "and the modifiers that are worth most are named");
 		const unknown = line(await bow.effects("Serpent's Egg"), "additional Charge");
 		check(unknown?.state === "unread" && unknown.changes === undefined, "a line nobody can put into a number gets none");
+		// Estimates (engine/unique_estimates.lua): apart from the rest, with what they assume and how far off they may be.
+		const roots = await bow.effects("Kaom's Roots");
+		const wake = line(roots, "Trigger Mountain's Wake");
+		check(wake?.state === "estimate" && /deals [\d,]+ each time/.test(wake.why) && big(wake.changes, "ComboDPS") > 0, `a skill that an item uses by itself is estimated (${wake?.why})`);
+		check(wake?.span?.low?.diff * 1.9 < wake?.changes[0].diff && wake?.span?.high?.diff > wake?.changes[0].diff * 1.9, "and the estimate says what half and double would make");
+		check(roots.expected === undefined && big(roots.estimated, "ComboDPS") > big(roots.original, "ComboDPS"), "estimates have a sum of their own");
+		const axe = await bow.effects("The Fall of the Axe");
+		check(axe.during > 0 && big(line(axe, "Onslaught")?.changes, "TotalDPS") > 0, `a charm is measured while it is in effect (${axe.during} seconds)`);
+		const belly = line(await bow.effects("Belly of the Beast"), "can Overflow Maximum Life");
+		check(belly?.state === "estimate" && big(belly.changes, "TotalEHP") > 0, "Life above the maximum counts as protection");
 		const rare = await bow.call("items.effects", { text: "Rarity: RARE\nCheck Loop\nRuby Ring" }).then(() => "measured", (error: Error) => error.message);
 		check(rare !== "measured", "items that are not unique are left alone");
 
@@ -525,6 +535,7 @@ async function checkNewBuild(): Promise<void> {
 		});
 		const looked = await bow.call("items.checkUniques");
 		check(looked.count > 400 && looked.failed.length === 0, `all ${looked.count} uniques can be read${looked.failed.length ? `, but not ${looked.failed.slice(0, 3).join("; ")}` : ""}`);
+		if (looked.open.length) notes.push(`${looked.open.length} lines of uniques have neither a number nor a word: ${looked.open.slice(0, 4).join("; ")}`);
 		// Uniques the game has and the original does not, or not as they are now (engine/game_data.lua). None of this
 		// may stop a new release of the original from going live.
 		const ahead = await bow.call("items.gameData");
@@ -543,6 +554,13 @@ async function checkNewBuild(): Promise<void> {
 		const bones = await army.effects("Bonemeld");
 		check(big(line(bones, "Chance to Block per Undead")?.changes, "TotalEHP") > 0 && line(bones, "Armour per Undead")?.state === "added" && line(bones, "Minions Revive")?.state === "explained", "Bonemeld counts the Undead minions of the build");
 		check(bones.breaks?.some((entry: any) => entry.kind === "spirit"), "and says that the Spirit of the old amulet would be missing");
+		// The order of the skill groups must survive trying an item on that replaces one with a skill of its own.
+		const caught = await open("tests/fixtures/witch-infernalist.xml");
+		const groupsOf = async () => JSON.stringify((await caught.call("skills.list")).groups.map((entry: any) => entry.gems.map((gem: any) => gem.name)));
+		const order = await groupsOf();
+		const vigil = await caught.effects("Dusk Vigil");
+		check(line(vigil, "Trigger Ember Fusillade")?.changes?.[0]?.diff > 0 && (await groupsOf()) === order, "trying an item on puts the skills back in their order");
+		await sessions.remove(caught.id);
 		// Since patch 1.0.0c the fire spells of a Demon Magus bring Raging Spirits.
 		await sessions.trial(army.id, async (inner) => {
 			await inner("skills.addGroup", { gems: [{ name: "Raging Spirits", level: 10 }] });

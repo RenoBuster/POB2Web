@@ -39,8 +39,8 @@ local function compareStatList(statList, actor, baseOutput, newOutput, into, pre
 	end
 end
 
--- Not part of the engine's own stats: see combos.lua.
-local comboStats = { { stat = "ComboDPS", label = "Combo DPS", fmt = ".1f", compPercent = true }, { stat = "ArmyDPS", label = "Army DPS", fmt = ".1f", compPercent = true }, { stat = "ArmyBestDPS", label = "Army DPS with minions adjusted to Spirit", fmt = ".1f", compPercent = true }, { stat = "ArmyElementalMaximumHitTaken", label = "Minion Elemental Max Hit", fmt = "d", compPercent = true } }
+-- Not part of the engine's own stats: see combos.lua. AddedDPS comes from unique_estimates.lua.
+local comboStats = { { stat = "AddedDPS", label = "DPS on top of your main skill", fmt = ".1f" }, { stat = "ComboDPS", label = "Combo DPS", fmt = ".1f", compPercent = true }, { stat = "ArmyDPS", label = "Army DPS", fmt = ".1f", compPercent = true }, { stat = "ArmyBestDPS", label = "Army DPS with minions adjusted to Spirit", fmt = ".1f", compPercent = true }, { stat = "ArmyElementalMaximumHitTaken", label = "Minion Elemental Max Hit", fmt = "d", compPercent = true } }
 
 function api.compareOutputs(baseOutput, newOutput)
 	local changes = { }

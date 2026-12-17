@@ -61,6 +61,19 @@ Numbers the game data of Path of Building does not have. Read on poe2db.tw on 17
 | Finality | 100% increased Critical Hit Chance with Final Strikes |
 | Fear Incarnate | 10% increased Culling Strike Threshold each, 20 at most, 10 seconds |
 | Sundered Armour | 25% increased Physical Damage taken from Hits |
+| Overflow | Recovery can go up to 1.5 times the maximum |
+| Runic Influx | 40% less Damage taken from Hits that falls to 10% over 10 seconds and rises again; the other way round for Damage over Time. 25% of both on average |
+| Leviathan Scales | 4% more Armour and +25% of Armour also applies to Lightning Damage each, 10 at most, one lost when Stunned |
+| Aftershock | The damage of the initial impact again, in the same area, if nothing else is said |
+| Ancestral Boost | 30% more damage and 25% increased area. Strikes get two spirits that Echo them instead; the engine counts those as two more targets |
+| Corrupted Blood | Doubles the Life lost until it is used up. Up to half of the maximum Life by default |
+| Aggravated Bleeding, Aggravated Ignite | 100% extra damage |
+| Soul Eater | 1% increased Skill Speed for each Soul, 50 at most, one lost every 0.5 seconds after 4 seconds without a new one |
+| Rage | 1% more Attack damage each, 30 at most, one lost every 0.2 seconds after 4 seconds without a new one |
+| Broken Armour | Fully Broken for 15 seconds (4 on players): no Armour and 25% increased Physical damage from Hits |
+| Culling Strike | Normal 35%, Magic 20%, Rare 10%, Unique 5% of Life |
+| Spirit Of The Boar on a player | 20% of Damage as Extra Physical, 8% reduced damage taken, 50% increased Magnitude of Bleeding |
+| Charges | Nothing by themselves, 15 seconds, 3 of each kind by default |
 | Exposure | 30% by poe2db.tw, 20% in Path of Building. Open which is right |
 | Lucky, Unlucky | Rolled twice, the better or the worse counts. Damage of monsters varies by 20% (game data), so Unlucky is 6.7% less on average |
 
