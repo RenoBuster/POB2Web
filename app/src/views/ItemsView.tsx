@@ -3,12 +3,12 @@ import { useApp } from "../store";
 import { t } from "../i18n";
 import { useDebounced, useEngine } from "../hooks";
 import { AttributeHint } from "./AttributeHint";
-import { Changes } from "./Changes";
+import { Breaks, Changes } from "./Changes";
 import { NoteField } from "./NoteField";
 import { SetBar } from "./SetBar";
 import { TipBody } from "./TreeView";
 import { UniqueEffects } from "./UniqueEffects";
-import type { ItemInfo, ItemsData, SlotInfo, StatChange, TipLine, Uncounted } from "../types";
+import type { Break, ItemInfo, ItemsData, SlotInfo, StatChange, TipLine, Uncounted } from "../types";
 
 const RARITY: Record<string, string> = { NORMAL: "#c8c8c8", MAGIC: "#8f8fff", RARE: "#f2e06b", UNIQUE: "#d07a3c", RELIC: "#60c060" };
 
@@ -21,6 +21,7 @@ interface Preview {
 	slot: string;
 	replaces?: string;
 	changes: StatChange[];
+	breaks?: Break[];
 	unique?: boolean;
 	uncounted?: Uncounted;
 }
@@ -238,18 +239,18 @@ function SlotDetail({ slot, item, items }: { slot?: SlotInfo; item?: ItemInfo; i
 function Alternatives({ slot, items, currentId }: { slot: SlotInfo; items: ItemInfo[]; currentId?: number }) {
 	const call = useApp((state) => state.call);
 	const revision = useApp((state) => state.summary?.revision);
-	const [options, setOptions] = useState<{ item: ItemInfo; changes: StatChange[] }[]>([]);
+	const [options, setOptions] = useState<{ item: ItemInfo; changes: StatChange[]; breaks?: Break[] }[]>([]);
 
 	useEffect(() => {
 		let alive = true;
 		setOptions([]);
 		void (async () => {
-			const found: { item: ItemInfo; changes: StatChange[] }[] = [];
+			const found: { item: ItemInfo; changes: StatChange[]; breaks?: Break[] }[] = [];
 			for (const item of items) {
 				if (item.id === currentId || item.equippedIn || (item.fits && !item.fits.includes(slot.slot))) continue;
 				const reply = await call<Preview>("items.preview", { itemId: item.id, slot: slot.slot }, { quiet: true }).catch(() => undefined);
 				if (!alive) return;
-				if (reply) found.push({ item, changes: reply.changes });
+				if (reply) found.push({ item, changes: reply.changes, breaks: reply.breaks });
 			}
 			if (alive) setOptions(found);
 		})();
@@ -262,11 +263,12 @@ function Alternatives({ slot, items, currentId }: { slot: SlotInfo; items: ItemI
 	return (
 		<section className="stack">
 			<div className="eyebrow group">{t("Other items in this build that fit here")}</div>
-			{options.map(({ item, changes }) => (
+			{options.map(({ item, changes, breaks }) => (
 				<div key={item.id} className="option">
 					<div>
 						<b style={{ color: rarityColour(item.rarity) }}>{item.name}</b>
 						{item.inSets?.length ? <span className="sub"> {t("from {0}", item.inSets.join(", "))}</span> : null}
+						<Breaks breaks={breaks} />
 						<Changes changes={changes} limit={6} />
 					</div>
 					<button onClick={() => void call("items.equip", { slot: slot.slot, itemId: item.id })}>{t("Equip")}</button>
@@ -311,6 +313,7 @@ function PasteItem({ slot, onDone }: { slot?: SlotInfo; onDone: () => void }) {
 					<div>
 						<b>{preview.name}</b>
 						<div className="sub">{preview.replaces ? t("replaces {0}", preview.replaces) : t("for {0}", preview.slot)}</div>
+						<Breaks breaks={preview.breaks} />
 						<Changes changes={preview.changes} limit={14} />
 						{preview.unique && <UniqueEffects text={settled} slot={preview.slot} uncounted={preview.uncounted} />}
 					</div>
@@ -413,6 +416,7 @@ function UniqueSearch({ slot, onDone }: { slot?: SlotInfo; onDone: () => void })
 						{preview && (
 							<>
 								<div className="eyebrow group">{preview.replaces ? t("Replacing {0}", preview.replaces) : t("Would change")}</div>
+								<Breaks breaks={preview.breaks} />
 								<Changes changes={preview.changes} limit={14} />
 								{preview.unique && <UniqueEffects text={chosen.text} slot={preview.slot} uncounted={preview.uncounted} />}
 							</>

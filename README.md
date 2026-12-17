@@ -120,9 +120,11 @@ Also good to know:
 - **In words:** what protects over several hits, or gives charges, with the numbers of your build. Example: "Hits that take less than 416 from your Life never kill you."
 - **Not calculated:** loot, effects on allies, triggers and everything else no honest number fits.
 
+The most important thing about a unique is often none of its lines, but what it makes possible. Every item comparison now says what would stop working: Spirit that is in use, and requirements of gems and items. In 138 builds of other players (mostly minions), the uniques they wear beat a typical rare in 25% of the cases by damage and hit pool alone, and in about 70% once that is counted.
+
 From that come up to three comparisons with the item you wear: as Path of Building counts it, with what we add, and in its best moments. The original number never changes, and what depends on luck stays out of all three.
 
-What is not known: how often each monster modifier occurs, whether the same one stacks, and which Shrines The Hammer of Faith can give. All modifiers count as equally likely, and the 49 of 73 without a published number count as nothing, so Headhunter is rather too low than too high. Jewels, flasks and charms are not measured.
+What is not known: how often each monster modifier occurs, whether the same one stacks, and which Shrines The Hammer of Faith can give. All modifiers count as equally likely, and the 49 of 73 without a published number count as nothing, which makes Headhunter too low. Each Rare monster counts with four modifiers, the most it has by default, and single gains are multiplied, which makes it too high (by 0 to 8% against whole sets calculated together). Jewels, flasks and charms are not measured.
 
 ## The file for the build planner in the game
 

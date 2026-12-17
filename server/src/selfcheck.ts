@@ -508,6 +508,38 @@ async function checkNewBuild(): Promise<void> {
 			else check(["added", "situation", "nothing", "chance", "explained"].includes(state as string), `${name}: its line "${part}" is put into words the engine knows (${state})`);
 		}
 		await sessions.remove(bare.id);
+		// The same gain as the original gives once the option is switched on in the Config. On armour a modifier
+		// without its condition would only count for the piece itself.
+		const vest = line(await bow.effects("Foxshade"), "when on Full Life");
+		const ringText = await bow.text("Blackheart");
+		const vestText = await bow.text("Foxshade"); // not inside the trial: it has the session to itself
+		await sessions.trial(bow.id, async (inner) => {
+			await inner("config.set", { var: "conditionFullLife", value: true });
+			const switched = line(await inner<any>("items.effects", { text: vestText }), "when on Full Life");
+			check(vest?.state === "situation" && switched?.state === "counted" && Math.abs(big(vest.changes, "Evasion") - big(switched.changes, "Evasion")) < 1, `a situation is worth what the original says once it is switched on (${big(vest?.changes, "Evasion")} Evasion Rating)`);
+		});
+		await sessions.trial(bow.id, async (inner) => {
+			await inner("config.set", { var: "conditionEnemyIntimidated", value: true });
+			check(line(await inner<any>("items.effects", { text: ringText }), "Intimidate")?.state === "nothing", "an effect that is switched on already is not added a second time");
+		});
+		const looked = await bow.call("items.checkUniques");
+		check(looked.count > 400 && looked.failed.length === 0, `all ${looked.count} uniques can be read${looked.failed.length ? `, but not ${looked.failed.slice(0, 3).join("; ")}` : ""}`);
+		// What an item makes possible: Spirit that is in use, and requirements that another attribute meets.
+		const army = await open("presets/vaal-guard-infernalist.xml");
+		const dawn = await army.text("Enfolding Dawn");
+		check(line(await army.effects("Blackheart"), "Intimidate")?.state === "nothing", "minions do not trigger what asks for hits of the player");
+		await sessions.trial(army.id, async (inner) => {
+			const robe = (await inner<any>("items.list", {})).items.find((item: any) => item.equippedIn === "Body Armour");
+			await inner("items.add", { text: dawn, slot: "Body Armour" });
+			const guards = (await inner<any>("skills.list", {})).groups.find((group: any) => group.gems[0]?.summons === "spectre");
+			await inner("skills.updateGem", { group: guards.index, gem: 1, count: 10 });
+			const back = await inner<any>("items.preview", { itemId: robe.id, slot: "Body Armour" });
+			check(back.breaks?.some((entry: any) => entry.kind === "spirit" && entry.missing > 0), `taking a unique off that gives Spirit is said to break the build (${back.breaks?.[0]?.text ?? "nothing said"})`);
+			const worn = await inner<any>("items.effects", { itemId: (await inner<any>("items.list", {})).items.find((item: any) => item.equippedIn === "Body Armour").id, slot: "Body Armour" });
+			check(worn.holds?.length > 0 && worn.without?.length > 0, "and a worn unique says what depends on it");
+		});
+		check((await bow.call("items.preview", { text: await bow.text("Blackheart"), slot: ring.slot })).breaks === undefined, "an item that breaks nothing does not say so");
+		await sessions.remove(army.id);
 		const told = await runner.run("measure_unique", { item_text: await caster.text("Blackheart") });
 		check(!told.isError && told.content.includes("with_additions"), "the assistant can measure a unique");
 		check(steady((await sessions.exportXml(bow.id)).xml) === steady(before), "measuring uniques leaves the build untouched");

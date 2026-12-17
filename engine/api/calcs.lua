@@ -53,6 +53,26 @@ function api.compareOutputs(baseOutput, newOutput)
 	return api.array(changes)
 end
 
+-- What a change makes impossible that worked before: Spirit that skills already use, requirements of gems and
+-- items. The numbers of the character sheet do not say so, they go on as if all of it still worked. This is
+-- where many unique items have their worth: what they allow, not what they add.
+function api.breaks(before, after)
+	local out = { }
+	local function number(output, key) return tonumber(output[key]) or 0 end
+	local left, now = number(before, "SpiritUnreserved"), number(after, "SpiritUnreserved")
+	if now < 0 and now < left then
+		out[#out + 1] = { kind = "spirit", missing = math.ceil(-now), text = s_format("%d Spirit would be missing for the skills and minions you use now.", math.ceil(-now)) }
+	end
+	for _, attribute in ipairs({ { "Str", "Strength" }, { "Dex", "Dexterity" }, { "Int", "Intelligence" } }) do
+		local had = math.max(number(before, "Req" .. attribute[1]) - number(before, attribute[1]), 0)
+		local short = math.max(number(after, "Req" .. attribute[1]) - number(after, attribute[1]), 0)
+		if short > had then
+			out[#out + 1] = { kind = "attribute", missing = short, text = s_format("You would be %d %s short for your gems and items.", short, attribute[2]) }
+		end
+	end
+	return #out > 0 and api.array(out) or nil
+end
+
 -- Evaluate a hypothetical change without keeping it. `override` uses the engine's own
 -- calculator overrides (addNodes, removeNodes, repSlotName/repItem, ...).
 function api.whatIf(override)

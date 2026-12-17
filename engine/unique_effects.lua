@@ -21,8 +21,25 @@ local RECENTLY = 4
 
 local function number(value) return type(value) == "number" and value == value and value or 0 end
 
+local function mainSkill()
+	local env = build.calcsTab.mainEnv
+	local skill = env and env.player and env.player.mainSkill
+	return skill and skill.activeEffect and skill.activeEffect.grantedEffect, skill
+end
+
+-- Does the player hit with the main skill? Minions hit for themselves, and some skills never hit. Speed and
+-- hit chance have a number there all the same.
+local function playerHits()
+	local _, skill = mainSkill()
+	local set = skill and skill.activeEffect and skill.activeEffect.statSet
+	local flags = set and set.skillFlags or skill and skill.skillFlags or { }
+	return flags.hit and not skill.minion and true or false
+end
+local NO_HITS = "Your main skill does not hit by itself: minions and Damage over Time do not trigger this."
+
 -- How many hits land in so many seconds.
 local function hitsIn(output, seconds)
+	if not playerHits() then return 0 end
 	return number(output.HitSpeed or output.Speed) * number(output.HitChance or 100) / 100 * seconds
 end
 
@@ -54,19 +71,14 @@ end
 -- `onEnemy` tells whether the condition is asked of the enemy.
 function M.share(tag, onEnemy, output)
 	local entry = (onEnemy and ENEMY_SHARES or SHARES)[tag.var or ""]
-	if not entry then return nil end
+	-- Without hits of one's own nothing follows: then it depends on the fight like everything else.
+	if not entry or entry.text and not playerHits() then return nil end
 	local share = entry.share(output)
 	if tag.neg then share = 1 - share end
 	return share, entry.text
 end
 
 -- ---------------------------------------------------------------- lines the engine does not know
-
-local function mainSkill()
-	local env = build.calcsTab.mainEnv
-	local skill = env and env.player and env.player.mainSkill
-	return skill and skill.activeEffect and skill.activeEffect.grantedEffect, skill
-end
 
 -- Skill types are named by the engine; one it does not have is not asked for.
 local function mainSkillIs(kind)
@@ -81,7 +93,47 @@ end
 local function round(value) return math.floor(value + 0.5) end
 local function thousands(value) return formatNumSep(tostring(round(value))) end
 
+-- What the original counts already, because it is switched on in the Config or comes from elsewhere. The same
+-- effect twice is no more than once, and stacks have a limit.
+local ALREADY = "The original counts this already: it is switched on in the Config, or comes from something else."
+local function enemyIs(condition)
+	local env = build.calcsTab.mainEnv
+	return env and env.enemyDB and env.enemyDB:Flag(nil, "Condition:" .. condition) or false
+end
+local function stacksOnEnemy(name)
+	local env = build.calcsTab.mainEnv
+	return env and env.enemyDB and number(env.enemyDB:Sum("BASE", nil, "Multiplier:" .. name)) or 0
+end
+local function stacksOnYou(name)
+	local env = build.calcsTab.mainEnv
+	return env and env.modDB and number(env.modDB:Sum("BASE", nil, "Multiplier:" .. name)) or 0
+end
+local function criticalWeakness()
+	local input = build.configTab.input
+	return input.conditionEnemyCriticalWeakness and (tonumber(input.enemyCriticalWeaknessStacks) or 10) or 0
+end
+-- So many more Withered, 5% increased Damage over Time taken each, 10 in all.
+local function withered(stacks)
+	local more = math.min(stacks, 10 - stacksOnEnemy("WitheredStack"))
+	return more > 0.005 and { onEnemy("DamageTakenOverTime", "INC", 5 * more) } or nil
+end
+
+local function permanentWithered(situation)
+	local more = withered(10)
+	if not more then return { nothing = ALREADY } end
+	return { direct = more, situation = situation, note = "Withered only raises Damage over Time." }
+end
+
 local INTIMIDATE = "Nearby Enemies are Intimidated"
+local function intimidate(entry)
+	if enemyIs("Intimidated") then return { nothing = ALREADY } end
+	entry.lines = { INTIMIDATE }
+	return entry
+end
+local function blind(situation)
+	if enemyIs("Blinded") then return { nothing = ALREADY } end
+	return { lines = { "Nearby Enemies are Blinded" }, situation = situation }
+end
 
 -- "Unlucky things are rolled twice and the worse result used" (the game's glossary). Damage of monsters
 -- goes 20% up and down (`damageSpread` in the game data: 581 of the 612 monsters a Spectre gem can hold). The lower one of
@@ -118,7 +170,7 @@ M.translations = {
 	{ -- Keeper of the Arc: 5 seconds this, then 5 seconds less damage over time.
 		pattern = "^Take ([%d%.]+)%% less Damage from Hits$", after = "^Alternating every",
 		make = function(value)
-			return { lines = { value .. "% less Damage taken from Hits" }, share = 0.5, why = "half of the time, because it alternates", note = "The other half, less Damage over time, is counted by the original all the time." }
+			return { lines = { value .. "% less Damage taken from Hits" }, share = 0.5, average = true, why = "half of the time, because it alternates", note = "The other half, less Damage over time, is counted by the original all the time." }
 		end,
 	},
 	{ -- Twisted Empyrean
@@ -126,19 +178,22 @@ M.translations = {
 		make = function(value)
 			local effect = mainSkill()
 			local weapons = effect and effect.weaponTypes or { }
-			if not (weapons["One Hand Mace"] or weapons["Two Hand Mace"]) then return { nothing = "Your main skill is not a Mace skill." } end
+			local mace = next(weapons) ~= nil
+			for weapon in pairs(weapons) do mace = mace and weapon:find("Mace") ~= nil end
+			if not mace then return { nothing = "Your main skill is not a Mace skill." } end
 			return { lines = { value .. "% of Fire Damage Converted to Cold Damage" } }
 		end,
 	},
 	{ -- Blackheart
 		pattern = "^([%d%.]+)%% chance to Intimidate Enemies for ([%d%.]+) seconds on Hit$",
 		make = function(chance, seconds, output)
-			return { lines = { INTIMIDATE }, share = atLeastOnce(output, tonumber(chance), tonumber(seconds)), why = "the share of the time the enemy is Intimidated, from your speed and hit chance" }
+			if not playerHits() then return { nothing = NO_HITS } end
+			return intimidate { average = true, share = atLeastOnce(output, tonumber(chance), tonumber(seconds)), why = "the share of the time the enemy is Intimidated, from your speed and hit chance" }
 		end,
 	},
 	-- Kaom's Heart, Wulfsbane
-	{ pattern = "^Intimidate enemies when they Hit you$", make = function() return { lines = { INTIMIDATE }, situation = "after the enemy has hit you" } end },
-	{ pattern = "^Intimidate Enemies on Block for [%d%.]+ seconds$", make = function() return { lines = { INTIMIDATE }, situation = "after you have blocked" } end },
+	{ pattern = "^Intimidate enemies when they Hit you$", make = function() return intimidate { situation = "after the enemy has hit you" } end },
+	{ pattern = "^Intimidate Enemies on Block for [%d%.]+ seconds$", make = function() return intimidate { situation = "after you have blocked" } end },
 	{ -- Veilpiercer
 		pattern = "^([%d%.]+)%% increased Damage with Hits against targets in your Presence$",
 		make = function(value) return { lines = { value .. "% increased Damage with Hits" }, situation = "while the enemy is in your Presence" } end,
@@ -151,15 +206,18 @@ M.translations = {
 		make = function() return { pool = "shrine", unit = "always two at a time", note = "Which Shrines it can give is not written down; we count all that deal no damage themselves." } end,
 	},
 	-- The Sunken Vessel, The Burrower, The Barrow Dweller
-	{ pattern = "^Physical Damage of Enemies Hitting you is Unlucky$", make = function() return { direct = { modLib.createMod("PhysicalDamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, why = UNLUCKY_WHY } end },
-	{ pattern = "^Lightning Damage of Enemies Hitting you is Unlucky$", make = function() return { direct = { modLib.createMod("LightningDamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, why = UNLUCKY_WHY } end },
-	{ pattern = "^Damage of Enemies Hitting you is Unlucky while you are on Low Life$", make = function() return { direct = { modLib.createMod("DamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, situation = "while you are on Low Life", note = UNLUCKY_WHY } end },
+	{ pattern = "^Physical Damage of Enemies Hitting you is Unlucky$", make = function() return { direct = { modLib.createMod("PhysicalDamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, average = true, why = UNLUCKY_WHY } end },
+	{ pattern = "^Lightning Damage of Enemies Hitting you is Unlucky$", make = function() return { direct = { modLib.createMod("LightningDamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, average = true, why = UNLUCKY_WHY } end },
+	{ pattern = "^Damage of Enemies Hitting you is Unlucky while you are on Low Life$", make = function() return { direct = { modLib.createMod("DamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, average = true, situation = "while you are on Low Life", note = UNLUCKY_WHY } end },
 	{ -- The Wicked Quill. Withered: 5% increased Damage over Time taken each, 10 at most.
 		pattern = "^Spells have a ([%d%.]+)%% chance to inflict Withered for ([%d%.]+) seconds on Hit$",
 		make = function(chance, seconds, output)
 			if not mainSkillIs("Spell") then return { nothing = "Your main skill is not a Spell." } end
+			if not playerHits() then return { nothing = NO_HITS } end
 			local stacks = math.min(hitsIn(output, tonumber(seconds)) * chance / 100, 10)
-			return { direct = { onEnemy("DamageTakenOverTime", "INC", 5 * stacks) }, why = ("%.1f Withered on the enemy, from your speed and hit chance"):format(stacks), note = "It only raises Damage over Time." }
+			local more = withered(stacks)
+			if not more then return { nothing = ALREADY } end
+			return { direct = more, why = ("%.1f Withered on the enemy, from your speed and hit chance"):format(stacks), note = "It only raises Damage over Time." }
 		end,
 	},
 	{ -- Blackflame
@@ -170,19 +228,22 @@ M.translations = {
 		pattern = "^Critical Hits with Spells apply ([%d%.]+) Stack of Critical Weakness$",
 		make = function(count, output)
 			if not mainSkillIs("Spell") then return { nothing = "Your main skill is not a Spell." } end
-			local stacks = math.min(hitsIn(output, 8) * number(output.CritChance) / 100 * count, 10)
+			if not playerHits() then return { nothing = NO_HITS } end
+			local stacks = math.min(hitsIn(output, 8) * number(output.CritChance) / 100 * count, 10 - criticalWeakness())
+			if stacks <= 0 then return { nothing = ALREADY } end
 			return { direct = { onEnemy("SelfCritChance", "BASE", stacks) }, why = ("%.1f Critical Weakness on the enemy, from your speed and critical hit chance"):format(stacks) }
 		end,
 	},
 	-- Cospri's Will, and the other line of Blackflame: sooner or later there are 10, 5% increased Damage over Time taken each.
-	{ pattern = "^Withered you inflict has infinite Duration$", make = function() return { direct = { onEnemy("DamageTakenOverTime", "INC", 50) }, situation = "once 10 Withered are on the enemy, and then they stay", note = "Withered only raises Damage over Time." } end },
-	{ pattern = "^Withered does not expire on Enemies Ignited by you$", make = function() return { direct = { onEnemy("DamageTakenOverTime", "INC", 50) }, situation = "once 10 Withered are on an Ignited enemy, and then they stay", note = "Withered only raises Damage over Time." } end },
+	{ pattern = "^Withered you inflict has infinite Duration$", make = function() return permanentWithered("once 10 Withered are on the enemy, and then they stay") end },
+	{ pattern = "^Withered does not expire on Enemies Ignited by you$", make = function() return permanentWithered("once 10 Withered are on an Ignited enemy, and then they stay") end },
 	{ -- Wake of Destruction
 		pattern = "^Drop Shocked Ground while moving, lasting [%d%.]+ seconds$",
 		make = function()
 			-- What a Shock does at least, from the engine's own table.
 			local shock = data.nonDamagingAilment and data.nonDamagingAilment.Shock
 			if not shock or not shock.default then return nil end
+			if enemyIs("Shocked") then return { nothing = ALREADY } end -- only the strongest Shock counts
 			return { direct = { onEnemy("DamageTaken", "INC", shock.default) }, situation = "while the enemy stands on it", note = ("Counted with %d%% increased Damage taken."):format(shock.default) }
 		end,
 	},
@@ -204,7 +265,11 @@ M.translations = {
 	},
 	{ -- Silverthorne
 		pattern = "^Parrying applies 10 Stacks of Critical Weakness$",
-		make = function() return { direct = { onEnemy("SelfCritChance", "BASE", 10) }, situation = "for 8 seconds after a Parry" } end,
+		make = function()
+			local more = 10 - criticalWeakness()
+			if more <= 0 then return { nothing = ALREADY } end
+			return { direct = { onEnemy("SelfCritChance", "BASE", more) }, situation = "for 8 seconds after a Parry" }
+		end,
 	},
 	{ -- Amor Mandragora. Druidic Prowess: 10% increased Skill Speed each, 3 at most, 10 seconds.
 		pattern = "^Gain 1 Druidic Prowess for every 20 total Rage spent$",
@@ -222,9 +287,14 @@ M.translations = {
 		pattern = "^Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential$",
 		make = function() return { lines = { "200% increased Damage", "100% increased Armour", "100% increased Energy Shield" }, situation = "right after shapeshifting with 10 Unbound Potential", note = "One of them is lost every 5 seconds." } end,
 	},
-	{ -- The Black Insignia. Tailwind as Path of Building has it: 3% Skill Speed, 15% Evasion, 1% Movement Speed each, 10 at most.
+	{ -- The Black Insignia. What 10 Tailwind do is known to the engine: 2% Speed, 10% Evasion Rating, 1% Movement Speed each.
 		pattern = "^Gain Tailwind on Critical Hit, no more than once per second$",
-		make = function() return { lines = { "30% increased Skill Speed", "150% increased Evasion Rating", "10% increased Movement Speed" }, situation = "with 10 Tailwind, after 10 seconds without being hit" } end,
+		make = function()
+			if not playerHits() then return { nothing = NO_HITS } end
+			local more = 10 - stacksOnYou("Tailwind")
+			if more <= 0 then return { nothing = ALREADY } end
+			return { direct = { modLib.createMod("Multiplier:Tailwind", "BASE", more, "Unique") }, situation = "with 10 Tailwind, after 10 seconds without being hit" }
+		end,
 	},
 	{ -- Dustbloom. Fragile Regrowth: all are lost when hit, each recovers 10% of maximum Life and Mana.
 		pattern = "^Gain 1 Fragile Regrowth each second$",
@@ -246,19 +316,20 @@ M.translations = {
 		make = function() return { direct = { onEnemy("PhysicalDamageTaken", "INC", 25, ModFlag.Hit) }, situation = "once the enemy's Armour is Sundered" } end,
 	},
 	-- Blessed Bonds. Exposure lasts 4 seconds. The engine counts it as -20% to the Resistance (poe2db.tw: 30%), less on bosses.
-	{ pattern = "^Inflict Cold Exposure on Igniting an Enemy$", make = function(output) return { direct = { onEnemy("ColdExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.IgniteChance), 4), why = "how often you Ignite" } end },
-	{ pattern = "^Inflict Fire Exposure on Shocking an Enemy$", make = function(output) return { direct = { onEnemy("FireExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.ShockChance), 4), why = "how often you Shock" } end },
-	{ pattern = "^Inflict Lightning Exposure on Critical Hit$", make = function(output) return { direct = { onEnemy("LightningExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.CritChance), 4), why = "how often you crit" } end },
+	{ pattern = "^Inflict Cold Exposure on Igniting an Enemy$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("ColdExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.IgniteChance), 4), why = "how often you Ignite" } end },
+	{ pattern = "^Inflict Fire Exposure on Shocking an Enemy$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("FireExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.ShockChance), 4), why = "how often you Shock" } end },
+	{ pattern = "^Inflict Lightning Exposure on Critical Hit$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("LightningExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.CritChance), 4), why = "how often you crit" } end },
 	{ -- Brutus' Lead Sprinkler
 		pattern = "^Hits with this Weapon have ([%d%.]+)%% chance to Trigger Molten Shower per 25 Strength$",
 		make = function(chance, output)
+			if not playerHits() then return { nothing = NO_HITS } end
 			local perSecond = hitsIn(output, 1) * math.min(chance / 100 * math.floor(number(output.Str) / 25), 1)
 			return { text = ("That is %.1f Molten Shower per second with your Strength and speed. What one of them deals is in the Skills tab once you wear the item."):format(perSecond) }
 		end,
 	},
 	-- The Pandemonius, Murkshaft
-	{ pattern = "^Blind Chilled enemies on Hit$", make = function() return { lines = { "Nearby Enemies are Blinded" }, situation = "while the enemy is Chilled" } end },
-	{ pattern = "^Blind Targets when you Poison them$", make = function() return { lines = { "Nearby Enemies are Blinded" }, situation = "while the enemy is Poisoned" } end },
+	{ pattern = "^Blind Chilled enemies on Hit$", make = function() return blind("while the enemy is Chilled") end },
+	{ pattern = "^Blind Targets when you Poison them$", make = function() return blind("while the enemy is Poisoned") end },
 	{ -- Defiance of Destiny
 		pattern = "^Recover ([%d%.]+)%% of Missing Life before being Hit by an Enemy$",
 		make = function(value, output)
@@ -281,6 +352,7 @@ M.translations = {
 	{ -- Redflare Conduit: from none to one below the maximum, then all are gone. Each number is there equally long.
 		pattern = "^([%d%.]+)%% chance to gain a Power Charge on Hit$",
 		make = function(chance, output)
+			if not playerHits() then return { nothing = NO_HITS } end
 			local most, perSecond = number(output.PowerChargesMax), hitsIn(output, 1) * chance / 100
 			if most < 1 or perSecond <= 0 then return nil end
 			return { text = ("You gain %.1f Power Charges per second. Because you lose all at the maximum of %d, you have %.1f on average."):format(perSecond, most, (most - 1) / 2) }
@@ -289,6 +361,7 @@ M.translations = {
 	{ -- Voll's Protector
 		pattern = "^([%d%.]+)%% chance to gain a Power Charge on Critical Hit$",
 		make = function(chance, output)
+			if not playerHits() then return { nothing = NO_HITS } end
 			local perSecond = hitsIn(output, 1) * number(output.CritChance) / 100 * chance / 100
 			return { text = ("That is %.2f Power Charges per second with your speed and critical hit chance, and you can hold %d."):format(perSecond, number(output.PowerChargesMax)) }
 		end,
@@ -362,6 +435,7 @@ function M.translate(line, before, output, undead)
 			if not made then return nil end
 			if made.direct then
 				made.mods = made.direct
+				for _, mod in ipairs(made.mods) do M.global(mod) end
 			elseif made.lines then
 				made.mods = { }
 				for _, text in ipairs(made.lines) do
@@ -370,7 +444,7 @@ function M.translate(line, before, output, undead)
 					for _, mod in ipairs(mods) do
 						mod = copyTable(mod)
 						if made.tag then table.insert(mod, copyTable(made.tag)) end
-						table.insert(made.mods, mod)
+						table.insert(made.mods, M.global(mod))
 					end
 				end
 			end
@@ -388,9 +462,10 @@ end
 
 -- Modifiers with only a part of their value. A switch cannot be on for a part of the time: for Intimidated
 -- its effect is put in directly, any other is on if it is on more than half of the time.
+-- The second result says that such a switch was left out.
 function M.scaled(mods, share)
-	if share >= 1 then return mods end
-	local out = { }
+	if share >= 1 then return mods, false end
+	local out, left = { }, false
 	for _, mod in ipairs(mods) do
 		local copy = copyTable(mod)
 		local inner = type(copy.value) == "table" and copy.value.mod
@@ -409,16 +484,19 @@ function M.scaled(mods, share)
 			out[#out + 1] = copy
 		elseif share > 0.5 then
 			out[#out + 1] = copy
+		elseif share > 0 then
+			left = true
 		end
 	end
-	return out
+	return out, left
 end
 
 -- Visits every condition of a modifier, also those of the modifier it puts on the enemy.
+-- The engine's parser sometimes leaves a hole in that list.
 local function walk(mod, visit, onEnemy)
-	for index = #mod, 1, -1 do
+	for index = table.maxn(mod), 1, -1 do
 		local tag = mod[index]
-		visit(mod, index, onEnemy or tag.actor == "enemy")
+		if tag then visit(mod, index, onEnemy or tag.actor == "enemy") end
 	end
 	if type(mod.value) == "table" and type(mod.value.mod) == "table" then walk(mod.value.mod, visit, onEnemy or mod.name == "EnemyModifier") end
 end
@@ -432,11 +510,24 @@ function M.situations(mod, isSituation)
 	return out
 end
 
+-- A modifier without any condition on a weapon or a piece of armour counts for that piece only: "100%
+-- increased Evasion Rating" then raises the Evasion of the gloves, not of the character. What comes from
+-- here is always meant for the character, so it carries the engine's own mark for that.
+function M.global(mod)
+	if table.maxn(mod) == 0 then mod[1] = { type = "Global" } end
+	return mod
+end
+
 -- The same modifier without asking for a situation.
 function M.released(mod, isSituation)
-	local copy = copyTable(mod)
-	walk(copy, function(owner, index, onEnemy) if isSituation(owner[index], onEnemy) then table.remove(owner, index) end end)
-	return copy
+	local copy, asked = copyTable(mod), false
+	walk(copy, function(owner, index, onEnemy)
+		if isSituation(owner[index], onEnemy) then
+			table.remove(owner, index)
+			asked = true
+		end
+	end)
+	return asked and M.global(copy) or copy
 end
 
 return M

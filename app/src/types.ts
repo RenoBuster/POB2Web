@@ -258,6 +258,13 @@ export interface Uncounted {
 	situations: string[];
 }
 
+/** Something that worked before a change and would not work after it. */
+export interface Break {
+	kind: "spirit" | "attribute";
+	missing: number;
+	text: string;
+}
+
 export interface StatChange {
 	stat: string;
 	label: string;

@@ -236,7 +236,7 @@ const READ_TOOLS: ToolDef[] = [
 	},
 	{
 		name: "preview_item",
-		description: "What equipping an item would change on the character sheet compared with what is in that slot now. Nothing is changed. For a unique, `uncounted` lists the lines that are missing in these numbers; measure_unique tells what they are worth. Takes the item_text from craft_item or search_uniques; items written by hand are refused.",
+		description: "What equipping an item would change on the character sheet compared with what is in that slot now. Nothing is changed. `breaks` names what would stop working (Spirit in use, requirements of gems and items): such an item is no replacement, whatever its numbers say, unless you solve that too. For a unique, `uncounted` lists the lines that are missing in these numbers; measure_unique tells what they are worth. Takes the item_text from craft_item or search_uniques; items written by hand are refused.",
 		schema: { type: "object", properties: { item_text: { type: "string" }, slot: { type: "string" } }, required: ["item_text"] },
 	},
 	{
@@ -619,6 +619,8 @@ export class ToolRunner {
 					path_of_building: words(reply.original),
 					with_additions: words(reply.expected),
 					best_moments: words(reply.everything),
+					no_longer_works: reply.breaks?.map((entry: any) => entry.text),
+					if_taken_off: reply.without && { changes: words(reply.without), no_longer_works: reply.holds?.map((entry: any) => entry.text) },
 					lines: reply.lines.map((line: any) => ({ line: line.line, state: states[line.state] ?? line.state, effect: words(line.changes), share_of_the_time: line.share === undefined ? undefined : Math.round(line.share * 100) / 100, config: line.config, if_that_applies: words(line.more), why: line.why || undefined, note: line.note, by_luck: line.pool && { counted: line.pool.unit, drawn_from: `${line.pool.size} modifiers, all equally likely; ${line.pool.known} of them have a number, the others count as nothing`, results: line.pool.rows.map((row: any) => ({ count: row.count, damage: spread(row.damage), effective_hit_pool: spread(row.survival) })), worth_most: line.pool.best.map((entry: any) => `${entry.text} (${words(entry.changes)?.[0] ?? ""})`) } })),
 				};
 			}

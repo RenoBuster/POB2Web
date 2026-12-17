@@ -1,5 +1,19 @@
-import type { StatChange } from "../types";
+import type { Break, StatChange } from "../types";
 import { t } from "../i18n";
+
+/** What would no longer work after a change. The numbers of the sheet do not tell. */
+export function Breaks({ breaks }: { breaks?: Break[] }) {
+	if (!breaks?.length) return null;
+	return (
+		<ul className="breaks">
+			{breaks.map((entry) => (
+				<li key={entry.text} className="bad">
+					{entry.text}
+				</li>
+			))}
+		</ul>
+	);
+}
 
 /** A compact list of what a change would do to the character's numbers. */
 export function Changes({ changes, empty, limit = 8 }: { changes: StatChange[] | undefined; empty?: string; limit?: number }) {

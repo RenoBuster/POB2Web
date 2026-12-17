@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useApp } from "../store";
 import { t } from "../i18n";
-import { Changes } from "./Changes";
-import type { StatChange, Uncounted } from "../types";
+import { Breaks, Changes } from "./Changes";
+import type { Break, StatChange, Uncounted } from "../types";
 
 /** Something handed out by chance, drawn many times. Percentages. */
 interface Pool {
@@ -42,6 +42,10 @@ interface Effects {
 	original: StatChange[];
 	expected?: StatChange[];
 	everything?: StatChange[];
+	breaks?: Break[];
+	/** Only for what is worn: what would go with it, and what would stop working. */
+	without?: StatChange[];
+	holds?: Break[];
 }
 
 function describe(entry: EffectLine): string {
@@ -152,6 +156,7 @@ export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: numb
 						<div>
 							<div className="eyebrow">{effects.replaces === effects.name ? t("Equipped now") : effects.replaces ? t("Replacing {0}", effects.replaces) : t("In the empty slot")}</div>
 							<p className="sub">{t("as Path of Building counts it")}</p>
+							<Breaks breaks={effects.breaks} />
 							<Changes changes={effects.original} limit={4} empty={t("Already equipped, so nothing changes.")} />
 						</div>
 						{effects.expected && (
@@ -169,6 +174,13 @@ export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: numb
 							</div>
 						)}
 					</div>
+					{effects.without && (
+						<div className="holds">
+							<div className="eyebrow">{t("If you took it off")}</div>
+							<Breaks breaks={effects.holds} />
+							<Changes changes={effects.without} limit={5} />
+						</div>
+					)}
 					<ul className="effect-lines">
 						{[...effects.lines].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)).map((entry, index) => (
 							<li key={index} className={entry.state === "chance" ? "added" : entry.state.replace(" ", "-")}>

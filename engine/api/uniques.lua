@@ -26,13 +26,16 @@ local function readOptions()
 	if options then return options end
 	options = { own = { }, enemy = { }, counters = { } }
 	local function note(list, names, varData)
-		for _, name in ipairs(type(names) == "table" and names or { names }) do
+		for _, name in ipairs(type(names) == "table" and names or names and { names } or { }) do
 			list[name] = list[name] or { var = varData.var, label = api.strip(varData.label):gsub("[:?]%s*$", ""):gsub("%s+", " ") }
 		end
 	end
 	for _, varData in ipairs(LoadModule("Modules/ConfigOptions")) do
 		if varData.var and type(varData.label) == "string" then
-			if varData.type == "check" then
+			-- Some carry the condition only in their name: conditionEnemyShocked, conditionReloadedRecently.
+			local onEnemy = varData.var:match("^conditionEnemy(%a+)$")
+			if onEnemy then note(options.enemy, onEnemy, varData) else note(options.own, varData.var:match("^condition(%a+)$"), varData) end
+			if varData.type == "check" or varData.var:match("^condition") then
 				note(options.own, varData.ifCond, varData)
 				note(options.enemy, varData.ifEnemyCond, varData)
 			else
@@ -86,6 +89,18 @@ function api.uncounted(item)
 	return { unread = api.array(unread), situations = api.array(situations) }
 end
 
+-- Looks at every unique once, for the self-check: the parser has surprises in store.
+api.register("items.checkUniques", function()
+	api.requireBuild()
+	local count, failed = 0, { }
+	for _, item in pairs(main.uniqueDB.list) do
+		count = count + 1
+		local ok, problem = pcall(api.uncounted, item)
+		if not ok then failed[#failed + 1] = item.name .. ": " .. tostring(problem) end
+	end
+	return { count = count, failed = api.array(failed) }
+end)
+
 -- ---------------------------------------------------------------- measuring
 
 -- A copy of the item with some of its lines changed. `change[index]` is false for a line taken away, or the
@@ -122,8 +137,21 @@ local function top(changes, count)
 	return api.array(out)
 end
 
--- Damage and survivability first, the rest in the order of the character sheet.
-local FIRST = { ArmyDPS = 1, ComboDPS = 1, CombinedDPS = 1, TotalDPS = 2, TotalEHP = 3, ["Minion.CombinedDPS"] = 4, Life = 5, EnergyShield = 6, Mana = 7, Spirit = 8 }
+-- Effects that are there for a part of the time change what one survives on average, not the hardest single
+-- hit: in the other part it is as hard as before.
+local function withoutMaximum(changes, original)
+	local out, known = { }, { }
+	for _, change in ipairs(original or { }) do if change.stat:match("MaximumHitTaken$") then known[change.stat] = change end end
+	for _, change in ipairs(changes) do
+		if not change.stat:match("MaximumHitTaken$") then out[#out + 1] = change end
+	end
+	for _, change in pairs(known) do out[#out + 1] = change end
+	return out
+end
+
+-- Damage and survivability first, the rest in the order of the character sheet. For minions the army that
+-- fits the Spirit counts most: more Spirit is more minions, and less is fewer.
+local FIRST = { ArmyBestDPS = 0, ArmyDPS = 1, ComboDPS = 1, CombinedDPS = 1, TotalDPS = 2, TotalEHP = 3, ["Minion.CombinedDPS"] = 4, Life = 5, EnergyShield = 6, Mana = 7, Spirit = 8 }
 local function sorted(changes)
 	local place = { }
 	for index, change in ipairs(changes) do place[change] = (FIRST[change.stat] or 20) + index / 1000 end
@@ -133,7 +161,7 @@ end
 
 -- The number a build goes by.
 local function damageOf(output)
-	for _, stat in ipairs({ "ArmyDPS", "ComboDPS", "CombinedDPS", "TotalDPS" }) do
+	for _, stat in ipairs({ "ArmyBestDPS", "ArmyDPS", "ComboDPS", "CombinedDPS", "TotalDPS" }) do
 		if (tonumber(output[stat]) or 0) > 0 then return output[stat] end
 	end
 	return 0
@@ -150,7 +178,7 @@ local function measurePool(made, outputWith, full, compare, deadline)
 		local mods = { }
 		for position = 2, #entry do
 			local parsed, extra = modLib.parseMod(entry[position])
-			if parsed and not extra then for _, mod in ipairs(parsed) do mods[#mods + 1] = copyTable(mod) end end
+			if parsed and not extra then for _, mod in ipairs(parsed) do mods[#mods + 1] = effects.global(copyTable(mod)) end end
 		end
 		local output = outputWith(mods)
 		gains[index] = { damage = damage > 0 and damageOf(output) / damage or 1, survival = survival > 0 and (output.TotalEHP or 0) / survival or 1 }
@@ -174,7 +202,7 @@ function api.uniqueEffects(item, slotName, seconds)
 	local undead = api.undeadMinions and api.undeadMinions() or 0
 
 	local lines, before, complete = { }, nil, true
-	local likely, all = { }, { }
+	local likely, all, averaged, better = { }, { }, false, false
 	local seen = variant(item, raw, { })
 	for _, part in ipairs(PARTS) do
 		for _, modLine in ipairs(seen[part] or { }) do
@@ -200,7 +228,9 @@ function api.uniqueEffects(item, slotName, seconds)
 					elseif made then
 						local share = made.share or 1
 						local put = effects.scaled(made.mods, share)
-						entry.changes = top(compare(full, outputOf({ [index] = put })), 4)
+						local gain = compare(full, outputOf({ [index] = put }))
+						if made.average or share < 1 then gain, averaged = sorted(withoutMaximum(gain)), true end
+						entry.changes = top(gain, 4)
 						entry.state = made.situation and "situation" or "added"
 						entry.why, entry.note = made.situation and "Counts " .. made.situation .. "." or made.why, made.note
 						entry.share = share < 1 and share or nil
@@ -236,24 +266,27 @@ function api.uniqueEffects(item, slotName, seconds)
 						end
 						local free = effects.released(mod, isSituation)
 						if share < 1 then shares[#shares + 1] = share end
-						for _, scaled in ipairs(effects.scaled({ free }, share)) do
+						local parts, left = effects.scaled({ free }, share)
+						if left then entry.note = ("It holds %d%% of the time, but is all or nothing, so it is left out here."):format(share * 100) end
+						for _, scaled in ipairs(parts) do
 							if not open then now[#now + 1] = scaled end
 							best[#best + 1] = scaled
 						end
 					end
 					if #shares > 0 and #changes + #now > 0 then
-						local gain = compare(without, outputOf({ [index] = now }))
+						local gain = sorted(withoutMaximum(compare(without, outputOf({ [index] = now })), changes))
+						averaged = true
 						if #gain > 0 or #changes > 0 then
 							entry.state, entry.why, entry.changes = "added", table.concat(why, "; "), top(gain, 4)
-							entry.share = #shares == 1 and shares[1] or nil
-							if #changes > 0 then entry.note = "The original counts it all of the time." end
+							entry.share = #shares == 1 and #mods == 1 and shares[1] or nil
+							if #changes > 0 and not entry.note then entry.note = "The original counts it all of the time." end
 							likely[index], all[index] = now, now
 						end
 					end
 					if #labels > 0 then
 						local gain = compare(without, outputOf({ [index] = best }))
 						if #gain > 0 then
-							all[index] = best
+							all[index], better = best, true
 							if not entry.state and #changes == 0 then
 								entry.state, entry.changes = "situation", top(gain, 4)
 							else
@@ -281,13 +314,24 @@ function api.uniqueEffects(item, slotName, seconds)
 	local worn = slot and build.itemsTab.items[slot.selItemId]
 	local result = {
 		name = item.name, slot = slotName, replaces = worn and worn.name or nil, lines = api.array(lines), complete = complete,
-		original = compare(base, full),
+		original = compare(base, full), breaks = api.breaks(base, full),
 	}
-	if next(likely) then result.expected = compare(base, outputOf(likely)) end
+	-- Worn already: what would go with it, against an empty slot.
+	if worn and worn.name == item.name then
+		local without = calc({ repSlotName = slotName })
+		result.without, result.holds = compare(full, without), api.breaks(full, without)
+	end
+	if next(likely) then
+		result.expected = compare(base, outputOf(likely))
+		if averaged then result.expected = api.array(sorted(withoutMaximum(result.expected, result.original))) end
+	end
 	if next(all) then
-		local more = false
+		local more = better
 		for index in pairs(all) do more = more or not likely[index] end
-		if more then result.everything = compare(base, outputOf(all)) end
+		if more then
+			result.everything = compare(base, outputOf(all))
+			if averaged then result.everything = api.array(sorted(withoutMaximum(result.everything, result.original))) end
+		end
 	end
 	return result
 end

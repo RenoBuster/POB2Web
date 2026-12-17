@@ -708,6 +708,12 @@ textarea {
 	background: var(--panel);
 }
 
+.breaks {
+	list-style: none;
+	margin: 2px 0 4px;
+	padding: 0;
+}
+
 .effect-totals {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));

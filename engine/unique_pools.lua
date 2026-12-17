@@ -2,7 +2,8 @@
 --
 -- Each entry is measured alone in the open build. Then the draws are played through many times, because
 -- what one gets differs from fight to fight. Entries of the list without a number for the player count as
--- nothing, so the result is rather too low than too high.
+-- nothing, which makes the result too low. Multiplying the single gains makes it too high: compared with whole
+-- sets of modifiers calculated together by 0 to 8% for up to twelve monsters.
 local M = { }
 
 -- poe2db.tw, Headhunter, "Monster Mods /73", read on 17 December 2026. 73 modifiers can be taken over. For

@@ -263,8 +263,8 @@ api.register("items.preview", function(params)
 		api.fail(item.name .. " cannot be equipped in " .. api.strip(slot.label or slot.slotName) .. ".", "wrong_slot")
 	end
 	local current = tab.items[slot.selItemId]
-	local changes = api.whatIf({ repSlotName = slot.slotName, repItem = item })
-	return { name = item.name, slot = slot.slotName, replaces = current and current.name or nil, changes = changes, unique = api.canMeasureUnique(item, slot) or nil, uncounted = api.uncounted(item) }
+	local changes, after, before = api.whatIf({ repSlotName = slot.slotName, repItem = item })
+	return { breaks = api.breaks(before, after), name = item.name, slot = slot.slotName, replaces = current and current.name or nil, changes = changes, unique = api.canMeasureUnique(item, slot) or nil, uncounted = api.uncounted(item) }
 end)
 
 -- What each line of a unique item does in this build, see uniques.lua. Nothing is changed.
