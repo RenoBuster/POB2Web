@@ -122,7 +122,9 @@ Also good to know:
 
 The most important thing about a unique is often none of its lines, but what it makes possible. Every item comparison now says what would stop working: Spirit that is in use, and requirements of gems and items. In 138 builds of other players (mostly minions), the uniques they wear beat a typical rare in 25% of the cases by damage and hit pool alone, and in about 70% once that is counted. A weapon for the main hand is also tried with the Sceptre moved into the other hand.
 
-Put to the test with the ready-made Vaal Guard Battery: of 411 uniques that fit, three came out as better and possible: Bones of Ullr, Prism Guardian, and Trenchtimbre with the Sceptre in the other hand. Of 1,278 Infernalists with Vaal Guards (poe.ninja, 17 December 2026), 73%, 34% and 14% wear them. For helmet, gloves, amulet and belt it found nothing better than a good rare, and there 83 to 100% wear rares.
+Put to the test with the ready-made Vaal Guard Battery: of 474 uniques that fit, three came out as clearly useful: Bones of Ullr, Prism Guardian, and Trenchtimbre with the Sceptre in the other hand. Bonemeld is worth it once its Spirit comes from elsewhere. Of 1,278 Infernalists with Vaal Guards (poe.ninja, 17 December 2026), 73%, 34%, 14% and 13% wear them. For helmet, gloves and belt it found nothing better than a good rare, and there 85 to 100% wear rares.
+
+**Ahead of the release.** Path of Building 0.26.0 lacks 68 uniques of patch 1.0 and still has 88 others as they were before it, or before patch 1.0.0c. We add them to the list you choose from ([engine/game_uniques.lua](engine/game_uniques.lua)), and the search says so at each of them. Nobody typed them in: [scripts/unique-data.py](scripts/unique-data.py) takes the items that are traded in the current league (poe.ninja), their lines (poe2db.tw), and accepts a line only if it is word for word among the modifiers that Path of Building exported from the game. An item you already wear keeps its text, and the calculation itself is not touched. Once the original knows an item, ours steps aside.
 
 From that come up to three comparisons with the item you wear: as Path of Building counts it, with what we add, and in its best moments. The original number never changes, and what depends on luck stays out of all three.
 
@@ -304,7 +306,8 @@ To take over a new development version: run `review-dev.sh`, go through differen
 
 Known gaps of `reviewed`:
 
-- New unique items are still missing in the original.
+- Uniques whose lines are drawn at random (Pale Sovereign's Demand) are not in the list.
+- What a game patch changes about skills comes with the next release of Path of Building. Where we stand with the latest one is in [docs/GAME-FACTS.md](docs/GAME-FACTS.md#patch-100c).
 - Umbral Well (Abyssal Lich) uses the bonuses from before patch 1.0. They are fixed in the engine's code and cannot be changed through data.
 - Many passives have no effect in the calculator, in the released version as well (about 1,200 of 6,600 lines, mostly conditions or utility). `review-dev.sh` only names what was lost compared with the released version.
 - "Maximum Darkness" does not count on purpose: since 1.0, Darkness is a resource of the Shadow, and Nightguard is the former one.

@@ -73,7 +73,7 @@ A build can hold several passive trees, skill sets and item sets, and **every me
 The ground rules of the project. Some were set by its owner, some came from something that went wrong. Keep them unless the person you work for says otherwise.
 
 1. **Never change Path of Building itself** (`src/`, `runtime/`, `spec/`). Corrections are made at run time, from our side: [engine/minion_damage.lua](engine/minion_damage.lua) wraps two functions while the army is measured, [engine/api/army.lua](engine/api/army.lua) adds what the engine does not know about minions, and [engine/overlay.lua](engine/overlay.lua) changes data in memory, only in a preview variant (`POB_VARIANT`). That is why a new version can be taken over without conflicts. Do not fork Path of Building and do not push there.
-2. **The rules of the game come from the engine and its data only**, never from what a model remembers. Every change the assistant makes passes [engine/api/rules.lua](engine/api/rules.lua) as a whole, or is refused as a whole. No invented items, modifiers or gems: items are put together in [engine/api/crafting.lua](engine/api/crafting.lua) from the game's lists.
+2. **The rules of the game come from the engine and its data only**, never from what a model remembers. Every change the assistant makes passes [engine/api/rules.lua](engine/api/rules.lua) as a whole, or is refused as a whole. No invented items, modifiers or gems: items are put together in [engine/api/crafting.lua](engine/api/crafting.lua) from the game's lists. Uniques that the release lacks come from [scripts/unique-data.py](scripts/unique-data.py), which only takes lines that are in the exported data; never write one by hand.
 3. **A number that is not Path of Building's own says so.** Combo DPS and Army DPS are models. Each names its assumptions, where its values come from, and what the result becomes if an assumption is wrong. Extend that, do not drop it.
 4. **The parity check must show 0 different values.** If it does not, we broke something.
 5. **Everything here is in English:** interface, builds, documentation, comments and commit messages. Game terms are written exactly as the game spells them. Texts in the page go through `t()`.
@@ -95,6 +95,7 @@ browser (app/)  --HTTP-->  server (server/)  --JSON lines-->  engine worker (eng
 | Where | What |
 |---|---|
 | `engine/worker.lua` | Starts the original engine without a window, answers one JSON document per line. |
+| `engine/game_data.lua` | Adds uniques to the list to choose from that the release does not have yet (`game_uniques.lua`, made by `scripts/unique-data.py`). |
 | `engine/api/*.lua` | The methods. They call the engine's own objects (`build.spec`, `skillsTab`, `itemsTab`, `configTab`, `calcsTab`) and turn results into plain tables. `init.lua` has the helpers and the list of files to load. |
 | `engine/model/*.lua` | Our own models as plain functions without the engine: an army of minions, two skills used in turn, the order of passives. Tested by `tests/model`. |
 | `server/src/sessions.ts` | One build per session: undo, saving, `call`, `trial` (try something, then put it back), `batch` (all or nothing). |

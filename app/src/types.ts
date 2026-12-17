@@ -228,6 +228,8 @@ export interface ItemInfo {
 	inSets?: string[];
 	/** Slots it can go into. */
 	fits?: string[];
+	/** A unique the game is ahead with: Path of Building lacks it, or has it as it was. See engine/game_data.lua. */
+	ahead?: "new" | "changed";
 }
 
 export interface SlotInfo {

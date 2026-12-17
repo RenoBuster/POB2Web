@@ -89,16 +89,34 @@ function api.uncounted(item)
 	return { unread = api.array(unread), situations = api.array(situations) }
 end
 
--- Looks at every unique once, for the self-check: the parser has surprises in store.
+-- Looks at every unique once, for the self-check: the parser has surprises in store. `open` are the lines that
+-- neither the engine nor unique_effects.lua can say anything about.
 api.register("items.checkUniques", function()
 	api.requireBuild()
-	local count, failed = 0, { }
+	local count, failed, open = 0, { }, { }
+	local output, undead = build.calcsTab.mainOutput, api.undeadMinions and api.undeadMinions() or 0
 	for _, item in pairs(main.uniqueDB.list) do
 		count = count + 1
-		local ok, problem = pcall(api.uncounted, item)
+		local ok, problem = pcall(function()
+			api.uncounted(item)
+			local before
+			for _, part in ipairs(PARTS) do
+				for _, modLine in ipairs(item[part] or { }) do
+					if item:CheckModLineVariant(modLine) then
+						local line = modLine.line:gsub("\n", " ")
+						if modLine.extra then
+							local rolled = itemLib.applyRange(modLine.line, modLine.range or 0.5, modLine.valueScalar):gsub("\n", " ")
+							if not effects.translate(rolled, before, output, undead) and not effects.remark(line) then open[#open + 1] = item.title .. ": " .. line end
+						end
+						before = line
+					end
+				end
+			end
+		end)
 		if not ok then failed[#failed + 1] = item.name .. ": " .. tostring(problem) end
 	end
-	return { count = count, failed = api.array(failed) }
+	table.sort(open)
+	return { count = count, failed = api.array(failed), open = api.array(open) }
 end)
 
 -- ---------------------------------------------------------------- measuring
@@ -201,7 +219,7 @@ function api.uniqueEffects(item, slotName, seconds)
 	local full = outputOf({ })
 	local undead = api.undeadMinions and api.undeadMinions() or 0
 
-	local lines, before, complete = { }, nil, true
+	local lines, before, complete, alternating = { }, nil, true, false
 	local likely, all, averaged, better = { }, { }, false, false
 	local seen = variant(item, raw, { })
 	for _, part in ipairs(PARTS) do
@@ -248,8 +266,10 @@ function api.uniqueEffects(item, slotName, seconds)
 					local without = outputOf({ [index] = false })
 					local changes = compare(without, full)
 					local now, best, why, labels, shares = { }, { }, { }, { }, { }
+					local turns = effects.takesTurns(entry.line, alternating)
+					if turns then why[1] = "half of the time, because it alternates" end
 					for _, mod in ipairs(mods) do
-						local share, open = 1, false
+						local share, open = turns and 0.5 or 1, false
 						for _, asked in ipairs(effects.situations(mod, isSituation)) do
 							local option = optionOf(asked.tag, asked.onEnemy)
 							local set = build.configTab.input[option.var]
@@ -265,6 +285,12 @@ function api.uniqueEffects(item, slotName, seconds)
 							end
 						end
 						local free = effects.released(mod, isSituation)
+						-- What takes turns is a buff of the character, not a property of the piece.
+						if turns then
+							local ofThePiece = table.maxn(free) == 0 and (free.name == "Armour" or free.name == "Evasion")
+							free = effects.global(free == mod and copyTable(mod) or free)
+							if ofThePiece then entry.note = "The original counts it all of the time, but only for this piece." end
+						end
 						if share < 1 then shares[#shares + 1] = share end
 						local parts, left = effects.scaled({ free }, share)
 						if left then entry.note = ("It holds %d%% of the time, but is all or nothing, so it is left out here."):format(share * 100) end
@@ -306,6 +332,7 @@ function api.uniqueEffects(item, slotName, seconds)
 					end
 				end
 				before = entry.line
+				alternating = entry.line:match("^Alternating every") and true or alternating and effects.takesTurns(entry.line, true)
 			end
 		end
 	end

@@ -70,7 +70,10 @@ The engine's own number for one minion is `Hit DPS` under `Minion:` in the `stat
 
 ```bash
 python web/scripts/filter-data.py     # base names for the item filter, and a fresh copy of NeverSink's filter
+python web/scripts/unique-data.py     # uniques the original lacks or has as they were before a patch
 ```
+
+The second one asks the engine what it knows, so `engine.py` has to work. Read what it prints: uniques that were left out, and why. Most have lines that are drawn at random. If the original has caught up with an item, the self-check says so in a note and ours is not used any more; run the script again to shorten the list. Its `BY_HAND` holds lines that a patch changed after the data was exported. Take an entry out once the exported data has it.
 
 It reads the version of Path of Building that is checked out around `web/`, so do step 1 first. Run it after a patch that brought new items. The server also looks for newer versions of NeverSink's filter itself.
 
@@ -84,6 +87,8 @@ If someone needs the new numbers earlier, there is the pattern of the preview va
 - `review/claims-*.json` holds the numbers of the patch notes, and `review/check.py` compares them with the data. Where they disagree, a second source decides, and the entry is marked `disputed`.
 
 Do not point the live service at the development branch to save that work.
+
+What does not need the release of Path of Building can be taken over at once, because it is ours: the list of uniques (above) and the model of an army (`engine/api/army.lua`). Read the patch notes for both, and write into [GAME-FACTS.md](GAME-FACTS.md) what is done and what waits, as for patch 1.0.0c.
 
 ## A new league
 

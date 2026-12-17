@@ -415,6 +415,13 @@ function UniqueSearch({ slot, onDone }: { slot?: SlotInfo; onDone: () => void })
 				{chosen && (
 					<div className="picker-preview wide">
 						<ItemBody item={chosen} />
+						{chosen.ahead && (
+							<p className="hint">
+								{chosen.ahead === "new"
+									? t("This release of Path of Building does not have this item yet. We added it from the game's data.")
+									: t("This release of Path of Building still has an older version of this item. This is the current one.")}
+							</p>
+						)}
 						{preview && (
 							<>
 								<div className="eyebrow group">{preview.replaces ? t("Replacing {0}", preview.replaces) : t("Would change")}</div>

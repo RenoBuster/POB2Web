@@ -1,5 +1,6 @@
 -- Items: equipment slots, the item list, adding items from text, unique lookup.
 local api = require("api.init")
+local gameData = require("game_data")
 
 local function itemsTab()
 	api.requireBuild()
@@ -349,9 +350,31 @@ api.register("items.searchUniques", function(params)
 		local item = found[index]
 		local entry = describeItem(item, true)
 		entry.id = nil
+		entry.ahead = gameData.new[item.name] and "new" or gameData.changed[item.name] and "changed" or nil
 		out[index] = entry
 	end
 	return { total = total, uniques = api.array(out) }
+end)
+
+-- The uniques of the release as they are in its files, without what game_data.lua adds. For scripts/unique-data.py.
+api.register("items.originalUniques", function()
+	api.requireBuild()
+	local out = { }
+	for index, item in ipairs(gameData.originals()) do
+		out[index] = { title = item.title, base = item.baseName, level = item.requirements.naturalLevel, mods = modLines(item, "explicitModLines"), implicits = modLines(item, "implicitModLines") }
+	end
+	return { version = launch.versionNumber, uniques = api.array(out) }
+end)
+
+-- What game_data.lua did, for the self-check.
+api.register("items.gameData", function()
+	local function names(set)
+		local out = { }
+		for name in pairs(set) do out[#out + 1] = name end
+		table.sort(out)
+		return api.array(out)
+	end
+	return { version = gameData.version, new = names(gameData.new), changed = names(gameData.changed), known = api.array(gameData.known), failed = api.array(gameData.failed) }
 end)
 
 -- Base item types, for writing a rare item by hand.

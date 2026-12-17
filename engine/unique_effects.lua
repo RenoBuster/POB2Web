@@ -16,6 +16,9 @@
 -- original number. What cannot be put into a number is said to be missing, not guessed.
 local M = { }
 
+-- Seconds until a dead minion is back, as in api/army.lua.
+M.REVIVE_TIME = 8
+
 -- "Recently" is the past 4 seconds (the game's own glossary; Path of Building uses the same).
 local RECENTLY = 4
 
@@ -150,6 +153,17 @@ local function hitsWithRecovery(life, hit, share)
 	end
 	return 1000
 end
+
+-- What the enemy of the Config tab resists.
+local function resistanceOfEnemy(...)
+	local env = build.calcsTab.mainEnv
+	return env and env.enemyDB and number(env.enemyDB:Sum("BASE", nil, ...)) or 0
+end
+local function most(name)
+	local env = build.calcsTab.mainEnv
+	return env and env.modDB and math.floor(number(env.modDB:Sum("BASE", nil, name)) * calcLib.mod(env.modDB, nil, name)) or 0
+end
+local NO_UNDEAD = { nothing = "There is no Undead minion in this build." }
 
 -- Each entry: the wording, and what it becomes.
 --   lines       read by the engine's own parser; `direct` are modifiers for which it has no words
@@ -366,19 +380,235 @@ M.translations = {
 			return { text = ("That is %.2f Power Charges per second with your speed and critical hit chance, and you can hold %d."):format(perSecond, number(output.PowerChargesMax)) }
 		end,
 	},
+	-- Bonemeld
+	{
+		pattern = "^%+([%d%.]+)%% Chance to Block per Undead Minion$",
+		make = function(value, _, count)
+			if count < 1 then return NO_UNDEAD end
+			return { lines = { ("+%g%% to Block chance"):format(value * count) }, why = count .. " Undead minions in this build", note = "Less while some of them are dead." }
+		end,
+	},
+	{
+		pattern = "^%+([%d%.]+) to Armour per Undead Minion$",
+		make = function(value, _, count)
+			if count < 1 then return NO_UNDEAD end
+			return { lines = { ("+%d to Armour"):format(value * count) }, why = count .. " Undead minions in this build", note = "Less while some of them are dead." }
+		end,
+	},
+	{ pattern = "^Minions Revive ([%d%.]+)%% slower$", make = function(value) return { text = ("A drawback: minions that died are back after %.1f seconds instead of %g. It costs nothing as long as they live."):format(M.REVIVE_TIME * (1 + value / 100), M.REVIVE_TIME) } end },
+	{ -- Umbilicus Immortalis
+		pattern = "^Undead Minions cannot be killed$",
+		make = function(_, count)
+			if count < 1 then return NO_UNDEAD end
+			return { text = ("Your %d Undead minions stay, however hard they are hit. But with little Life left they deal hardly any damage, see the next line."):format(count) }
+		end,
+	},
+	{ pattern = "^Undead Minions deal 5%% less damage per 5%% of maximum Life they have missing$", make = function(_, count) return count < 1 and NO_UNDEAD or { text = "Nothing is lost while their Life is full. At half their Life they deal half the damage." } end },
+	{ -- Death's Hand. Unholy Might: 30% of Damage as Extra Chaos Damage.
+		pattern = "^Gain Unholy Might for ([%d%.]+) seconds when your Minions Revive$",
+		make = function(seconds) return { lines = { "Gain 30% of Damage as Extra Chaos Damage" }, situation = "for " .. seconds .. " seconds after a minion has revived" } end,
+	},
+	{
+		pattern = "^Your Minions Gain Unholy Might for ([%d%.]+) seconds when they Revive$",
+		make = function(seconds) return { lines = { "Minions gain 30% of Damage as Extra Chaos Damage" }, situation = "for " .. seconds .. " seconds after they have revived" } end,
+	},
+	{ -- Grasp of Undeath. The line above says whose Life pays for it.
+		pattern = "^Minion to deal ([%d%.]+)%% more Damage$",
+		make = function(value)
+			if not mainSkillIs("Spell") then return { nothing = "Your main skill is not a Spell." } end
+			return { lines = { value .. "% more Spell Damage" }, situation = "as long as a minion near you can pay with its Life", note = "Each cast takes as much from it as your own maximum Life." }
+		end,
+	},
+	{ -- Stone of Lazhwar
+		pattern = "^%+([%d%.]+)%% to Block chance per 10%% of maximum Mana you have$",
+		make = function(value, output)
+			local steps = number(output.Mana) > 0 and math.floor(number(output.ManaUnreserved) / output.Mana * 10 + 0.001) or 0
+			if steps < 1 then return { nothing = "Less than 10% of your Mana is unreserved." } end
+			return { lines = { ("+%g%% to Block chance"):format(value * steps) }, situation = "while the Mana you do not reserve is full", note = "Every Block takes 10% of it, and casting does too." }
+		end,
+	},
+	-- The Sands of Time
+	{ pattern = "^([%d%.]+)%% increased Spell Damage per 10 Unreserved Spirit$", make = function(value, output)
+		local steps = math.floor(number(output.SpiritUnreserved) / 10)
+		return steps < 1 and { nothing = "You have less than 10 Spirit to spare." } or { lines = { value * steps .. "% increased Spell Damage" }, why = steps * 10 .. " unreserved Spirit in this build" }
+	end },
+	{ pattern = "^([%d%.]+)%% increased Mana Regeneration Rate per 10 Reserved Spirit$", make = function(value, output)
+		local steps = math.floor((number(output.Spirit) - number(output.SpiritUnreserved)) / 10)
+		return steps < 1 and { nothing = "You reserve less than 10 Spirit." } or { lines = { value * steps .. "% increased Mana Regeneration Rate" }, why = steps * 10 .. " reserved Spirit in this build" }
+	end },
+	-- Coward's Legacy, Redbeak
+	{ pattern = "^You count as on Low Life$", make = function() return { direct = { modLib.createMod("Condition:LowLife", "FLAG", true, "Unique") }, why = "always" } end },
+	{ pattern = "^You count as on Low Life if you reached Low Life in the past 20 seconds$", make = function() return { direct = { modLib.createMod("Condition:LowLife", "FLAG", true, "Unique") }, situation = "for 20 seconds after you have been on Low Life" } end },
+	-- Agnar, Windripper
+	{ pattern = "^Hits with this Weapon Penetrate ([%d%.]+)%% (%a+) Resistance against Frozen Enemies$", make = function(value, element)
+		return not playerHits() and { nothing = NO_HITS } or { lines = { ("Damage Penetrates %s%% %s Resistance"):format(value, element) }, situation = "while the enemy is Frozen" }
+	end },
+	{ pattern = "^Hits with this weapon Penetrate infinite (%a+) Resistance of (%a+) monsters$", make = function(element, ailment)
+		return not playerHits() and { nothing = NO_HITS } or { lines = { ("Damage Penetrates 200%% %s Resistance"):format(element) }, situation = "while the enemy is " .. ailment }
+	end },
+	{ -- The Pandemonius
+		pattern = "^Hits treat Frozen Enemy Monster Elemental Resistance values as inverted$",
+		make = function()
+			if not playerHits() then return { nothing = NO_HITS } end
+			local mods, shown = { }, { }
+			for _, element in ipairs({ "Fire", "Cold", "Lightning" }) do
+				local now = resistanceOfEnemy(element .. "Resist", "ElementalResist")
+				if now > 0 then mods[#mods + 1], shown[#shown + 1] = onEnemy(element .. "Resist", "BASE", -2 * now, ModFlag.Hit), ("%s %d%% to %d%%"):format(element, now, -now) end
+			end
+			if #mods == 0 then return { nothing = "The enemy in your Config tab has no Elemental Resistance to turn around." } end
+			return { direct = mods, situation = "while the enemy is Frozen", note = "From " .. table.concat(shown, ", ") .. "." }
+		end,
+	},
+	{ -- Original Sin
+		pattern = "^Chaos Resistance of Enemies in your Presence is 0$",
+		make = function()
+			local now = resistanceOfEnemy("ChaosResist")
+			if now == 0 then return { nothing = "The enemy in your Config tab has no Chaos Resistance." } end
+			return { direct = { onEnemy("ChaosResist", "BASE", -now) }, why = ("the enemy has %d%% in your Config tab"):format(now) }
+		end,
+	},
+	{ -- Xoph's Blood
+		pattern = "^([%d%.]+)%% of Non%-Fire Damage is taken as Fire damage$",
+		make = function(value, output)
+			local mods = { }
+			for _, kind in ipairs({ "Physical", "Cold", "Lightning", "Chaos" }) do mods[#mods + 1] = modLib.createMod(kind .. "DamageTakenAsFire", "BASE", tonumber(value), "Unique") end
+			return { direct = mods, why = ("with your %d%% Fire Resistance"):format(number(output.FireResist)) }
+		end,
+	},
+	{ pattern = "^You have no Lightning Resistance$", make = function() return { direct = { modLib.createMod("LightningResist", "OVERRIDE", 0, "Unique") }, why = "always" } end }, -- The Leviathan
+	{ -- Abyssus
+		pattern = "^Every Rage also grants ([%d%.]+) to ([%d%.]+) Added Physical Damage to Melee Attacks$",
+		make = function(low, high)
+			if not mainSkillIs("Melee") then return { nothing = "Your main skill is not a Melee Attack." } end
+			local rage = most("MaximumRage")
+			if rage < 1 then return nil end
+			return { lines = { ("Adds %d to %d Physical Damage to Attacks"):format(low * rage, high * rage) }, situation = ("at your maximum of %d Rage"):format(rage) }
+		end,
+	},
+	{ -- The Knight-errant. Valour: 1% more Armour and Evasion Rating each, 40 at most.
+		pattern = "^Gain 1 Valour for every metre travelled$",
+		make = function() return { lines = { "40% more Armour", "40% more Evasion Rating" }, situation = "with 40 Valour, that is after 40 metres", note = "All of it is lost after 20 seconds without gaining any." } end,
+	},
+	{ pattern = "^%+([%d%.]+) to Stun and Ailment Threshold$", make = function(value) return { lines = { "+" .. value .. " to Stun Threshold", "+" .. value .. " to Ailment Threshold" }, why = "always" } end },
+	{ -- Daresso's Defiance. Daresso's Dance: 2% increased Skill Speed and 10% of Evasion Rating as Deflection Rating each, 10 at most.
+		pattern = "^Gain 1 Daresso's Dance whenever you Consume a Frenzy Charge$",
+		make = function() return { lines = { "20% increased Skill Speed", "Gain Deflection Rating equal to 100% of Evasion Rating" }, situation = "with 10 Daresso's Dance", note = "Every hit you take costs one." } end,
+	},
+	{ -- Oro's Sacrifice. Three at most.
+		pattern = "^Gain ([%d%.]+)%% of Damage as Extra Fire Damage per Sacrificial Flame$",
+		make = function(value) return { lines = { ("Gain %g%% of Damage as Extra Fire Damage"):format(value * 3) }, situation = "with 3 Sacrificial Flame", note = "They are gone after 12 seconds without a new one." } end,
+	},
+	{ -- The Celestial Brace. Fortified: +50% to Block chance and to its maximum.
+		pattern = "^Gain Fortified when you Block a Hit while your Shield is Raised$",
+		make = function() return { direct = { modLib.createMod("BlockChanceMax", "BASE", 50, "Unique"), modLib.createMod("BlockChance", "BASE", 50, "Unique") }, situation = "while you are Fortified", note = "It ends when you are Heavy Stunned, or 4 seconds after a hit." } end,
+	},
+	{ -- Midnight Braid
+		pattern = "^Gain Arcane Surge when you use a Mana Flask$",
+		make = function() return { direct = { modLib.createMod("Condition:ArcaneSurge", "FLAG", true, "Unique") }, situation = "for a few seconds after using a Mana Flask" } end,
+	},
+	{ -- Doedre's Tenure
+		pattern = "^Spells have %+([%d%.]+) seconds to Total Cast Time$",
+		make = function(value)
+			if not mainSkillIs("Spell") then return { nothing = "Your main skill is not a Spell." } end
+			return { direct = { modLib.createMod("TotalCastTime", "BASE", tonumber(value), "Unique", ModFlag.Cast) }, why = "with the cast time of your main skill" }
+		end,
+	},
+	{ -- Benevolence. The keystone: all Attack Damage becomes Chaos Damage.
+		pattern = "^Chaos Incarnate$",
+		make = function()
+			if not mainSkillIs("Attack") then return { nothing = "Your main skill is not an Attack." } end
+			local mods = { }
+			for _, kind in ipairs({ "Physical", "Lightning", "Cold", "Fire" }) do mods[#mods + 1] = modLib.createMod(kind .. "DamageConvertToChaos", "BASE", 100, "Unique", ModFlag.Attack) end
+			return { direct = mods, why = "all Attack Damage Converted to Chaos", note = "It also Ignites then, with Chaos Damage." }
+		end,
+	},
+	{ -- Myris Uxor. Executioner, the passive.
+		pattern = "^You have Executioner$",
+		make = function() return not playerHits() and { nothing = NO_HITS } or { lines = { "40% increased Damage with Hits" }, situation = "against enemies on Low Life", note = "It also grants some Life and the skill Guillotine." } end,
+	},
+	{ -- The Sentry. The sentence goes on in the next line: "... up to a maximum of 200%".
+		pattern = "^Ignites you inflict deal Damage ([%d%.]+)%% faster per Ignite you$",
+		make = function(value, output)
+			if not playerHits() then return { nothing = NO_HITS } end
+			local faster = math.min(hitsIn(output, RECENTLY) * math.min(number(output.IgniteChance), 100) / 100 * value, 200)
+			if faster < 1 then return { nothing = "You do not Ignite." } end
+			return { lines = { ("Ignites you inflict deal Damage %d%% faster"):format(faster) }, average = true, why = "how often you Ignite in 4 seconds" }
+		end,
+	},
+	{ pattern = "^Ignites you inflict on Blinded targets deal Damage ([%d%.]+)%% faster$", make = function(value) return { lines = { ("Ignites you inflict deal Damage %s%% faster"):format(value) }, situation = "while the enemy is Blinded" } end },
+	{ -- Elevore
+		pattern = "^%+([%d%.]+) to maximum Life per Charm$",
+		make = function(value)
+			local charms = 0
+			for name, slot in pairs(build.itemsTab.slots) do if name:match("^Charm %d") and slot.selItemId ~= 0 then charms = charms + 1 end end
+			return charms < 1 and { nothing = "You wear no Charm." } or { lines = { ("+%d to maximum Life"):format(value * charms) }, why = charms == 1 and "one Charm in this build" or charms .. " Charms in this build" }
+		end,
+	},
+	{ -- Igniferis. The line above it takes away the regeneration itself.
+		pattern = "^Every 4 seconds, Recover ([%d%.]+) Life for every ([%d%.]+) Life Recovery per second from Regeneration$",
+		make = function(life, per, output)
+			local regeneration = number(output.LifeRegen)
+			if regeneration <= 0 then return nil end
+			local back = regeneration / per * life
+			return { text = ("With your regeneration that is %s Life every 4 seconds, %s per second."):format(thousands(back), thousands(back / 4)) }
+		end,
+	},
+	{ -- The Wanderer
+		pattern = "^Wayfarer$",
+		make = function() return { text = "+5 to Armour and Evasion Rating and +1% to Elemental Resistances for every Waypoint you have discovered. With 50 of them that is +250 and +50%." } end,
+	},
+	{ -- Death's Harp
+		pattern = "^Bow Attacks have %+([%d%.]+)%% Surpassing chance to fire an additional Projectile$",
+		make = function(value) return { text = ("That is %.1f more arrows per attack on average. More targets are hit, one target is not hit more often."):format(value / 100) } end,
+	},
+	{ -- Keeper of the Arc
+		pattern = "^Runic Influx$",
+		make = function() return { text = "Takes turns: first less Damage from Hits, then less Damage over time. How much is not written down; before patch 1.0 it was 40% for 5 seconds each." } end,
+	},
 	-- Aerisvane's Wings
 	{ pattern = "^Decimating Strike$", make = function() return { text = "Your first hit on an enemy on full Life also takes 5 to 30% of its Life, 17.5% on average. The stronger the enemy, the more that is worth." } end },
 	{ -- The Dark Defiler
 		pattern = "^Gain ([%d%.]+)%% of Damage as Chaos Damage per Undead Minion$",
 		make = function(value, _, count)
-			if count < 1 then return { nothing = "There is no Undead minion in this build." } end
+			if count < 1 then return NO_UNDEAD end
 			return { lines = { ("Gain %g%% of Damage as Extra Chaos Damage"):format(value * count) }, why = count .. " Undead minions in this build" }
 		end,
 	},
 }
 
+-- Lines that take turns, half of the time each. The original counts all of them all of the time. They stand below
+-- "Alternating every 5 seconds:".
+function M.takesTurns(line, above)
+	return above and (line:match("^%d+%% increased Armour$") or line:match("^%d+%% increased Evasion Rating$") or line:match("^Take [%d%.]+%% less Damage")) and true or false
+end
+
 -- Words for a few lines that no number fits, so that nobody has to wonder.
 M.remarks = {
+	{ "^Trigger ", "Casts the skill of this item for you. What it deals is in the Skills tab once you wear it." },
+	{ "^have inflicted Recently, up to a maximum", "Belongs to the line above it.", true },
+	{ "^Spells you cast remove", "Belongs to the line below it.", true },
+	{ "^life as Physical Damage to enemies within", "Belongs to the line above it.", true },
+	{ "^be a Power Charge Remnant", "Belongs to the line above it.", true },
+	{ "^second if you have used a Life Flask", "Belongs to the line above it.", true },
+	{ "^apply to Ignite Magnitude", "Belongs to the line above it.", true },
+	{ "^Hit equal to %([%d%-]+%)%% of Damage dealt", "Belongs to the line above it.", true },
+	{ "^200%% of that amount as Guard", "Belongs to the line above it.", true },
+	{ "^Extra gore", "Only for the eye.", true },
+	{ "^Extra blood", "Only for the eye.", true },
+	{ "^Feral$", "Your Shapeshifting Skills work with any Martial Melee Weapon, but you cannot Dual Wield." },
+	{ "^Packleader$", "Companions come as a pack: they attack when you command them or fight in melee yourself, and gain 6% more Damage for each of your Melee Attacks in the past 8 seconds, up to 30%." },
+	{ "^Bejewelled$", "It has a Jewel Socket instead of sockets for Runes." },
+	{ "Sand%-Ingrained", "Lets a skill act once as if you were in Sand Stance." },
+	{ "Blood%-Soaked", "Lets a skill act as if you were in Blood Stance." },
+	{ "Magic Barrier", "Each Magic Barrier Deflects a hit. Five at most." },
+	{ "Redblade Ferocity", "Your Shield Skills always Critically Hit while it lasts." },
+	{ "Reckoning", "Your next Strike deals Splash Damage, with 20% more area for each." },
+	{ "Death's Chords", "Each attack in a row has another bonus: Bleeding, Impale, a sure critical hit, Leech, Pierce, Reaper's Touch, and the seventh has all of them." },
+	{ "Divine Strikes", "Strikes gain 15% of Damage as Extra Lightning Damage and deal Splash Damage." },
+	{ "Petrified Blood", "Petrified Blood lasts 10 seconds. It adds Armour equal to your unreserved Life and prevents 20% of the Life Loss from hits, of which 150% is lost over 4 seconds." },
+	{ "Splash Damage", "Only against groups." },
+	{ "Chain", "More targets, not more damage to one of them." },
+	{ "Pierce", "More targets, not more damage to one of them." },
 	{ "reduced Critical Spell Damage Bonus per Critical Hit", "A drawback that grows the more often you crit. The lucky critical hits that make up for it are not calculated either." },
 	{ "^Alternating every", "Belongs to the lines below it.", true },
 	{ "^Lose all ", "Belongs to the line above it.", true },

@@ -586,7 +586,7 @@ export class ToolRunner {
 				return this.call("skills.previewGem", { group: args.group, name: args.gem, gem: args.gem_index });
 			case "search_uniques": {
 				const reply = await this.call<{ total: number; uniques: any[] }>("items.searchUniques", { query: args.query, slot: args.slot, limit: Math.min(args.limit ?? 8, 20) });
-				return { total: reply.total, uniques: reply.uniques.map((item) => ({ name: item.name, type: item.type, levelReq: item.levelReq, item_text: item.text })) };
+				return { total: reply.total, uniques: reply.uniques.map((item) => ({ name: item.name, type: item.type, levelReq: item.levelReq, item_text: item.text, path_of_building: item.ahead === "new" ? "does not have this item yet; it was added here from the game's data" : item.ahead === "changed" ? "still has an older version of this item; this is the current one" : undefined })) };
 			}
 			case "list_item_bases":
 				return this.call("items.searchBases", { type: args.type, subType: args.sub_type, maxLevel: args.max_level, query: args.query ?? "", limit: Math.min(args.limit ?? 30, 80) });
