@@ -117,7 +117,7 @@ browser (app/)  --HTTP-->  server (server/)  --JSON lines-->  engine worker (eng
 
 **A new pair of skills for Combo DPS.** An entry in `KINDS` in `engine/api/combos.lua`.
 
-**A line of a unique item that the engine does not know.** An entry in `M.translations` in `engine/unique_effects.lua`: the wording, and the same thing in words the engine's own parser reads. Only where the meaning is clear, with the share of the time if there is one, and never only the bad or the good half of an item. An empty list of modifiers without `extra` is no gap: the original handles that line elsewhere.
+**A line of a unique item that the engine does not know.** An entry in `M.translations` in `engine/unique_effects.lua`: the wording, and the same thing in words the engine's own parser reads. Only where the meaning is clear, with the share of the time if there is one, and never only the bad or the good half of an item. The kinds are explained above the list: words for the parser, modifiers made directly, a share of the time, a situation, a list to draw from (`engine/unique_pools.lua`), or an explanation with the numbers of the build. Name the source of every number. An empty list of modifiers without `extra` is no gap: the original handles that line elsewhere.
 
 **A ready-made build.** The long way, because the short one produced bad builds:
 

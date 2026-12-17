@@ -114,11 +114,15 @@ Also good to know:
 "What is each line worth here?" in the Items tab takes every line of a unique away, or puts it in, and calculates again ([engine/api/uniques.lua](engine/api/uniques.lua)). Each line is one of these:
 
 - **Counted** by Path of Building, with what it does in this build. Some, such as Kalandra's Touch, are counted in a way of their own.
-- **Added by us:** a line the original does not know but whose meaning is clear, or a condition that follows from the build, such as a critical hit in the past 4 seconds. [engine/unique_effects.lua](engine/unique_effects.lua) says how, and the page names the share of the time.
-- **Only in a situation**, such as "while on Low Life". A condition is a situation if the original offers it as a choice in the Config tab.
+- **Added by us:** a line the original does not know but whose meaning is clear, or a condition that follows from the build, such as a critical hit in the past 4 seconds. Stacks are counted from how often you hit and how long they last. [engine/unique_effects.lua](engine/unique_effects.lua) says how for each line and where the numbers come from.
+- **Only in a situation**, such as "while on Low Life" or "with 10 Tailwind". Measured as it would be then.
+- **Depends on luck:** Headhunter, The Flesh Poppet and The Hammer of Faith hand out something from a list. Every entry of the list is measured alone in your build, then the draws are played through 2,000 times ([engine/unique_pools.lua](engine/unique_pools.lua)). You see the average and what eight of ten fights lie between, for several numbers of Rare monsters, and which modifiers are worth most to you.
+- **In words:** what protects over several hits, or gives charges, with the numbers of your build. Example: "Hits that take less than 416 from your Life never kill you."
 - **Not calculated:** loot, effects on allies, triggers and everything else no honest number fits.
 
-From that come up to three comparisons with the item you wear: as Path of Building counts it, with what we add, and in its best moments. The original number never changes. Of the 410 uniques that can be worn, additions and situations together move only about 15 by more than 3% in two typical builds. Most of what the numbers leave out is comfort and utility, so the text of the line still has to be read. Jewels, flasks and charms are not measured.
+From that come up to three comparisons with the item you wear: as Path of Building counts it, with what we add, and in its best moments. The original number never changes, and what depends on luck stays out of all three.
+
+What is not known: how often each monster modifier occurs, whether the same one stacks, and which Shrines The Hammer of Faith can give. All modifiers count as equally likely, and the 49 of 73 without a published number count as nothing, so Headhunter is rather too low than too high. Jewels, flasks and charms are not measured.
 
 ## The file for the build planner in the game
 

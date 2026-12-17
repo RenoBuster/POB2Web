@@ -726,6 +726,35 @@ textarea {
 	padding: 7px 0 7px 10px;
 }
 
+.luck table {
+	border-collapse: collapse;
+	margin: 6px 0;
+}
+
+.luck th,
+.luck td {
+	text-align: left;
+	font-weight: normal;
+	padding: 3px 14px 3px 0;
+	border-top: 1px solid var(--line);
+	white-space: nowrap;
+}
+
+.luck th:first-child {
+	white-space: normal;
+	width: 40%;
+}
+
+.luck th {
+	color: var(--faint);
+	font-size: 12px;
+	border-top: 0;
+}
+
+.luck td b {
+	color: var(--good);
+}
+
 .effect-lines .changes {
 	display: flex;
 	flex-wrap: wrap;

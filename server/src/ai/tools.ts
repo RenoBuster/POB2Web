@@ -242,7 +242,7 @@ const READ_TOOLS: ToolDef[] = [
 	{
 		name: "measure_unique",
 		description:
-			"What every line of a unique item is worth in this build, measured one by one, and what the normal numbers leave out. Path of Building does not know some lines of uniques and counts others only if a situation is switched on in the Config, so preview_item alone makes many uniques look worse than they are. Returns three comparisons with the item worn now: `path_of_building` (its own numbers), `with_additions` (plus what follows from the build, a model) and `best_moments` (every situation applies), and for each line its state, its effect and why. Takes the item_text from search_uniques, or only a slot for the unique worn there. Not for jewels, flasks and charms.",
+			"What every line of a unique item is worth in this build, measured one by one, and what the normal numbers leave out. Path of Building does not know some lines of uniques and counts others only if a situation is switched on in the Config, so preview_item alone makes many uniques look worse than they are. Returns three comparisons with the item worn now: `path_of_building` (its own numbers), `with_additions` (plus what follows from the build, a model) and `best_moments` (every situation applies), and for each line its state, its effect and why. Effects that hand out something by chance, such as Headhunter, come as `by_luck` for several counts. Takes the item_text from search_uniques, or only a slot for the unique worn there. Not for jewels, flasks and charms.",
 		schema: { type: "object", properties: { item_text: { type: "string" }, slot: { type: "string", description: "Slot name from get_build. Without item_text: measure what is worn there." } } },
 	},
 	{
@@ -610,7 +610,8 @@ export class ToolRunner {
 				}
 				const reply = await this.call<any>("items.effects", { text, itemId, slot: args.slot });
 				const words = (changes?: any[]) => changes?.slice(0, 8).map((change) => `${change.label} ${change.text}${change.percent !== undefined ? ` (${change.percent > 0 ? "+" : ""}${change.percent.toFixed(1)}%)` : ""}`);
-				const states: Record<string, string> = { counted: "counted by Path of Building", added: "added by this site", situation: "only in a situation, not counted now", counter: "counts once a number is set in the Config", elsewhere: "counted by Path of Building in a way of its own", nothing: "changes none of the numbers shown", unread: "not calculated by anyone: judge it by its text" };
+				const states: Record<string, string> = { counted: "counted by Path of Building", added: "added by this site", situation: "only in a situation, not counted now", counter: "counts once a number is set in the Config", elsewhere: "counted by Path of Building in a way of its own", nothing: "changes none of the numbers shown", unread: "not calculated by anyone: judge it by its text", chance: "depends on luck: see by_luck, not part of the three comparisons", explained: "put into words with this build's numbers, not part of the three comparisons" };
+				const spread = (value: any) => `${Math.round(value.average)}% on average, ${Math.round(value.low)}% to ${Math.round(value.high)}% in eight of ten fights`;
 				return {
 					name: reply.name,
 					slot: reply.slot,
@@ -618,7 +619,7 @@ export class ToolRunner {
 					path_of_building: words(reply.original),
 					with_additions: words(reply.expected),
 					best_moments: words(reply.everything),
-					lines: reply.lines.map((line: any) => ({ line: line.line, state: states[line.state] ?? line.state, effect: words(line.changes), share_of_the_time: line.share === undefined ? undefined : Math.round(line.share * 100) / 100, config: line.config, if_that_applies: words(line.more), why: line.why || undefined, note: line.note })),
+					lines: reply.lines.map((line: any) => ({ line: line.line, state: states[line.state] ?? line.state, effect: words(line.changes), share_of_the_time: line.share === undefined ? undefined : Math.round(line.share * 100) / 100, config: line.config, if_that_applies: words(line.more), why: line.why || undefined, note: line.note, by_luck: line.pool && { counted: line.pool.unit, drawn_from: `${line.pool.size} modifiers, all equally likely; ${line.pool.known} of them have a number, the others count as nothing`, results: line.pool.rows.map((row: any) => ({ count: row.count, damage: spread(row.damage), effective_hit_pool: spread(row.survival) })), worth_most: line.pool.best.map((entry: any) => `${entry.text} (${words(entry.changes)?.[0] ?? ""})`) } })),
 				};
 			}
 			case "get_config":

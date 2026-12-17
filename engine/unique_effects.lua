@@ -4,7 +4,9 @@
 -- wording, or the line only applies in a situation that is not switched on in the Config tab. Both make
 -- uniques look worse than they are. Three things are done about it here:
 --
---   translate   a line the engine does not know, put into words it does know, where the meaning is clear
+--   translate   a line the engine does not know, put into words it does know, where the meaning is clear.
+--               Stacks are counted from how often one hits and how long they last; gifts by chance are
+--               drawn from a list (unique_pools.lua); what protects over several hits is played through.
 --   share       how much of the time a situation holds, where that follows from the build itself
 --               (how often it crits, ignites, shocks)
 --   released    the modifiers of a line without the situation they ask for, to see what it is worth then
@@ -66,11 +68,46 @@ local function mainSkill()
 	return skill and skill.activeEffect and skill.activeEffect.grantedEffect, skill
 end
 
+-- Skill types are named by the engine; one it does not have is not asked for.
+local function mainSkillIs(kind)
+	local _, skill = mainSkill()
+	return skill and skill.skillTypes and SkillType[kind] and skill.skillTypes[SkillType[kind]] or false
+end
+
+local function onEnemy(name, kind, value, flags)
+	return modLib.createMod("EnemyModifier", "LIST", { mod = modLib.createMod(name, kind, value, "Unique", flags or 0) }, "Unique")
+end
+
+local function round(value) return math.floor(value + 0.5) end
+local function thousands(value) return formatNumSep(tostring(round(value))) end
+
 local INTIMIDATE = "Nearby Enemies are Intimidated"
 
--- Each entry: the wording, and what it becomes. `lines` are read by the engine's own parser. `share` is the
--- part of the time, 1 if there is none; `situation` says that it depends on the fight instead.
--- `exact` = false marks a translation that leaves something out, and `note` says what.
+-- "Unlucky things are rolled twice and the worse result used" (the game's glossary). Damage of monsters
+-- goes 20% up and down (`damageSpread` in the game data: 581 of the 612 monsters a Spectre gem can hold). The lower one of
+-- two rolls is a third of that below the middle.
+local UNLUCKY = -20 / 3
+local UNLUCKY_WHY = "the damage of monsters varies by 20%, and the lower of two rolls is 6.7% less on average"
+
+-- Hits of one size until one is dead, if a part of the missing Life comes back before each of them.
+local function hitsWithRecovery(life, hit, share)
+	local now = life
+	for hits = 1, 1000 do
+		now = now + (life - now) * share - hit
+		if now <= 0 then return hits end
+	end
+	return 1000
+end
+
+-- Each entry: the wording, and what it becomes.
+--   lines       read by the engine's own parser; `direct` are modifiers for which it has no words
+--   share       the part of the time, 1 if there is none
+--   situation   it depends on the fight instead, and counts only there
+--   pool        a list to draw from, see unique_pools.lua; `unit` says what is counted
+--   text        an explanation with the numbers of this build, where no number of the sheet fits
+--   nothing     why it does nothing here
+-- `note` says what is left out. Numbers of the game's terms: poe2db.tw, Keywords and the pages of the terms, read
+-- on 17 December 2026, unless said otherwise.
 M.translations = {
 	{ -- Rathpith Globe. The line before it ("3% increased Spell Critical Hit Chance per 100 maximum Life") is known.
 		pattern = "^Non%-Channelling Skills deal ([%d%.]+)%% increased Spell Damage per 100 maximum Life$",
@@ -106,6 +143,158 @@ M.translations = {
 		pattern = "^([%d%.]+)%% increased Damage with Hits against targets in your Presence$",
 		make = function(value) return { lines = { value .. "% increased Damage with Hits" }, situation = "while the enemy is in your Presence" } end,
 	},
+	-- Headhunter, The Flesh Poppet
+	{ pattern = "^When you kill a Rare monster, you gain its Modifiers for %d+ seconds$", make = function() return { pool = "monster", unit = "Rare monsters killed in the past minute", note = "Nothing of it against a boss that stands alone." } end },
+	{ pattern = "^Copy a random Modifier from each enemy in your Presence when", make = function() return { pool = "monster", each = 1, unit = "enemies with a Modifier in your Presence", note = "Lasts 30 seconds, or until you shapeshift again." } end },
+	{ -- The Hammer of Faith: a new one every 10 seconds for 20 seconds, so two at a time.
+		pattern = "^Every 10 seconds, gain a random non%-damaging Shrine buff for 20 seconds$",
+		make = function() return { pool = "shrine", unit = "always two at a time", note = "Which Shrines it can give is not written down; we count all that deal no damage themselves." } end,
+	},
+	-- The Sunken Vessel, The Burrower, The Barrow Dweller
+	{ pattern = "^Physical Damage of Enemies Hitting you is Unlucky$", make = function() return { direct = { modLib.createMod("PhysicalDamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, why = UNLUCKY_WHY } end },
+	{ pattern = "^Lightning Damage of Enemies Hitting you is Unlucky$", make = function() return { direct = { modLib.createMod("LightningDamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, why = UNLUCKY_WHY } end },
+	{ pattern = "^Damage of Enemies Hitting you is Unlucky while you are on Low Life$", make = function() return { direct = { modLib.createMod("DamageTakenWhenHit", "MORE", UNLUCKY, "Unique") }, situation = "while you are on Low Life", note = UNLUCKY_WHY } end },
+	{ -- The Wicked Quill. Withered: 5% increased Damage over Time taken each, 10 at most.
+		pattern = "^Spells have a ([%d%.]+)%% chance to inflict Withered for ([%d%.]+) seconds on Hit$",
+		make = function(chance, seconds, output)
+			if not mainSkillIs("Spell") then return { nothing = "Your main skill is not a Spell." } end
+			local stacks = math.min(hitsIn(output, tonumber(seconds)) * chance / 100, 10)
+			return { direct = { onEnemy("DamageTakenOverTime", "INC", 5 * stacks) }, why = ("%.1f Withered on the enemy, from your speed and hit chance"):format(stacks), note = "It only raises Damage over Time." }
+		end,
+	},
+	{ -- Blackflame
+		pattern = "^Withered you inflict also increases Fire Hit Damage Taken$",
+		make = function() return { direct = { onEnemy("FireDamageTaken", "INC", 50, ModFlag.Hit) }, situation = "with 10 Withered on the enemy", note = "Counted with 5% for each, as for Damage over Time; the item does not say how much." } end,
+	},
+	{ -- Effigy of Cruelty. Critical Weakness: +1% to Critical Hit Chance each, 10 at most, 8 seconds.
+		pattern = "^Critical Hits with Spells apply ([%d%.]+) Stack of Critical Weakness$",
+		make = function(count, output)
+			if not mainSkillIs("Spell") then return { nothing = "Your main skill is not a Spell." } end
+			local stacks = math.min(hitsIn(output, 8) * number(output.CritChance) / 100 * count, 10)
+			return { direct = { onEnemy("SelfCritChance", "BASE", stacks) }, why = ("%.1f Critical Weakness on the enemy, from your speed and critical hit chance"):format(stacks) }
+		end,
+	},
+	-- Cospri's Will, and the other line of Blackflame: sooner or later there are 10, 5% increased Damage over Time taken each.
+	{ pattern = "^Withered you inflict has infinite Duration$", make = function() return { direct = { onEnemy("DamageTakenOverTime", "INC", 50) }, situation = "once 10 Withered are on the enemy, and then they stay", note = "Withered only raises Damage over Time." } end },
+	{ pattern = "^Withered does not expire on Enemies Ignited by you$", make = function() return { direct = { onEnemy("DamageTakenOverTime", "INC", 50) }, situation = "once 10 Withered are on an Ignited enemy, and then they stay", note = "Withered only raises Damage over Time." } end },
+	{ -- Wake of Destruction
+		pattern = "^Drop Shocked Ground while moving, lasting [%d%.]+ seconds$",
+		make = function()
+			-- What a Shock does at least, from the engine's own table.
+			local shock = data.nonDamagingAilment and data.nonDamagingAilment.Shock
+			if not shock or not shock.default then return nil end
+			return { direct = { onEnemy("DamageTaken", "INC", shock.default) }, situation = "while the enemy stands on it", note = ("Counted with %d%% increased Damage taken."):format(shock.default) }
+		end,
+	},
+	{ -- Blistering Bond
+		pattern = "^You take Fire Damage instead of Physical Damage from Bleeding$",
+		make = function(output) return { text = ("Your %d%% Fire Resistance then works against Bleeding."):format(number(output.FireResist)) } end,
+	},
+	{ -- Scold's Bridle
+		pattern = "^Take ([%d%.]+)%% of Mana Costs you pay for Skills as Physical Damage$",
+		make = function(value, output)
+			local cost, speed = number(output.ManaCost) * value / 100, number(output.HitSpeed or output.Speed)
+			if cost <= 0 then return nil end
+			return { text = ("That is %d Physical Damage each time you use your main skill, %d per second, before your own protection."):format(round(cost), round(cost * speed)) }
+		end,
+	},
+	{ -- Birth of Fury
+		pattern = "^Drop Ignited Ground while moving, .* equal to ([%d%.]+)%% of your maximum Life$",
+		make = function(value, output) return { text = ("The ground Ignites as a Fire hit of %s would. That is meant for weak monsters behind you, not for bosses."):format(thousands(number(output.Life) * value / 100)) } end,
+	},
+	{ -- Silverthorne
+		pattern = "^Parrying applies 10 Stacks of Critical Weakness$",
+		make = function() return { direct = { onEnemy("SelfCritChance", "BASE", 10) }, situation = "for 8 seconds after a Parry" } end,
+	},
+	{ -- Amor Mandragora. Druidic Prowess: 10% increased Skill Speed each, 3 at most, 10 seconds.
+		pattern = "^Gain 1 Druidic Prowess for every 20 total Rage spent$",
+		make = function() return { lines = { "30% increased Skill Speed" }, situation = "with 3 Druidic Prowess, that is while you spend 60 Rage every 10 seconds", note = "Hits with Spell Damage then also give Rage." } end,
+	},
+	{ -- Duality. Finality: 100% increased Critical Hit Chance with Final Strikes.
+		pattern = "^Gain Finality for [%d%.]+ seconds per Combo expended when using Skills$",
+		make = function() return { lines = { "100% increased Critical Hit Chance" }, situation = "for Final Strikes while you have Finality" } end,
+	},
+	{ -- Veilpiercer. Dark Whisper: 4% increased Curse Magnitude each, 10 at most.
+		pattern = "^Gain 1 Dark Whisper every second there is a Cursed Enemy in your Presence$",
+		make = function() return { lines = { "40% increased Curse Magnitudes" }, situation = "after 10 seconds next to a Cursed enemy", note = "When they run out, you lose 3% of Life, Mana and Energy Shield for each of them." } end,
+	},
+	{ -- The Unleashed. Unbound Potential: 20% increased Damage, 10% increased Armour and Energy Shield each, 10 at most.
+		pattern = "^Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential$",
+		make = function() return { lines = { "200% increased Damage", "100% increased Armour", "100% increased Energy Shield" }, situation = "right after shapeshifting with 10 Unbound Potential", note = "One of them is lost every 5 seconds." } end,
+	},
+	{ -- The Black Insignia. Tailwind as Path of Building has it: 3% Skill Speed, 15% Evasion, 1% Movement Speed each, 10 at most.
+		pattern = "^Gain Tailwind on Critical Hit, no more than once per second$",
+		make = function() return { lines = { "30% increased Skill Speed", "150% increased Evasion Rating", "10% increased Movement Speed" }, situation = "with 10 Tailwind, after 10 seconds without being hit" } end,
+	},
+	{ -- Dustbloom. Fragile Regrowth: all are lost when hit, each recovers 10% of maximum Life and Mana.
+		pattern = "^Gain 1 Fragile Regrowth each second$",
+		make = function() return { lines = { "Regenerate 10% of maximum Life per second", "Regenerate 10% of maximum Mana per second" }, situation = "while you are hit at least every 10 seconds", note = "One each second, and each gives back 10%, however often you are hit." } end,
+	},
+	{ -- Eyes of the Runefather. Runefather's Boast: +1 Armour, Evasion Rating and Stun Threshold each, 10,000 at most.
+		pattern = "^Gain 1 Runefather's Boast per Power of targets",
+		make = function() return { lines = { "+1000 to Armour", "+1000 to Evasion Rating", "+1000 to Stun Threshold" }, situation = "with 1,000 Runefather's Boast", note = "There can be 10,000. They are lost when you die or change the area." } end,
+	},
+	{ -- Redemption. Explosive Fervour, 10 seconds.
+		pattern = "^Remove all Explosive Rhythm on reaching 10 to gain Explosive Fervour",
+		make = function()
+			if not mainSkillIs("Grenade") then return { nothing = "Your main skill is not a Grenade Skill." } end
+			return { lines = { "Skills fire an additional Projectile", "15% increased Attack Speed" }, situation = "during Explosive Fervour", note = "Counted with one kind of Grenade; each further one gives another 15%. Grenades also have no cooldown then." }
+		end,
+	},
+	{ -- Brutus' Lead Sprinkler. Sundered Armour: Hits deal 25% increased Physical Damage.
+		pattern = "^[%d%.]+%% chance to Sunder Fully Broken Armour on hit$",
+		make = function() return { direct = { onEnemy("PhysicalDamageTaken", "INC", 25, ModFlag.Hit) }, situation = "once the enemy's Armour is Sundered" } end,
+	},
+	-- Blessed Bonds. Exposure lasts 4 seconds. The engine counts it as -20% to the Resistance (poe2db.tw: 30%), less on bosses.
+	{ pattern = "^Inflict Cold Exposure on Igniting an Enemy$", make = function(output) return { direct = { onEnemy("ColdExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.IgniteChance), 4), why = "how often you Ignite" } end },
+	{ pattern = "^Inflict Fire Exposure on Shocking an Enemy$", make = function(output) return { direct = { onEnemy("FireExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.ShockChance), 4), why = "how often you Shock" } end },
+	{ pattern = "^Inflict Lightning Exposure on Critical Hit$", make = function(output) return { direct = { onEnemy("LightningExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.CritChance), 4), why = "how often you crit" } end },
+	{ -- Brutus' Lead Sprinkler
+		pattern = "^Hits with this Weapon have ([%d%.]+)%% chance to Trigger Molten Shower per 25 Strength$",
+		make = function(chance, output)
+			local perSecond = hitsIn(output, 1) * math.min(chance / 100 * math.floor(number(output.Str) / 25), 1)
+			return { text = ("That is %.1f Molten Shower per second with your Strength and speed. What one of them deals is in the Skills tab once you wear the item."):format(perSecond) }
+		end,
+	},
+	-- The Pandemonius, Murkshaft
+	{ pattern = "^Blind Chilled enemies on Hit$", make = function() return { lines = { "Nearby Enemies are Blinded" }, situation = "while the enemy is Chilled" } end },
+	{ pattern = "^Blind Targets when you Poison them$", make = function() return { lines = { "Nearby Enemies are Blinded" }, situation = "while the enemy is Poisoned" } end },
+	{ -- Defiance of Destiny
+		pattern = "^Recover ([%d%.]+)%% of Missing Life before being Hit by an Enemy$",
+		make = function(value, output)
+			local share, life = value / 100, number(output.Life)
+			if life <= 0 then return nil end
+			local function survived(part, back) return hitsWithRecovery(life, life * part, back) - 1 end
+			local text = ("Hits that take less than %s from your Life never kill you, however many come. Hits of half your Life: you survive %d instead of %d. Of a third: %d instead of %d."):format(
+				thousands(life * share), survived(0.5, share), survived(0.5, 0), survived(0.34, share), survived(0.34, 0))
+			return { text = text }
+		end,
+	},
+	{ -- Decree of Loyalty
+		pattern = "^Damage over Time cannot bypass your Energy Shield$",
+		make = function(output)
+			local shield = number(output.EnergyShield)
+			if shield < 1 then return { nothing = "You have no Energy Shield." } end
+			return { text = ("Chaos Damage over Time and Bleeding first have to go through %s Energy Shield before they reach your %s Life."):format(thousands(shield), thousands(number(output.Life))) }
+		end,
+	},
+	{ -- Redflare Conduit: from none to one below the maximum, then all are gone. Each number is there equally long.
+		pattern = "^([%d%.]+)%% chance to gain a Power Charge on Hit$",
+		make = function(chance, output)
+			local most, perSecond = number(output.PowerChargesMax), hitsIn(output, 1) * chance / 100
+			if most < 1 or perSecond <= 0 then return nil end
+			return { text = ("You gain %.1f Power Charges per second. Because you lose all at the maximum of %d, you have %.1f on average."):format(perSecond, most, (most - 1) / 2) }
+		end,
+	},
+	{ -- Voll's Protector
+		pattern = "^([%d%.]+)%% chance to gain a Power Charge on Critical Hit$",
+		make = function(chance, output)
+			local perSecond = hitsIn(output, 1) * number(output.CritChance) / 100 * chance / 100
+			return { text = ("That is %.2f Power Charges per second with your speed and critical hit chance, and you can hold %d."):format(perSecond, number(output.PowerChargesMax)) }
+		end,
+	},
+	-- Aerisvane's Wings
+	{ pattern = "^Decimating Strike$", make = function() return { text = "Your first hit on an enemy on full Life also takes 5 to 30% of its Life, 17.5% on average. The stronger the enemy, the more that is worth." } end },
 	{ -- The Dark Defiler
 		pattern = "^Gain ([%d%.]+)%% of Damage as Chaos Damage per Undead Minion$",
 		make = function(value, _, count)
@@ -118,7 +307,20 @@ M.translations = {
 -- Words for a few lines that no number fits, so that nobody has to wonder.
 M.remarks = {
 	{ "reduced Critical Spell Damage Bonus per Critical Hit", "A drawback that grows the more often you crit. The lucky critical hits that make up for it are not calculated either." },
-	{ "^Alternating every", "Belongs to the lines below it." },
+	{ "^Alternating every", "Belongs to the lines below it.", true },
+	{ "^Lose all ", "Belongs to the line above it.", true },
+	{ "^Maximum %d+ ", "Belongs to the line next to it.", true },
+	{ "^you Shapeshift to an Animal form", "Belongs to the line above it.", true },
+	{ "^Modifiers gained this way", "Belongs to the line above it.", true },
+	{ "^stay within ", "Belongs to the line above it.", true },
+	{ "^Gain 1 Explosive Rhythm", "Belongs to the line below it.", true },
+	{ "^Shocks you when you reach maximum", "Belongs to the lines above it. Being Shocked, you take more damage.", true },
+	{ "^also Leech the same", "Belongs to the line above it.", true },
+	{ "^gain %([%d%-]+%) Cold Surges", "Belongs to the line above it.", true },
+	{ "^for 4 seconds, every", "Belongs to the line above it.", true },
+	{ "^as being boosted", "Belongs to the line above it.", true },
+	{ "^%([%d%-]+%)%% chance to count as being boosted", "Belongs to the first of these lines.", true },
+	{ "^Gain 1 Runic Binding", "Belongs to the line below it.", true },
 	{ "^Rolls only the minimum or maximum Damage value", "The average damage stays the same." },
 	{ "you gain its Modifiers for", "Very strong against groups with rare monsters, nothing against a lone boss." },
 	{ "to Allies in your Presence", "Helps your allies, not you." },
@@ -126,6 +328,25 @@ M.remarks = {
 	{ "Rarity of Items", "Loot, not power." },
 	{ "Quantity of Gold", "Loot, not power." },
 	{ "Experience gain", "Levels, not power." },
+	{ "^Gain %([%d%-]+%) Guard", "Guard takes damage before your Energy Shield and Life do. It is gone after that time.", true },
+	{ "killed by anyone count as being killed by you", "Helps effects that ask for a kill of yours, also when your minions or allies do it." },
+	{ "^Ignites you inflict spread", "Only against groups: the Ignite goes on to others that stay close." },
+	{ "Overkill damage", "Only against groups: what was too much for one hits those next to it." },
+	{ "Fear Incarnate", "Each one raises the Life below which you cull by 10%, up to 20 of them for 10 seconds." },
+	{ "Critical Hit Chance cannot be Rerolled", "Effects that make critical hits Lucky or roll them again do nothing for you." },
+	{ "Abyssal Wasting", "Abyssal Wasting halves the enemy's Life Regeneration for 6 seconds." },
+	{ "Fragment of Divinity", "Certain skills use it up for an additional effect. It lasts 10 seconds." },
+	{ "Final Strikes can be performed twice", "One more Final Strike for the same Combo. It counts as much as your Final Strikes do." },
+	{ "Spectral Fire", "The enemy takes no Ignite damage. All of it comes at once when the effect ends or the enemy dies." },
+	{ "Bodach haunts", "What he does to your enemies is not written down anywhere we know of." },
+	{ "Gruelling Madness", "Gruelling Madness slows the enemy by 15%, and more with each further one." },
+	{ "Overencumbrance", "Slows you by 10% for 4 seconds, and it stacks." },
+	{ "Blood Loss", "Blood Loss does nothing by itself. Other effects use it." },
+	{ "Maim", "Maimed enemies are 30% slower and have 15% reduced Evasion Rating." },
+	{ "Shrine$", "The Shrine's own damage is not known." },
+	{ "Impale", "An Impale waits until a hit of another skill takes it out, so it depends on your second skill." },
+	{ "Boosted by", "Only for Wind Skills that use ground surfaces." },
+	{ "boosted by", "Only for Wind Skills that use ground surfaces." },
 }
 
 -- What a line becomes. `before` is the line above it, `undead` counts the Undead minions of the build.
@@ -138,7 +359,10 @@ function M.translate(line, before, output, undead)
 			local a, b = found[1], found[2]
 			local made
 			if b then made = entry.make(a, b, output, undead) elseif a then made = entry.make(a, output, undead) else made = entry.make(output, undead) end
-			if made.lines then
+			if not made then return nil end
+			if made.direct then
+				made.mods = made.direct
+			elseif made.lines then
 				made.mods = { }
 				for _, text in ipairs(made.lines) do
 					local mods, extra = modLib.parseMod(text)
@@ -155,8 +379,9 @@ function M.translate(line, before, output, undead)
 	end
 end
 
+-- Words for a line, and whether it is only a part of another one.
 function M.remark(line)
-	for _, entry in ipairs(M.remarks) do if line:find(entry[1]) then return entry[2] ~= "" and entry[2] or nil end end
+	for _, entry in ipairs(M.remarks) do if line:find(entry[1]) then return entry[2], entry[3] or false end end
 end
 
 -- ---------------------------------------------------------------- modifiers

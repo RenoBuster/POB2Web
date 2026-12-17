@@ -4,9 +4,25 @@ import { t } from "../i18n";
 import { Changes } from "./Changes";
 import type { StatChange, Uncounted } from "../types";
 
+/** Something handed out by chance, drawn many times. Percentages. */
+interface Pool {
+	unit: string;
+	each: number;
+	size: number;
+	known: number;
+	rows: { count: number; damage: Spread; survival: Spread }[];
+	best: { name: string; text: string; changes: StatChange[] }[];
+}
+
+interface Spread {
+	average: number;
+	low: number;
+	high: number;
+}
+
 interface EffectLine {
 	line: string;
-	state: "counted" | "added" | "situation" | "counter" | "elsewhere" | "nothing" | "unread" | "not measured";
+	state: "chance" | "explained" | "counted" | "added" | "situation" | "counter" | "elsewhere" | "nothing" | "unread" | "not measured";
 	changes?: StatChange[];
 	/** What it would be worth on top if the situations in `config` applied. */
 	more?: StatChange[];
@@ -14,6 +30,7 @@ interface EffectLine {
 	share?: number;
 	why?: string;
 	note?: string;
+	pool?: Pool;
 }
 
 interface Effects {
@@ -43,15 +60,59 @@ function describe(entry: EffectLine): string {
 			return t("Changes none of the numbers shown here");
 		case "unread":
 			return t("Not calculated");
+		case "chance":
+			return t("Depends on luck, not in the numbers above");
+		case "explained":
+			return t("In words, not in the numbers above");
 		default:
 			return t("Not measured in time");
 	}
 }
 
 /** What the normal numbers leave out comes first: that is why one looks here. */
-const ORDER: EffectLine["state"][] = ["added", "situation", "counter", "unread", "not measured", "counted", "elsewhere", "nothing"];
+const ORDER: EffectLine["state"][] = ["chance", "added", "situation", "explained", "counter", "unread", "not measured", "counted", "elsewhere", "nothing"];
 
 const sentence = (text: string) => ` ${text.charAt(0).toUpperCase()}${text.slice(1).replace(/\.$/, "")}.`;
+
+const percent = (value: number) => `${value > 0 ? "+" : ""}${Math.round(value)}%`;
+
+function Luck({ pool }: { pool: Pool }) {
+	const cell = (spread: Spread) => (
+		<>
+			<b>{percent(spread.average)}</b> <span className="sub">{t("{0} to {1}", percent(spread.low), percent(spread.high))}</span>
+		</>
+	);
+	return (
+		<div className="luck">
+			<table>
+				<thead>
+					<tr>
+						<th>{pool.unit.charAt(0).toUpperCase() + pool.unit.slice(1)}</th>
+						<th>{t("Damage")}</th>
+						<th>{t("Effective Hit Pool")}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{pool.rows.map((row) => (
+						<tr key={row.count}>
+							<td>{pool.rows.length > 1 ? row.count : ""}</td>
+							<td>{cell(row.damage)}</td>
+							<td>{cell(row.survival)}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+			<p className="sub">
+				{t("Average, and what eight of ten fights lie between. Drawn from a list of {0}, all equally likely; {1} of them have a number, the others count as nothing.", pool.size, pool.known)}
+			</p>
+			{pool.best.length > 0 && (
+				<p className="sub">
+					{t("Worth the most here:")} {pool.best.map((entry) => `${entry.text}${entry.changes[0]?.percent !== undefined ? ` (${entry.changes[0].label} ${percent(entry.changes[0].percent)})` : ""}`).join(" · ")}
+				</p>
+			)}
+		</div>
+	);
+}
 
 /** What each line of a unique does in this build, and what its numbers leave out. */
 export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: number; text?: string; slot?: string; uncounted?: Uncounted }) {
@@ -110,13 +171,14 @@ export function UniqueEffects({ itemId, text, slot, uncounted }: { itemId?: numb
 					</div>
 					<ul className="effect-lines">
 						{[...effects.lines].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)).map((entry, index) => (
-							<li key={index} className={entry.state.replace(" ", "-")}>
+							<li key={index} className={entry.state === "chance" ? "added" : entry.state.replace(" ", "-")}>
 								<div>{entry.line}</div>
 								<div className="sub">
 									{describe(entry)}.{entry.why ? sentence(entry.why) : ""}
 									{entry.note ? sentence(entry.note) : ""}
 								</div>
-								{entry.changes && entry.changes.length > 0 && <Changes changes={entry.changes} limit={3} />}
+								{entry.pool && <Luck pool={entry.pool} />}
+								{entry.changes && (entry.changes.length > 0 || entry.state === "added" || entry.state === "situation") && <Changes changes={entry.changes} limit={3} empty={t("That changes none of the numbers shown here.")} />}
 								{entry.more && entry.more.length > 0 && (
 									<>
 										<div className="sub">{t("In all, if this applies too: {0}", entry.config?.join(", ") ?? "")}</div>

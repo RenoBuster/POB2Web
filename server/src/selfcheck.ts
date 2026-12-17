@@ -485,7 +485,11 @@ async function checkNewBuild(): Promise<void> {
 		check(line(waiting, "Full Mana")?.state === "situation" && big(waiting.everything, "TotalDPS") > big(waiting.original, "TotalDPS"), "a line that waits for a situation is told apart and measured");
 		const mirror = await bow.effects("Kalandra's Touch");
 		check(line(mirror, "opposite Ring")?.state === "elsewhere", "what the original handles in a way of its own is not called missing");
-		const unknown = line(await bow.effects("Headhunter"), "gain its Modifiers");
+		const stolen = line(await bow.effects("Headhunter"), "gain its Modifiers");
+		const steps = stolen?.pool?.rows.map((row: any) => row.damage.average) ?? [];
+		check(stolen?.state === "chance" && steps.length === 4 && steps.every((value: number, index: number) => value > (steps[index - 1] ?? 0)), `Headhunter: the more Rare monsters, the more damage (${steps.map((value: number) => Math.round(value)).join(", ")}%)`);
+		check(stolen?.pool?.best[0]?.changes.length > 0, "and the modifiers that are worth most are named");
+		const unknown = line(await bow.effects("Serpent's Egg"), "additional Charge");
 		check(unknown?.state === "unread" && unknown.changes === undefined, "a line nobody can put into a number gets none");
 		const rare = await bow.call("items.effects", { text: "Rarity: RARE\nCheck Loop\nRuby Ring" }).then(() => "measured", (error: Error) => error.message);
 		check(rare !== "measured", "items that are not unique are left alone");
@@ -497,11 +501,11 @@ async function checkNewBuild(): Promise<void> {
 		// Every line we put into other words has to exist, and the engine has to know our words. If it learned
 		// the original wording in the meantime, ours is not needed any more.
 		const bare = await sessions.create({ kind: "new", classId: 1, level: 90, name: "selfcheck uniques" });
-		for (const [name, part] of [["Rathpith Globe", "increased Spell Damage per"], ["Blackheart", "Intimidate"], ["Kaom's Heart", "Intimidate"], ["Wulfsbane", "Intimidate"], ["Veilpiercer", "against targets in your Presence"], ["Twisted Empyrean", "Fire Damage with Mace"], ["The Dark Defiler", "per Undead Minion"]] as const) {
+		for (const [name, part] of [["Rathpith Globe", "increased Spell Damage per"], ["Blackheart", "Intimidate"], ["Kaom's Heart", "Intimidate"], ["Wulfsbane", "Intimidate"], ["Veilpiercer", "against targets in your Presence"], ["Twisted Empyrean", "Fire Damage with Mace"], ["The Dark Defiler", "per Undead Minion"], ["The Sunken Vessel", "is Unlucky"], ["The Burrower", "is Unlucky"], ["The Wicked Quill", "inflict Withered"], ["Blackflame", "Fire Hit Damage"], ["Effigy of Cruelty", "Critical Weakness"], ["Silverthorne", "Critical Weakness"], ["Amor Mandragora", "Druidic Prowess"], ["Duality", "Finality"], ["The Unleashed", "Unbound Potential"], ["The Black Insignia", "Gain Tailwind"], ["Dustbloom", "Gain 1 Fragile Regrowth"], ["Eyes of the Runefather", "Runefather's Boast"], ["Redemption", "Explosive Fervour"], ["Brutus' Lead Sprinkler", "Sunder"], ["Blessed Bonds", "Cold Exposure"], ["The Pandemonius", "Blind Chilled"], ["Defiance of Destiny", "Missing Life"], ["The Hammer of Faith", "Shrine buff"], ["The Flesh Poppet", "Copy a random"]] as const) {
 			const text = await caster.text(name);
 			const state = text && line((await sessions.call<any>(bare.id, "items.effects", { text })).result, part)?.state;
 			if (state === "counted") notes.push(`the original now reads "${part}" (${name}): our translation in engine/unique_effects.lua can go`);
-			else check(["added", "situation", "nothing"].includes(state as string), `${name}: its line "${part}" is put into words the engine knows (${state})`);
+			else check(["added", "situation", "nothing", "chance", "explained"].includes(state as string), `${name}: its line "${part}" is put into words the engine knows (${state})`);
 		}
 		await sessions.remove(bare.id);
 		const told = await runner.run("measure_unique", { item_text: await caster.text("Blackheart") });

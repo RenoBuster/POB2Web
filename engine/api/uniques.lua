@@ -5,6 +5,7 @@
 -- comes from unique_effects.lua and is kept apart from its numbers.
 local api = require("api.init")
 local effects = require("unique_effects")
+local pools = require("unique_pools")
 
 local PARTS = { "implicitModLines", "explicitModLines" }
 
@@ -130,6 +131,39 @@ local function sorted(changes)
 	return changes
 end
 
+-- The number a build goes by.
+local function damageOf(output)
+	for _, stat in ipairs({ "ArmyDPS", "ComboDPS", "CombinedDPS", "TotalDPS" }) do
+		if (tonumber(output[stat]) or 0) > 0 then return output[stat] end
+	end
+	return 0
+end
+
+-- Something handed out by chance: every entry measured alone, then drawn many times.
+local function measurePool(made, outputWith, full, compare, deadline)
+	local pool = pools[made.pool]
+	if made.each then pool = { size = pool.size, each = made.each, counts = pool.counts, list = pool.list } end
+	local gains, found, complete = { }, { }, true
+	local damage, survival = damageOf(full), full.TotalEHP or 0
+	for index, entry in ipairs(pool.list) do
+		if os.clock() > deadline then complete = false break end
+		local mods = { }
+		for position = 2, #entry do
+			local parsed, extra = modLib.parseMod(entry[position])
+			if parsed and not extra then for _, mod in ipairs(parsed) do mods[#mods + 1] = copyTable(mod) end end
+		end
+		local output = outputWith(mods)
+		gains[index] = { damage = damage > 0 and damageOf(output) / damage or 1, survival = survival > 0 and (output.TotalEHP or 0) / survival or 1 }
+		local worth = (gains[index].damage - 1) + (gains[index].survival - 1) / 2
+		if worth > 0.005 then found[#found + 1] = { worth = worth, name = entry[1], text = table.concat(entry, ", ", 2), changes = top(compare(full, output), 2) } end
+	end
+	table.sort(found, function(a, b) return a.worth > b.worth end)
+	local rows = { }
+	for index, count in ipairs(pool.counts) do rows[index] = pools.play(pool, gains, count) end
+	for index = #found, 6, -1 do found[index] = nil end
+	return { unit = made.unit, each = pool.each, size = pool.size, known = #pool.list, rows = api.array(rows), best = api.array(found), complete = complete }
+end
+
 function api.uniqueEffects(item, slotName, seconds)
 	local raw = item:BuildRaw()
 	local calc, base = api.calculator()
@@ -157,6 +191,12 @@ function api.uniqueEffects(item, slotName, seconds)
 					local made = effects.translate(rolled, before, full, undead)
 					if made and made.nothing then
 						entry.state, entry.why = "nothing", made.nothing
+					elseif made and made.text then
+						entry.state, entry.why, entry.note = "explained", made.text, made.note
+					elseif made and made.pool then
+						entry.state, entry.note = "chance", made.note
+						entry.pool = measurePool(made, function(mods) return outputOf({ [index] = mods }) end, full, compare, deadline)
+						complete = complete and entry.pool.complete
 					elseif made then
 						local share = made.share or 1
 						local put = effects.scaled(made.mods, share)
@@ -167,7 +207,8 @@ function api.uniqueEffects(item, slotName, seconds)
 						if not made.situation then likely[index] = put end
 						all[index] = put
 					else
-						entry.state, entry.why = "unread", effects.remark(entry.line)
+						local text, partOf = effects.remark(entry.line)
+						entry.state, entry.why = partOf and "explained" or "unread", text
 					end
 				elseif #mods == 0 then
 					entry.state = "elsewhere"
@@ -227,6 +268,7 @@ function api.uniqueEffects(item, slotName, seconds)
 					if not entry.state then
 						local counter = counterOf(mods)
 						entry.state = counter and "counter" or "nothing"
+						if entry.line:match("^Grants Skill") then entry.state, entry.why = "explained", "A skill of its own. It is in the Skills tab once you wear the item." end
 						entry.config = counter and api.array({ counter.label }) or nil
 					end
 				end

@@ -46,7 +46,7 @@ docker build -q --build-context "upstream=$UPSTREAM" -t "$IMAGE" "$WEB" >"$OUT/b
 echo "   ok, with Path of Building $(sed -n 's/.*<Version number="\([^"]*\)".*/\1/p' "$UPSTREAM/manifest.xml" | head -1)"
 
 step "models, against cases worked out by hand"
-for test in "army engine/model" "plant_trigger engine/model" "steps engine/model" "overlay engine"; do
+for test in "army engine/model" "plant_trigger engine/model" "steps engine/model" "overlay engine" "unique_pools engine"; do
 	set -- $test
 	docker run --rm -v "$WEB:/web:ro" -w /web "$IMAGE" luajit "tests/model/$1_test.lua" "$2" >"$OUT/model.txt" 2>&1
 	code=$?; [ $code -eq 0 ] || grep -v '^ok' "$OUT/model.txt" | head -10

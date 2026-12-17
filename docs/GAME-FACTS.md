@@ -45,6 +45,25 @@ Add to this list when you learn something, with the date. Correct it when a patc
 | Support gems need 5 of their attribute each, all of them together. Skill gems and items only count with the highest requirement. | Data |
 | People rarely wear the items of a plan, so a fixed choice for these passives is wrong for most of them. Every text about them has to say what is needed and what to take instead. | The project's owner, Dec 2026 |
 
+## Terms on unique items
+
+Numbers the game data of Path of Building does not have. Read on poe2db.tw on 17 December 2026 (the page of each term, and Keywords).
+
+| Term | What it does |
+|---|---|
+| Headhunter | 73 monster modifiers can be taken over, 24 of them with a published effect for the player. Rare monsters have up to 4 by default. |
+| Druidic Prowess | 10% increased Skill Speed each, 3 at most, 10 seconds |
+| Dark Whisper | 4% increased Curse Magnitude each, 10 at most, 8 seconds. When they end: 3% of Life, Mana and Energy Shield lost for each |
+| Unbound Potential | 20% increased Damage, 10% increased Armour and Energy Shield each, 10 at most, one lost every 5 seconds |
+| Fragile Regrowth | All are lost when hit, each recovers 10% of maximum Life and Mana over 4 seconds. 10 at most |
+| Critical Weakness | +1% to Critical Hit Chance against the target each, 10 at most, 8 seconds |
+| Withered | 5% increased Damage over Time taken each, 10 at most |
+| Finality | 100% increased Critical Hit Chance with Final Strikes |
+| Fear Incarnate | 10% increased Culling Strike Threshold each, 20 at most, 10 seconds |
+| Sundered Armour | 25% increased Physical Damage taken from Hits |
+| Exposure | 30% by poe2db.tw, 20% in Path of Building. Open which is right |
+| Lucky, Unlucky | Rolled twice, the better or the worse counts. Damage of monsters varies by 20% (game data), so Unlucky is 6.7% less on average |
+
 ## The search box of stash and vendors
 
 | Fact | How we know |
