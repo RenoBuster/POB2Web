@@ -238,6 +238,16 @@ local function times(mods, factor)
 	return out
 end
 
+-- Some passives raise what a piece gives ("30% increased bonuses gained from Equipped Quiver"): the numbers on it.
+local function raisedBy(item, slotName)
+	local env = build.calcsTab.mainEnv
+	local modDB = env and env.modDB
+	if not modDB then return 0 end
+	local names = { "EffectOfBonusesFrom" .. slotName }
+	if item.type == "Quiver" or item.type == "Focus" or item.type == "Wand" then names[2] = "EffectOfBonusesFrom" .. item.type end
+	return math.max(modDB:Sum("INC", nil, unpack(names)), 0) / 100
+end
+
 local function addUp(sums, adds, factor)
 	for key, amount in pairs(adds or { }) do sums[key] = (sums[key] or 0) + amount * (factor or 1) end
 	return sums
@@ -327,6 +337,30 @@ local function uniqueEffects(item, slotName, seconds)
 		end
 		return { low = at(0.5), high = at(made.upTo or 2) }
 	end
+	-- Measures what a line has become, and puts it where it counts.
+	local raised = raisedBy(item, slotName)
+	local function take(entry, index, made)
+		local share = made.share or 1
+		local put = made.mods and effects.scaled(made.mods, share) or nil
+		-- A line without a number has nothing to raise, so what we worked out for it must not grow either.
+		if put and raised > 0 and not entry.line:find("%d") then put = times(put, 1 / (1 + raised)) end
+		local gain = compare(full, outputOf(put and { [index] = put } or { }, made.adds))
+		if made.average or share < 1 then gain, averaged = sorted(withoutMaximum(gain)), true end
+		entry.changes = top(gain, 4)
+		entry.state = made.estimate and "estimate" or made.situation and "situation" or "added"
+		entry.why, entry.note = made.estimate or made.situation and "Counts " .. made.situation .. "." or made.why, made.note
+		entry.share = share < 1 and share or nil
+		if made.estimate then
+			entry.span, guesses = spanOf(entry, index, put, made), guesses + 1
+			guessed[index] = put
+			addUp(onTop.guessed, made.adds)
+		elseif not made.situation then
+			likely[index] = put
+			addUp(onTop.likely, made.adds)
+		end
+		all[index] = put
+		addUp(onTop.all, made.adds)
+	end
 	-- Skills the item uses by itself. Measured once, before the lines: it means putting the item on.
 	local function triggered(rolled)
 		local perSecond, why = estimates.trigger(rolled, full)
@@ -362,24 +396,7 @@ local function uniqueEffects(item, slotName, seconds)
 						entry.pool = measurePool(made, function(mods) return outputOf({ [index] = mods }) end, full, compare, deadline)
 						complete = complete and entry.pool.complete
 					elseif made then
-						local share = made.share or 1
-						local put = made.mods and effects.scaled(made.mods, share) or nil
-						local gain = compare(full, outputOf(put and { [index] = put } or { }, made.adds))
-						if made.average or share < 1 then gain, averaged = sorted(withoutMaximum(gain)), true end
-						entry.changes = top(gain, 4)
-						entry.state = made.estimate and "estimate" or made.situation and "situation" or "added"
-						entry.why, entry.note = made.estimate or made.situation and "Counts " .. made.situation .. "." or made.why, made.note
-						entry.share = share < 1 and share or nil
-						if made.estimate then
-							entry.span, guesses = spanOf(entry, index, put, made), guesses + 1
-							guessed[index] = put
-							addUp(onTop.guessed, made.adds)
-						elseif not made.situation then
-							likely[index] = put
-							addUp(onTop.likely, made.adds)
-						end
-						all[index] = put
-						addUp(onTop.all, made.adds)
+						take(entry, index, made)
 					else
 						local text, partOf = effects.remark(entry.line)
 						entry.state, entry.why = partOf and "explained" or "unread", text
@@ -450,6 +467,20 @@ local function uniqueEffects(item, slotName, seconds)
 						end
 					end
 					if not entry.state and #changes > 0 then entry.state, entry.changes = "counted", top(changes, 4) end
+					local made = not entry.state and not entry.line:match("^Grants Skill") and estimates.explain(rolled, mods, full, undead, seen) or nil
+					if made and made.nothing then
+						entry.state, entry.why = "nothing", made.nothing
+					elseif made and made.text then
+						entry.state, entry.why, entry.note = "explained", made.text, made.note
+					elseif made and (made.mods or made.adds) then
+						take(entry, index, made)
+						local counter = counterOf(mods)
+						if counter and entry.state == "situation" then entry.config = api.array({ counter.label }) end
+					elseif made and made.words then
+						entry.state, entry.why = "unread", made.words
+					elseif made and made.waits then
+						entry.state, entry.why = "waiting", made.waits
+					end
 					if not entry.state then
 						local counter = counterOf(mods)
 						entry.state = counter and "counter" or "nothing"

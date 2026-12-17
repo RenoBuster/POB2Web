@@ -22,7 +22,7 @@ interface Spread {
 
 interface EffectLine {
 	line: string;
-	state: "chance" | "explained" | "counted" | "added" | "estimate" | "situation" | "counter" | "elsewhere" | "nothing" | "unread" | "not measured";
+	state: "chance" | "explained" | "counted" | "added" | "estimate" | "situation" | "counter" | "elsewhere" | "nothing" | "unread" | "waiting" | "not measured";
 	changes?: StatChange[];
 	/** What it would be worth on top if the situations in `config` applied. */
 	more?: StatChange[];
@@ -70,6 +70,8 @@ function describe(entry: EffectLine): string {
 			return t("Counted by Path of Building in a way of its own");
 		case "nothing":
 			return t("Changes none of the numbers shown here");
+		case "waiting":
+			return t("Not in these numbers");
 		case "unread":
 			return t(entry.why ? "No number fits" : "Not calculated");
 		case "chance":
@@ -82,7 +84,7 @@ function describe(entry: EffectLine): string {
 }
 
 /** What the normal numbers leave out comes first: that is why one looks here. */
-const ORDER: EffectLine["state"][] = ["chance", "added", "estimate", "situation", "explained", "counter", "unread", "not measured", "counted", "elsewhere", "nothing"];
+const ORDER: EffectLine["state"][] = ["chance", "added", "estimate", "situation", "explained", "counter", "waiting", "unread", "not measured", "counted", "elsewhere", "nothing"];
 
 const sentence = (text: string) => ` ${text.charAt(0).toUpperCase()}${text.slice(1).replace(/\.$/, "")}.`;
 

@@ -497,6 +497,26 @@ async function checkNewBuild(): Promise<void> {
 		check(wake?.state === "estimate" && /deals [\d,]+ each time/.test(wake.why) && big(wake.changes, "ComboDPS") > 0, `a skill that an item uses by itself is estimated (${wake?.why})`);
 		check(wake?.span?.low?.diff * 1.9 < wake?.changes[0].diff && wake?.span?.high?.diff > wake?.changes[0].diff * 1.9, "and the estimate says what half and double would make");
 		check(roots.expected === undefined && big(roots.estimated, "ComboDPS") > big(roots.original, "ComboDPS"), "estimates have a sum of their own");
+		// Lines the engine reads and then waits for something nobody has set.
+		const ego = line(await bow.effects("Adonia's Ego"), "per Power Charge");
+		check(ego?.state === "situation" && big(ego.changes, "TotalEHP") < 0 && ego.why.includes("3 Power Charges"), "a drawback per charge is measured with all charges");
+		await sessions.trial(bow.id, async (inner) => {
+			const { groups } = await inner<any>("skills.addGroup", { gems: [{ name: "Ice Shot" }] }).then(() => inner<any>("skills.list", {}));
+			await inner("skills.setMain", { group: groups.filter((entry: any) => entry.gems[0]?.name === "Ice Shot").at(-1).index });
+			const text = (await inner<any>("items.searchUniques", { query: "asphyxia", limit: 3 })).uniques[0].text;
+			const wrath = line(await inner<any>("items.effects", { text }), "by Chill Magnitude");
+			const chill = Number(/Chill by (\d+)%/.exec(wrath?.why ?? "")?.[1]);
+			// The original only counts it with a Chill written into the Config by hand. Then both have to agree.
+			await inner("items.add", { text, slot: "Weapon 2" });
+			const plainly = (await inner<any>("build.summary", {})).output.TotalDPS;
+			await inner("config.set", { var: "conditionEnemyChilled", value: true });
+			await inner("config.set", { var: "conditionEnemyChilledEffect", value: 50 });
+			const byHand = (await inner<any>("build.summary", {})).output;
+			const [ours, theirs] = [wrath?.changes?.[0]?.percent / chill, (byHand.TotalDPS / plainly - 1) * 100 / byHand.CurrentChill];
+			check(wrath?.state === "added" && Math.abs(ours / theirs - 1) < 0.02, `the Chill of one's own hits counts as in the original (${ours.toFixed(3)}% for each 1%, the original has ${theirs.toFixed(3)}%)`);
+		});
+		// This one replaces the bow, and the engine switches skills off that need one.
+		await bow.effects("Brutus' Lead Sprinkler");
 		const axe = await bow.effects("The Fall of the Axe");
 		check(axe.during > 0 && big(line(axe, "Onslaught")?.changes, "TotalDPS") > 0, `a charm is measured while it is in effect (${axe.during} seconds)`);
 		const belly = line(await bow.effects("Belly of the Beast"), "can Overflow Maximum Life");
@@ -556,11 +576,18 @@ async function checkNewBuild(): Promise<void> {
 		check(bones.breaks?.some((entry: any) => entry.kind === "spirit"), "and says that the Spirit of the old amulet would be missing");
 		// The order of the skill groups must survive trying an item on that replaces one with a skill of its own.
 		const caught = await open("tests/fixtures/witch-infernalist.xml");
+		const caughtBefore = steady((await sessions.exportXml(caught.id)).xml);
 		const groupsOf = async () => JSON.stringify((await caught.call("skills.list")).groups.map((entry: any) => entry.gems.map((gem: any) => gem.name)));
 		const order = await groupsOf();
 		const vigil = await caught.effects("Dusk Vigil");
 		check(line(vigil, "Trigger Ember Fusillade")?.changes?.[0]?.diff > 0 && (await groupsOf()) === order, "trying an item on puts the skills back in their order");
+		check(steady((await sessions.exportXml(caught.id)).xml) === caughtBefore, "and leaves nothing else behind in the build");
 		await sessions.remove(caught.id);
+		const brute = await open("tests/fixtures/warrior-warbringer.xml");
+		const bruteBefore = steady((await sessions.exportXml(brute.id)).xml);
+		await brute.effects("Dusk Vigil");
+		check(steady((await sessions.exportXml(brute.id)).xml) === bruteBefore, "not even what was set at the skill of the weapon that was put aside");
+		await sessions.remove(brute.id);
 		// Since patch 1.0.0c the fire spells of a Demon Magus bring Raging Spirits.
 		await sessions.trial(army.id, async (inner) => {
 			await inner("skills.addGroup", { gems: [{ name: "Raging Spirits", level: 10 }] });

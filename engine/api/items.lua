@@ -245,19 +245,48 @@ api.register("items.tooltip", function(params)
 	return { name = item.name, rarity = item.rarity, lines = api.tooltipLines(tooltip) }
 end)
 
--- Puts something on for a moment, measures, and takes it off again. Items bring skills along, and the engine makes
--- a group for each of them: one that goes and comes back stands at the end of the list, and then the number of the
--- main skill is that of another one. So the groups are put back in their order as well.
+-- The plain values of a table: switches, numbers and words.
+local function plainValues(from)
+	local out = { }
+	for key, value in pairs(from) do if type(value) ~= "table" then out[key] = value end end
+	return out
+end
+local function putBack(into, values)
+	for key, value in pairs(into) do if type(value) ~= "table" and values[key] == nil then into[key] = nil end end
+	for key, value in pairs(values) do into[key] = value end
+end
+
+-- Puts something on for a moment, measures, and takes it off again. The engine tidies up the skills whenever an
+-- item changes, and leaves them that way: an item that goes and comes back has its own skill at the end of the list,
+-- so that the number of the main skill is that of another one; and skills that cannot be used with the new weapon
+-- are switched off in that weapon set for good. So all of that is written down before and put back after.
 function api.tryOn(put, measure, back)
 	local list, main = build.skillsTab.socketGroupList, build.mainSocketGroup
-	local groups = { unpack(list) }
+	local groups, values, input = { unpack(list) }, { }, plainValues(build.calcsTab.input)
+	for index, group in ipairs(groups) do values[index] = plainValues(group) end
+	-- What somebody has set at the skill of an item is kept here once the item is gone.
+	local set = build.skillsTab.skillSets[build.skillsTab.activeSkillSetId]
+	local shelf, kept = set and set.removedSocketGroupList or { }, { }
+	for key, group in pairs(shelf) do kept[key] = group end
 	put()
 	api.recalc()
 	local ok, result = pcall(measure)
 	back()
-	for index = #list, 1, -1 do list[index] = nil end
-	for index, group in ipairs(groups) do list[index] = group end
-	build.mainSocketGroup = main
+	local function restore()
+		for index = #list, 1, -1 do list[index] = nil end
+		for index, group in ipairs(groups) do
+			list[index] = group
+			putBack(group, values[index])
+		end
+		for key in pairs(shelf) do shelf[key] = nil end
+		for key, group in pairs(kept) do shelf[key] = group end
+		build.mainSocketGroup = main
+		putBack(build.calcsTab.input, input)
+	end
+	-- Twice: the first calculation with the old items may tidy up once more.
+	restore()
+	api.recalc()
+	restore()
 	api.recalc()
 	if not ok then io.stderr:write("trying something on: " .. tostring(result) .. "\n") end
 	return ok, result
