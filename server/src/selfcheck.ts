@@ -482,7 +482,7 @@ async function checkNewBuild(): Promise<void> {
 		check(Math.abs(big(plain, "TotalDPS") - big(ring.original, "TotalDPS")) < 1e-6, "the normal comparison of a unique stays the original's");
 
 		const waiting = await bow.effects("Idle Hands");
-		check(line(waiting, "Full Mana")?.state === "situation" && big(waiting.everything, "TotalDPS") > big(waiting.original, "TotalDPS"), "a line that waits for a situation is told apart and measured");
+		check(line(waiting, "while on Full Mana")?.state === "situation" && big(waiting.everything, "TotalDPS") > big(waiting.original, "TotalDPS"), "a line that waits for a situation is told apart and measured");
 		const mirror = await bow.effects("Kalandra's Touch");
 		check(line(mirror, "opposite Ring")?.state === "elsewhere", "what the original handles in a way of its own is not called missing");
 		const stolen = line(await bow.effects("Headhunter"), "gain its Modifiers");
@@ -496,7 +496,8 @@ async function checkNewBuild(): Promise<void> {
 
 		const caster = await open("tests/fixtures/druid-oracle.xml");
 		const runner = new ToolRunner(sessions, caster.id, "suggest", () => undefined);
-		const crown = await caster.effects("Keeper of the Arc");
+		// As it was before patch 1.0: people still have these.
+		const crown = await caster.call("items.effects", { text: "Rarity: UNIQUE\nKeeper of the Arc\nSpiritbone Crown\nAlternating every 5 seconds:\nTake 40% less Damage from Hits\nTake 40% less Damage over time" });
 		check(line(crown, "less Damage from Hits")?.state === "added" && big(crown.expected, "TotalEHP") > big(crown.original, "TotalEHP"), "half of the time Keeper of the Arc protects against hits");
 		// Every line we put into other words has to exist, and the engine has to know our words. If it learned
 		// the original wording in the meantime, ours is not needed any more.
@@ -524,8 +525,34 @@ async function checkNewBuild(): Promise<void> {
 		});
 		const looked = await bow.call("items.checkUniques");
 		check(looked.count > 400 && looked.failed.length === 0, `all ${looked.count} uniques can be read${looked.failed.length ? `, but not ${looked.failed.slice(0, 3).join("; ")}` : ""}`);
+		// Uniques the game has and the original does not, or not as they are now (engine/game_data.lua). None of this
+		// may stop a new release of the original from going live.
+		const ahead = await bow.call("items.gameData");
+		if (ahead.known.length) notes.push(`Path of Building has caught up with ${ahead.known.length} of our unique items, run scripts/unique-data.py again: ${ahead.known.slice(0, 4).join("; ")}`);
+		if (ahead.failed.length) notes.push(`the engine no longer reads ${ahead.failed.length} of our unique items: ${ahead.failed.slice(0, 4).join(", ")}`);
+		const bonemeld = await bow.text("Bonemeld");
+		check(bonemeld?.includes("Gold Amulet") && bonemeld.includes("per Undead Minion"), `uniques that Path of Building lacks can be found (${ahead.new.length} new, ${ahead.changed.length} changed)`);
+		const regeneration = await bow.text("Igniferis");
+		check(regeneration?.includes("for every 0.5 Life Recovery") && !regeneration.includes("for every 0.2 Life"), "a unique that a patch changed has its current text");
+		const prism = await bow.text("Prism Guardian");
+		check(prism?.includes("Intricate Crest Shield") && prism.includes("{variant:2}+1 to Maximum Spirit per 25 Maximum Life"), "a unique on another base keeps its older versions");
+		const errant = await bow.effects("The Knight-errant");
+		check(errant.lines.filter((entry: any) => entry.why?.includes("alternates")).length === 2 && big(line(errant, "100% increased Evasion")?.changes, "Evasion") > 500, "two lines that take turns count half of the time each, and for the whole character");
 		// What an item makes possible: Spirit that is in use, and requirements that another attribute meets.
 		const army = await open("presets/vaal-guard-infernalist.xml");
+		const bones = await army.effects("Bonemeld");
+		check(big(line(bones, "Chance to Block per Undead")?.changes, "TotalEHP") > 0 && line(bones, "Armour per Undead")?.state === "added" && line(bones, "Minions Revive")?.state === "explained", "Bonemeld counts the Undead minions of the build");
+		check(bones.breaks?.some((entry: any) => entry.kind === "spirit"), "and says that the Spirit of the old amulet would be missing");
+		// Since patch 1.0.0c the fire spells of a Demon Magus bring Raging Spirits.
+		await sessions.trial(army.id, async (inner) => {
+			await inner("skills.addGroup", { gems: [{ name: "Raging Spirits", level: 10 }] });
+			const spirits = async () => ((await inner<any>("army.get", {})).units.find((unit: any) => unit.name === "Raging Spirits")?.bodies ?? -1) as number;
+			const without = await spirits();
+			const magus = (await inner<any>("skills.list", {})).groups.find((entry: any) => entry.gems[0]?.name === "Demon Magus").index;
+			await inner("skills.addGem", { group: magus, name: "Flame Wall" });
+			const told = await inner<any>("army.get", {});
+			check(without === 0 && (await spirits()) > 1 && told.assumptions.some((text: string) => text.includes("from your Demon Magus") && text.includes("is not known")), "a Demon Magus with a fire spell calls Raging Spirits, and the guess in it is said");
+		});
 		const dawn = await army.text("Enfolding Dawn");
 		const sylvan = await army.text("Sylvan's Effigy");
 		check(line(await army.effects("Blackheart"), "Intimidate")?.state === "nothing", "minions do not trigger what asks for hits of the player");
