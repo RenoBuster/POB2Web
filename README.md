@@ -75,6 +75,7 @@ The first build takes a few minutes. Then open one of the ready-made builds on t
 - **Army DPS** for all minions together, see [below](#army-dps).
 - **Monsters for Spectre and Companion gems:** search them, or sort them by damage in your own build ([engine/api/minions.lua](engine/api/minions.lua)). For about two thirds of all monster abilities the original has no data; the list says how many that are for each monster.
 - **Attributes and gear:** if an item brings Strength, Dexterity or Intelligence, or needs more of it, the choice at the small attribute passives no longer fits. The Tree and Items tabs say what is missing or not needed, and "Switch" changes the passives. The assistant gets the same numbers and can do the same (`balance_attributes`).
+- **What a unique is really worth:** many lines of unique items are missing in Path of Building's numbers, because it does not know the wording or because the line waits for a situation. The Items tab measures every line in your build and says which is which, see [below](#unique-items).
 - **Step by step in the game:** "Follow it in the game" under Share writes a `.build` file for the build planner in Path of Exile 2 ([official description of the format](https://www.pathofexile.com/developer/docs/game#buildplanner), version 1, experimental). [More below](#the-file-for-the-build-planner-in-the-game).
 - **Stages:** skill sets, item sets and passive trees can be switched, copied and named ([engine/api/sets.lua](engine/api/sets.lua)). A set named after levels, such as "Level 14-42" or "Level 43+", becomes exactly that stage in the file for the game.
 - **Item filter for the build**, see [below](#the-item-filter), and **search texts** that light up useful items, see [below](#search-texts-for-the-game).
@@ -107,6 +108,17 @@ Also good to know:
 - Raging Spirits and Ravenous Swarm count. Raging Spirits only exist while you cast fire spells yourself: how many there are on average, what that costs in time and mana, and what is left without casting is in the dialog. Minions made from corpses (Unearth, Raise Zombie) are still missing.
 - **Minion Elemental Max Hit** stands below Army DPS: the elemental hit that kills a minion, weighted by the Spirit each kind costs. The model knows no enemies that hit back; without this value every optimisation prefers minions that die at once. The order of the passives in the guide takes it into account as well, and so does the mana the army keeps using up.
 - `ComboDPS`, `ArmyDPS`, `ArmyBestDPS` (with the number of minions fitted to the Spirit) and `ArmyElementalMaximumHitTaken` can be used as the goal in all comparisons and rankings of the assistant.
+
+## Unique items
+
+"What is each line worth here?" in the Items tab takes every line of a unique away, or puts it in, and calculates again ([engine/api/uniques.lua](engine/api/uniques.lua)). Each line is one of these:
+
+- **Counted** by Path of Building, with what it does in this build. Some, such as Kalandra's Touch, are counted in a way of their own.
+- **Added by us:** a line the original does not know but whose meaning is clear, or a condition that follows from the build, such as a critical hit in the past 4 seconds. [engine/unique_effects.lua](engine/unique_effects.lua) says how, and the page names the share of the time.
+- **Only in a situation**, such as "while on Low Life". A condition is a situation if the original offers it as a choice in the Config tab.
+- **Not calculated:** loot, effects on allies, triggers and everything else no honest number fits.
+
+From that come up to three comparisons with the item you wear: as Path of Building counts it, with what we add, and in its best moments. The original number never changes. Of the 410 uniques that can be worn, additions and situations together move only about 15 by more than 3% in two typical builds. Most of what the numbers leave out is comfort and utility, so the text of the line still has to be read. Jewels, flasks and charms are not measured.
 
 ## The file for the build planner in the game
 

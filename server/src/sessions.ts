@@ -7,7 +7,7 @@ import { EngineError, EngineWorker, WorkerLostError } from "./engine/worker.js";
 const UNDO_LIMIT = 60;
 
 /** Engine calls that only read. Everything else may change the build and is tracked for undo. */
-const READ_ONLY_PREFIXES = ["filter.facts", "combos.get", "minions.library", "minions.rank", "army.get", "army.plan", "skills.interactions", "config.scan", "tree.static", "tree.state", "tree.path", "tree.tooltip", "tree.search", "tree.rank", "build.summary", "build.saveXml", "build.notes.get", "build.violations", "items.affixes", "items.craft", "items.checkPossible", "items.searchUniques", "items.searchBases", "items.types", "skills.searchGems", "skills.previewGem", "skills.gemTooltip", "skills.compare", "skills.rankSupports", "skills.rankAll"];
+const READ_ONLY_PREFIXES = ["filter.facts", "combos.get", "minions.library", "minions.rank", "army.get", "army.plan", "skills.interactions", "config.scan", "tree.static", "tree.state", "tree.path", "tree.tooltip", "tree.search", "tree.rank", "build.summary", "build.saveXml", "build.notes.get", "build.violations", "items.affixes", "items.craft", "items.checkPossible", "items.searchUniques", "items.searchBases", "items.types", "items.effects", "skills.searchGems", "skills.previewGem", "skills.gemTooltip", "skills.compare", "skills.rankSupports", "skills.rankAll"];
 const READ_ONLY_PATTERN = /\.(list|get|search|tooltip|schema|sections|breakdown|preview|options|describe|compare|state|static|path|summary|power|info)$/;
 
 export function isReadOnly(method: string): boolean {

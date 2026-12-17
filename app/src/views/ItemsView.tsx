@@ -7,7 +7,8 @@ import { Changes } from "./Changes";
 import { NoteField } from "./NoteField";
 import { SetBar } from "./SetBar";
 import { TipBody } from "./TreeView";
-import type { ItemInfo, ItemsData, SlotInfo, StatChange, TipLine } from "../types";
+import { UniqueEffects } from "./UniqueEffects";
+import type { ItemInfo, ItemsData, SlotInfo, StatChange, TipLine, Uncounted } from "../types";
 
 const RARITY: Record<string, string> = { NORMAL: "#c8c8c8", MAGIC: "#8f8fff", RARE: "#f2e06b", UNIQUE: "#d07a3c", RELIC: "#60c060" };
 
@@ -20,7 +21,11 @@ interface Preview {
 	slot: string;
 	replaces?: string;
 	changes: StatChange[];
+	unique?: boolean;
+	uncounted?: Uncounted;
 }
+
+const isUnique = (rarity?: string) => rarity === "UNIQUE" || rarity === "RELIC";
 
 export function ItemsView() {
 	const call = useApp((state) => state.call);
@@ -218,6 +223,7 @@ function SlotDetail({ slot, item, items }: { slot?: SlotInfo; item?: ItemInfo; i
 					) : (
 						<ItemBody item={item} />
 					)}
+					{!editing && isUnique(item.rarity) && !/Flask|Charm/.test(slot.slot) && !slot.nodeId && <UniqueEffects itemId={item.id} slot={slot.slot} />}
 				</>
 			) : (
 				<p className="hint pad">{t("This slot is empty.")}</p>
@@ -306,6 +312,7 @@ function PasteItem({ slot, onDone }: { slot?: SlotInfo; onDone: () => void }) {
 						<b>{preview.name}</b>
 						<div className="sub">{preview.replaces ? t("replaces {0}", preview.replaces) : t("for {0}", preview.slot)}</div>
 						<Changes changes={preview.changes} limit={14} />
+						{preview.unique && <UniqueEffects text={settled} slot={preview.slot} uncounted={preview.uncounted} />}
 					</div>
 					<div className="stack tight">
 						<button
@@ -407,6 +414,7 @@ function UniqueSearch({ slot, onDone }: { slot?: SlotInfo; onDone: () => void })
 							<>
 								<div className="eyebrow group">{preview.replaces ? t("Replacing {0}", preview.replaces) : t("Would change")}</div>
 								<Changes changes={preview.changes} limit={14} />
+								{preview.unique && <UniqueEffects text={chosen.text} slot={preview.slot} uncounted={preview.uncounted} />}
 							</>
 						)}
 						<p className="legend">{t("Modifiers with a range use the middle roll. You can change that afterwards with \"Edit text\".")}</p>

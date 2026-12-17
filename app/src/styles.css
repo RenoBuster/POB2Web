@@ -708,6 +708,55 @@ textarea {
 	background: var(--panel);
 }
 
+.effect-totals {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 12px;
+}
+
+.effect-lines {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.effect-lines > li {
+	border-top: 1px solid var(--line);
+	border-left: 3px solid transparent;
+	padding: 7px 0 7px 10px;
+}
+
+.effect-lines .changes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
+	margin: 2px 0 0;
+}
+
+.effect-lines .changes li {
+	border: 0;
+	padding: 0;
+}
+
+.effect-lines > li.counted,
+.effect-lines > li.elsewhere {
+	border-left-color: var(--line-strong);
+}
+
+.effect-lines > li.added {
+	border-left-color: var(--brass);
+}
+
+.effect-lines > li.situation,
+.effect-lines > li.counter {
+	border-left-color: var(--muted);
+}
+
+.effect-lines > li.unread,
+.effect-lines > li.nothing {
+	color: var(--muted);
+}
+
 .tree-corner {
 	position: absolute;
 	left: 12px;

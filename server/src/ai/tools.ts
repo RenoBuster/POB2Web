@@ -236,8 +236,14 @@ const READ_TOOLS: ToolDef[] = [
 	},
 	{
 		name: "preview_item",
-		description: "What equipping an item would change on the character sheet compared with what is in that slot now. Nothing is changed. Takes the item_text from craft_item or search_uniques; items written by hand are refused.",
+		description: "What equipping an item would change on the character sheet compared with what is in that slot now. Nothing is changed. For a unique, `uncounted` lists the lines that are missing in these numbers; measure_unique tells what they are worth. Takes the item_text from craft_item or search_uniques; items written by hand are refused.",
 		schema: { type: "object", properties: { item_text: { type: "string" }, slot: { type: "string" } }, required: ["item_text"] },
+	},
+	{
+		name: "measure_unique",
+		description:
+			"What every line of a unique item is worth in this build, measured one by one, and what the normal numbers leave out. Path of Building does not know some lines of uniques and counts others only if a situation is switched on in the Config, so preview_item alone makes many uniques look worse than they are. Returns three comparisons with the item worn now: `path_of_building` (its own numbers), `with_additions` (plus what follows from the build, a model) and `best_moments` (every situation applies), and for each line its state, its effect and why. Takes the item_text from search_uniques, or only a slot for the unique worn there. Not for jewels, flasks and charms.",
+		schema: { type: "object", properties: { item_text: { type: "string" }, slot: { type: "string", description: "Slot name from get_build. Without item_text: measure what is worn there." } } },
 	},
 	{
 		name: "get_config",
@@ -296,6 +302,7 @@ const TOOL_LABELS: Record<string, string> = {
 	list_item_modifiers: "Looking up possible modifiers",
 	craft_item: "Building an item by the game's rules",
 	preview_item: "Calculating an item change",
+	measure_unique: "Measuring every line of a unique",
 	get_config: "Reading the config",
 	propose_changes: "Measuring a proposal",
 	apply_changes: "Changing the build",
@@ -592,6 +599,27 @@ export class ToolRunner {
 			case "preview_item": {
 				const checked = await this.call<{ text: string }>("items.checkPossible", { text: args.item_text });
 				return this.call("items.preview", { text: checked.text, slot: args.slot });
+			}
+			case "measure_unique": {
+				let itemId: number | undefined;
+				let text: string | undefined;
+				if (args.item_text) text = (await this.call<{ text: string }>("items.checkPossible", { text: args.item_text })).text;
+				else {
+					itemId = (await this.call<any>("items.list")).slots.find((slot: any) => slot.slot === args.slot)?.itemId;
+					if (!itemId) throw new Error("Nothing is worn in that slot. Give an item_text or the slot of a unique.");
+				}
+				const reply = await this.call<any>("items.effects", { text, itemId, slot: args.slot });
+				const words = (changes?: any[]) => changes?.slice(0, 8).map((change) => `${change.label} ${change.text}${change.percent !== undefined ? ` (${change.percent > 0 ? "+" : ""}${change.percent.toFixed(1)}%)` : ""}`);
+				const states: Record<string, string> = { counted: "counted by Path of Building", added: "added by this site", situation: "only in a situation, not counted now", counter: "counts once a number is set in the Config", elsewhere: "counted by Path of Building in a way of its own", nothing: "changes none of the numbers shown", unread: "not calculated by anyone: judge it by its text" };
+				return {
+					name: reply.name,
+					slot: reply.slot,
+					replaces: reply.replaces,
+					path_of_building: words(reply.original),
+					with_additions: words(reply.expected),
+					best_moments: words(reply.everything),
+					lines: reply.lines.map((line: any) => ({ line: line.line, state: states[line.state] ?? line.state, effect: words(line.changes), share_of_the_time: line.share === undefined ? undefined : Math.round(line.share * 100) / 100, config: line.config, if_that_applies: words(line.more), why: line.why || undefined, note: line.note })),
+				};
 			}
 			case "get_config":
 				return this.describeConfig(Boolean(args.all), args.search);

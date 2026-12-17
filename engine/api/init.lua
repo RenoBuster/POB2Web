@@ -95,7 +95,7 @@ end
 
 api.json = json
 
-for _, name in ipairs({ "build", "tree", "sets", "minions", "skills", "items", "crafting", "rules", "config", "calcs", "combos", "army", "attributes", "guide", "filter", "highlight", "interactions", "data" }) do
+for _, name in ipairs({ "build", "tree", "sets", "minions", "skills", "uniques", "items", "crafting", "rules", "config", "calcs", "combos", "army", "attributes", "guide", "filter", "highlight", "interactions", "data" }) do
 	local ok, err = pcall(require, "api." .. name)
 	if not ok then
 		if not tostring(err):match("module 'api%." .. name .. "' not found") then

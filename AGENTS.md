@@ -117,6 +117,8 @@ browser (app/)  --HTTP-->  server (server/)  --JSON lines-->  engine worker (eng
 
 **A new pair of skills for Combo DPS.** An entry in `KINDS` in `engine/api/combos.lua`.
 
+**A line of a unique item that the engine does not know.** An entry in `M.translations` in `engine/unique_effects.lua`: the wording, and the same thing in words the engine's own parser reads. Only where the meaning is clear, with the share of the time if there is one, and never only the bad or the good half of an item. An empty list of modifiers without `extra` is no gap: the original handles that line elsewhere.
+
 **A ready-made build.** The long way, because the short one produced bad builds:
 
 1. Look at what players actually do before optimising: passives, supports, which minions, what triggers what. Where a build differs from nearly all of them, find out why.

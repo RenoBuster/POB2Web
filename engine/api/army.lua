@@ -786,6 +786,13 @@ local function adjusted(measured, output)
 	return model.quick(measured.rated, measured.counts, budget, measured.rules, limits)
 end
 
+-- How many Undead minions the build has, for effects that count them.
+function api.undeadMinions()
+	local count = 0
+	for _, unit in ipairs(units()) do if unit.undead then count = count + unit.count end end
+	return count
+end
+
 function api.armyBestDPS()
 	if not mainIsUnit() then return nil end
 	local measured = base()

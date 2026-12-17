@@ -252,6 +252,12 @@ export interface ItemsData {
 	useSecondWeaponSet: boolean;
 }
 
+/** Lines of a unique that its numbers leave out: unknown to the engine, or waiting for a situation. */
+export interface Uncounted {
+	unread: string[];
+	situations: string[];
+}
+
 export interface StatChange {
 	stat: string;
 	label: string;

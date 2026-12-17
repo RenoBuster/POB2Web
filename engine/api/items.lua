@@ -264,7 +264,30 @@ api.register("items.preview", function(params)
 	end
 	local current = tab.items[slot.selItemId]
 	local changes = api.whatIf({ repSlotName = slot.slotName, repItem = item })
-	return { name = item.name, slot = slot.slotName, replaces = current and current.name or nil, changes = changes }
+	return { name = item.name, slot = slot.slotName, replaces = current and current.name or nil, changes = changes, unique = api.canMeasureUnique(item, slot) or nil, uncounted = api.uncounted(item) }
+end)
+
+-- What each line of a unique item does in this build, see uniques.lua. Nothing is changed.
+api.register("items.effects", function(params)
+	local tab = itemsTab()
+	local item
+	if params.itemId then
+		item = getItem(params.itemId)
+	else
+		item = parseItem(params.text)
+		item:BuildModList()
+	end
+	if not api.isUnique(item) then
+		api.fail("Only unique items have effects of their own.", "not_unique")
+	end
+	local name = params.slot or (tab.GetComparisonSlotNameForItem and tab:GetComparisonSlotNameForItem(item) or item:GetPrimarySlot())
+	-- For a Focus, a shield or a quiver the original names the kind, not the slot.
+	if not params.slot and not tab.slots[name] then name = "Weapon 2" end
+	local slot = getSlot(name)
+	if not tab:IsItemValidForSlot(item, slot.slotName) then
+		api.fail(item.name .. " cannot be equipped in " .. api.strip(slot.label or slot.slotName) .. ".", "wrong_slot")
+	end
+	return api.uniqueEffects(item, slot.slotName, math.min(tonumber(params.seconds) or 30, 40))
 end)
 
 local function matchesText(item, query)

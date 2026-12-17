@@ -17,6 +17,7 @@ process.env.POB_FILTER_UPDATES = "false";
 const { config } = await import("./config.js");
 const { SessionManager } = await import("./sessions.js");
 const { runActions, diffSummaries } = await import("./ai/actions.js");
+const { ToolRunner } = await import("./ai/tools.js");
 const { makeFilter } = await import("./filter/make.js");
 const { STRICTNESS, baseFilter } = await import("./filter/base.js");
 const { judge, parseFilter } = await import("./filter/syntax.js");
@@ -456,6 +457,58 @@ async function checkNewBuild(): Promise<void> {
 		const says = (gem: string) => file.skills.find((entry: any) => entry.id.endsWith(gem)).additional_text as string;
 		check(says("SkillGemRavenousSwarm").includes("in every weapon set") && says("SkillGemRagingSpirits").includes("with your sceptre") && says("SkillGemRagingSpirits").includes("Ravenous Swarm") && !says("SkillGemFlameWall").includes("weapon set"), "the guide explains which skills take Spirit in every weapon set");
 		await sessions.remove(id);
+	});
+
+	// Unique items: what their numbers leave out (engine/unique_effects.lua, engine/api/uniques.lua).
+	await attempt("uniques", async () => {
+		const open = async (path: string) => {
+			const { id } = await sessions.create({ kind: "xml", xml: await readFile(join(config.repoRoot, "web", path), "utf8"), name: "selfcheck uniques" });
+			const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(id, method, params)).result;
+			const text = async (name: string) => (await call("items.searchUniques", { query: name, limit: 5 })).uniques.find((item: any) => item.name.startsWith(name))?.text as string | undefined;
+			return { id, call, text, effects: async (name: string) => call("items.effects", { text: await text(name) }) };
+		};
+		const big = (changes: any[] | undefined, stat: string) => changes?.find((change) => change.stat === stat)?.diff ?? 0;
+		const line = (reply: any, part: string) => reply.lines.find((entry: any) => entry.line.includes(part));
+		const bow = await open("presets/storm-ranger-campaign.xml");
+		const before = (await sessions.exportXml(bow.id)).xml;
+
+		const ring = await bow.effects("Blackheart");
+		const intimidate = line(ring, "Intimidate");
+		check(intimidate?.state === "added" && intimidate.share > 0.5 && intimidate.share < 1, `Blackheart intimidates ${Math.round((intimidate?.share ?? 0) * 100)}% of the time with this speed`);
+		const gain = big(ring.expected, "TotalDPS") - big(ring.original, "TotalDPS");
+		check(Math.abs(gain - big(intimidate?.changes, "TotalDPS")) < Math.abs(gain) * 0.05 && gain > 0, "what is added to the item is what its line is worth");
+		// The original's own number must not move: the plain comparison says the same as before.
+		const plain = (await bow.call("items.preview", { text: await bow.text("Blackheart"), slot: ring.slot })).changes;
+		check(Math.abs(big(plain, "TotalDPS") - big(ring.original, "TotalDPS")) < 1e-6, "the normal comparison of a unique stays the original's");
+
+		const waiting = await bow.effects("Idle Hands");
+		check(line(waiting, "Full Mana")?.state === "situation" && big(waiting.everything, "TotalDPS") > big(waiting.original, "TotalDPS"), "a line that waits for a situation is told apart and measured");
+		const mirror = await bow.effects("Kalandra's Touch");
+		check(line(mirror, "opposite Ring")?.state === "elsewhere", "what the original handles in a way of its own is not called missing");
+		const unknown = line(await bow.effects("Headhunter"), "gain its Modifiers");
+		check(unknown?.state === "unread" && unknown.changes === undefined, "a line nobody can put into a number gets none");
+		const rare = await bow.call("items.effects", { text: "Rarity: RARE\nCheck Loop\nRuby Ring" }).then(() => "measured", (error: Error) => error.message);
+		check(rare !== "measured", "items that are not unique are left alone");
+
+		const caster = await open("tests/fixtures/druid-oracle.xml");
+		const runner = new ToolRunner(sessions, caster.id, "suggest", () => undefined);
+		const crown = await caster.effects("Keeper of the Arc");
+		check(line(crown, "less Damage from Hits")?.state === "added" && big(crown.expected, "TotalEHP") > big(crown.original, "TotalEHP"), "half of the time Keeper of the Arc protects against hits");
+		// Every line we put into other words has to exist, and the engine has to know our words. If it learned
+		// the original wording in the meantime, ours is not needed any more.
+		const bare = await sessions.create({ kind: "new", classId: 1, level: 90, name: "selfcheck uniques" });
+		for (const [name, part] of [["Rathpith Globe", "increased Spell Damage per"], ["Blackheart", "Intimidate"], ["Kaom's Heart", "Intimidate"], ["Wulfsbane", "Intimidate"], ["Veilpiercer", "against targets in your Presence"], ["Twisted Empyrean", "Fire Damage with Mace"], ["The Dark Defiler", "per Undead Minion"]] as const) {
+			const text = await caster.text(name);
+			const state = text && line((await sessions.call<any>(bare.id, "items.effects", { text })).result, part)?.state;
+			if (state === "counted") notes.push(`the original now reads "${part}" (${name}): our translation in engine/unique_effects.lua can go`);
+			else check(["added", "situation", "nothing"].includes(state as string), `${name}: its line "${part}" is put into words the engine knows (${state})`);
+		}
+		await sessions.remove(bare.id);
+		const told = await runner.run("measure_unique", { item_text: await caster.text("Blackheart") });
+		check(!told.isError && told.content.includes("with_additions"), "the assistant can measure a unique");
+		check(steady((await sessions.exportXml(bow.id)).xml) === steady(before), "measuring uniques leaves the build untouched");
+		await sessions.remove(bow.id);
+		await sessions.remove(caster.id);
 	});
 
 	// Search texts that highlight useful items (engine/api/highlight.lua, src/highlight).
