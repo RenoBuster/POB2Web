@@ -527,6 +527,7 @@ async function checkNewBuild(): Promise<void> {
 		// What an item makes possible: Spirit that is in use, and requirements that another attribute meets.
 		const army = await open("presets/vaal-guard-infernalist.xml");
 		const dawn = await army.text("Enfolding Dawn");
+		const sylvan = await army.text("Sylvan's Effigy");
 		check(line(await army.effects("Blackheart"), "Intimidate")?.state === "nothing", "minions do not trigger what asks for hits of the player");
 		await sessions.trial(army.id, async (inner) => {
 			const robe = (await inner<any>("items.list", {})).items.find((item: any) => item.equippedIn === "Body Armour");
@@ -539,6 +540,14 @@ async function checkNewBuild(): Promise<void> {
 			check(worn.holds?.length > 0 && worn.without?.length > 0, "and a worn unique says what depends on it");
 		});
 		check((await bow.call("items.preview", { text: await bow.text("Blackheart"), slot: ring.slot })).breaks === undefined, "an item that breaks nothing does not say so");
+		// A mace for the main hand, with the Sceptre kept in the other one, as many minion builds do it.
+		const mace = await army.call("items.preview", { text: await army.text("Trenchtimbre"), slot: "Weapon 1" });
+		const armyOf = (changes: any[]) => big(changes, "ArmyBestDPS");
+		check(mace.breaks?.some((entry: any) => entry.kind === "spirit") && armyOf(mace.changes) < 0 && armyOf(mace.otherHand?.changes) > 0 && !mace.otherHand.breaks, "a mace in place of the Sceptre costs the Spirit, with the Sceptre in the other hand it does not");
+		const second = await army.call("items.preview", { text: await army.text("Sylvan's Effigy"), slot: "Weapon 2" });
+		check(second.breaks?.some((entry: any) => entry.kind === "rule"), "a second Sceptre is said to be impossible");
+		const refused = await sessions.trial(army.id, async (inner) => runActions(inner, [{ type: "add_item", item_text: sylvan!, slot: "Weapon 2" }], []).then(() => "", (error: Error) => error.message));
+		check(refused.includes("two Sceptres"), "and the assistant cannot put it in");
 		await sessions.remove(army.id);
 		const told = await runner.run("measure_unique", { item_text: await caster.text("Blackheart") });
 		check(!told.isError && told.content.includes("with_additions"), "the assistant can measure a unique");

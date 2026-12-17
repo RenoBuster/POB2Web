@@ -314,7 +314,8 @@ function api.uniqueEffects(item, slotName, seconds)
 	local worn = slot and build.itemsTab.items[slot.selItemId]
 	local result = {
 		name = item.name, slot = slotName, replaces = worn and worn.name or nil, lines = api.array(lines), complete = complete,
-		original = compare(base, full), breaks = api.breaks(base, full),
+		original = compare(base, full), breaks = api.breaks(base, full, item, slotName),
+		otherHand = api.otherHand(item, slotName),
 	}
 	-- Worn already: what would go with it, against an empty slot.
 	if worn and worn.name == item.name then

@@ -120,7 +120,9 @@ Also good to know:
 - **In words:** what protects over several hits, or gives charges, with the numbers of your build. Example: "Hits that take less than 416 from your Life never kill you."
 - **Not calculated:** loot, effects on allies, triggers and everything else no honest number fits.
 
-The most important thing about a unique is often none of its lines, but what it makes possible. Every item comparison now says what would stop working: Spirit that is in use, and requirements of gems and items. In 138 builds of other players (mostly minions), the uniques they wear beat a typical rare in 25% of the cases by damage and hit pool alone, and in about 70% once that is counted.
+The most important thing about a unique is often none of its lines, but what it makes possible. Every item comparison now says what would stop working: Spirit that is in use, and requirements of gems and items. In 138 builds of other players (mostly minions), the uniques they wear beat a typical rare in 25% of the cases by damage and hit pool alone, and in about 70% once that is counted. A weapon for the main hand is also tried with the Sceptre moved into the other hand.
+
+Put to the test with the ready-made Vaal Guard Battery: of 411 uniques that fit, three came out as better and possible: Bones of Ullr, Prism Guardian, and Trenchtimbre with the Sceptre in the other hand. Of 1,278 Infernalists with Vaal Guards (poe.ninja, 17 December 2026), 73%, 34% and 14% wear them. For helmet, gloves, amulet and belt it found nothing better than a good rare, and there 83 to 100% wear rares.
 
 From that come up to three comparisons with the item you wear: as Path of Building counts it, with what we add, and in its best moments. The original number never changes, and what depends on luck stays out of all three.
 

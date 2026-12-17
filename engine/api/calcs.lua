@@ -55,9 +55,12 @@ end
 
 -- What a change makes impossible that worked before: Spirit that skills already use, requirements of gems and
 -- items. The numbers of the character sheet do not say so, they go on as if all of it still worked. This is
--- where many unique items have their worth: what they allow, not what they add.
-function api.breaks(before, after)
+-- where many unique items have their worth: what they allow, not what they add. `item`
+-- and `slotName` name an item that is only tried there.
+function api.breaks(before, after, item, slotName)
 	local out = { }
+	local hands = item and api.handsProblemWith(item, slotName)
+	if hands then out[1] = { kind = "rule", missing = 1, text = hands .. "." } end
 	local function number(output, key) return tonumber(output[key]) or 0 end
 	local left, now = number(before, "SpiritUnreserved"), number(after, "SpiritUnreserved")
 	if now < 0 and now < left then

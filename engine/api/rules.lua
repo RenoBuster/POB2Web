@@ -17,6 +17,20 @@ local function isInformational(line)
 	return line:match("passives available$") ~= nil
 end
 
+-- Two Sceptres cannot be held at the same time (poe2wiki.net, Sceptre; none of 125 builds of other players did).
+-- The original lets one put them in.
+function api.handsProblem(first, second)
+	if first and second and first.type == "Sceptre" and second.type == "Sceptre" then return "The game does not allow two Sceptres at the same time" end
+end
+
+-- The same for an item that is only tried in a slot.
+function api.handsProblemWith(item, slotName)
+	local swap = slotName:match(" Swap$") or ""
+	local otherName = slotName:match("^Weapon 1") and "Weapon 2" .. swap or slotName:match("^Weapon 2") and "Weapon 1" .. swap
+	local other = otherName and build.itemsTab.slots[otherName]
+	return other and api.handsProblem(item, build.itemsTab.items[other.selItemId]) or nil
+end
+
 function api.violations()
 	api.requireBuild()
 	local list = { }
@@ -88,6 +102,11 @@ function api.violations()
 	end
 
 	local itemsTab = build.itemsTab
+	for _, hands in ipairs({ { "Weapon 1", "Weapon 2" }, { "Weapon 1 Swap", "Weapon 2 Swap" } }) do
+		local first, second = itemsTab.slots[hands[1]], itemsTab.slots[hands[2]]
+		local other = second and itemsTab.items[second.selItemId]
+		if first and other and api.handsProblem(itemsTab.items[first.selItemId], other) then add(api.handsProblem(itemsTab.items[first.selItemId], other)) end
+	end
 	for _, slot in ipairs(itemsTab.orderedSlots) do
 		local item = slot.selItemId and slot.selItemId ~= 0 and itemsTab.items[slot.selItemId]
 		if item and slot:IsShown() and item.requirements and (item.requirements.level or 0) > level then

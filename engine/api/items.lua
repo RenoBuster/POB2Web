@@ -244,6 +244,27 @@ api.register("items.tooltip", function(params)
 	return { name = item.name, rarity = item.rarity, lines = api.tooltipLines(tooltip) }
 end)
 
+-- A new weapon for the main hand does not have to cost the Sceptre that is there: it can go into the other
+-- hand, in place of the Focus or shield. Many minion builds hold a mace and a Sceptre like that. One slot
+-- alone never shows it, so this is tried as well.
+function api.otherHand(item, slotName)
+	local tab = build.itemsTab
+	local swap = slotName:match("^Weapon 1( Swap)$") or slotName == "Weapon 1" and ""
+	if not swap or not item.base.tags.onehand or item.type == "Sceptre" then return nil end
+	local main, other = tab.slots[slotName], tab.slots["Weapon 2" .. swap]
+	local sceptre = main and tab.items[main.selItemId]
+	if not sceptre or sceptre.type ~= "Sceptre" or not other then return nil end
+	local _, base = api.calculator()
+	local before, left = other.selItemId, tab.items[other.selItemId]
+	other:SetSelItemId(sceptre.id)
+	api.recalc()
+	local ok, output = pcall(function() return (api.calculator())({ repSlotName = slotName, repItem = item }) end)
+	other:SetSelItemId(before or 0)
+	api.recalc()
+	if not ok then return nil end
+	return { keeps = sceptre.name, instead = left and left.name or nil, changes = api.compareOutputs(base, output), breaks = api.breaks(base, output) }
+end
+
 -- Stat changes from equipping an item in a slot, as numbers. Nothing is changed.
 api.register("items.preview", function(params)
 	local tab = itemsTab()
@@ -264,7 +285,7 @@ api.register("items.preview", function(params)
 	end
 	local current = tab.items[slot.selItemId]
 	local changes, after, before = api.whatIf({ repSlotName = slot.slotName, repItem = item })
-	return { breaks = api.breaks(before, after), name = item.name, slot = slot.slotName, replaces = current and current.name or nil, changes = changes, unique = api.canMeasureUnique(item, slot) or nil, uncounted = api.uncounted(item) }
+	return { otherHand = api.otherHand(item, slot.slotName), breaks = api.breaks(before, after, item, slot.slotName), name = item.name, slot = slot.slotName, replaces = current and current.name or nil, changes = changes, unique = api.canMeasureUnique(item, slot) or nil, uncounted = api.uncounted(item) }
 end)
 
 -- What each line of a unique item does in this build, see uniques.lua. Nothing is changed.

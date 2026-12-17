@@ -3,12 +3,12 @@ import { useApp } from "../store";
 import { t } from "../i18n";
 import { useDebounced, useEngine } from "../hooks";
 import { AttributeHint } from "./AttributeHint";
-import { Breaks, Changes } from "./Changes";
+import { Breaks, Changes, KeepSceptre } from "./Changes";
 import { NoteField } from "./NoteField";
 import { SetBar } from "./SetBar";
 import { TipBody } from "./TreeView";
 import { UniqueEffects } from "./UniqueEffects";
-import type { Break, ItemInfo, ItemsData, SlotInfo, StatChange, TipLine, Uncounted } from "../types";
+import type { Break, ItemInfo, ItemsData, OtherHand, SlotInfo, StatChange, TipLine, Uncounted } from "../types";
 
 const RARITY: Record<string, string> = { NORMAL: "#c8c8c8", MAGIC: "#8f8fff", RARE: "#f2e06b", UNIQUE: "#d07a3c", RELIC: "#60c060" };
 
@@ -22,6 +22,7 @@ interface Preview {
 	replaces?: string;
 	changes: StatChange[];
 	breaks?: Break[];
+	otherHand?: OtherHand;
 	unique?: boolean;
 	uncounted?: Uncounted;
 }
@@ -315,6 +316,7 @@ function PasteItem({ slot, onDone }: { slot?: SlotInfo; onDone: () => void }) {
 						<div className="sub">{preview.replaces ? t("replaces {0}", preview.replaces) : t("for {0}", preview.slot)}</div>
 						<Breaks breaks={preview.breaks} />
 						<Changes changes={preview.changes} limit={14} />
+						<KeepSceptre other={preview.otherHand} />
 						{preview.unique && <UniqueEffects text={settled} slot={preview.slot} uncounted={preview.uncounted} />}
 					</div>
 					<div className="stack tight">
@@ -418,6 +420,7 @@ function UniqueSearch({ slot, onDone }: { slot?: SlotInfo; onDone: () => void })
 								<div className="eyebrow group">{preview.replaces ? t("Replacing {0}", preview.replaces) : t("Would change")}</div>
 								<Breaks breaks={preview.breaks} />
 								<Changes changes={preview.changes} limit={14} />
+								<KeepSceptre other={preview.otherHand} />
 								{preview.unique && <UniqueEffects text={chosen.text} slot={preview.slot} uncounted={preview.uncounted} />}
 							</>
 						)}

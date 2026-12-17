@@ -1,4 +1,4 @@
-import type { Break, StatChange } from "../types";
+import type { Break, OtherHand, StatChange } from "../types";
 import { t } from "../i18n";
 
 /** What would no longer work after a change. The numbers of the sheet do not tell. */
@@ -12,6 +12,18 @@ export function Breaks({ breaks }: { breaks?: Break[] }) {
 				</li>
 			))}
 		</ul>
+	);
+}
+
+/** The same weapon with the Sceptre kept in the other hand. */
+export function KeepSceptre({ other }: { other?: OtherHand }) {
+	if (!other) return null;
+	return (
+		<div className="other-hand">
+			<div className="eyebrow">{other.instead ? t("With {0} in your other hand instead of {1}", other.keeps, other.instead) : t("With {0} in your other hand", other.keeps)}</div>
+			<Breaks breaks={other.breaks} />
+			<Changes changes={other.changes} limit={6} />
+		</div>
 	);
 }
 

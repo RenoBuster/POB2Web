@@ -80,9 +80,16 @@ Numbers the game data of Path of Building does not have. Read on poe2db.tw on 17
 | A name the game does not know can keep the whole filter from loading. | Official description, and guides |
 | Unidentified items only show base, item level and tier. | Official description |
 
+## Hands
+
+| Fact | How we know |
+|---|---|
+| Two Sceptres cannot be held at the same time. One can be in either hand, next to any other one-handed weapon, a Focus or a shield. Path of Building 0.26.0 lets one put in two. | Wiki, and none of 125 builds of other players |
+
 ## What players did
 
 A snapshot of poe.ninja from 13 and 14 December 2026, to judge a build by. It ages quickly.
 
 - Of 2,258 characters with Vaal Guards 90% were Infernalists and 3% Liches. 71% had Raging Spirits, 71% Ravenous Swarm.
+- 17 December 2026, 1,278 Infernalists with Vaal Guards: Bones of Ullr 73%, Prism Guardian 34%, Ventor's Gamble 16%, Enfolding Dawn 15%, Trenchtimbre 14%, Bonemeld 13% (not in the data of Path of Building 0.26.0), Evergrasping Ring 12%, Darkness Enthroned 6%. Rare helmets 100%, gloves 97%, belts 85%, amulets 83%, body armours 74%.
 - 23 strong Infernalists: their Vaal Guards survived an elemental hit of 7,300 to 37,100, half of them 14,000 or more. 22 had Loyal Hellhound, 22 Vassal of K'Tash, 21 a Skeletal Cleric, and all of them passives for the life or resistances of their minions.

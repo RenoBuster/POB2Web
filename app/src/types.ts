@@ -260,9 +260,17 @@ export interface Uncounted {
 
 /** Something that worked before a change and would not work after it. */
 export interface Break {
-	kind: "spirit" | "attribute";
+	kind: "spirit" | "attribute" | "rule";
 	missing: number;
 	text: string;
+}
+
+/** A new main hand weapon with the Sceptre moved into the other hand. */
+export interface OtherHand {
+	keeps: string;
+	instead?: string;
+	changes: StatChange[];
+	breaks?: Break[];
 }
 
 export interface StatChange {
