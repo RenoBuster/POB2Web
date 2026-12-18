@@ -458,10 +458,12 @@ M.lines = {
 		local hits = number(output.TotalNumberOfHits)
 		if hits <= 0 then return nil end
 		local extra = value / (100 - value)
-		-- Who cannot take a single hit would seem to live five times as long with one more.
+		-- One more hit on average, but a toss of a coin: the hardest hit you survive stays as it is. Who cannot take a
+		-- single hit would seem to live five times as long.
 		local whole, own = number(output.TotalEHP) / hits * extra, number(output.TotalEHP)
 		return {
-			adds = { pool = math.min(whole, own) }, average = true, why = ("you survive %s on average, however hard it is"):format(extra == 1 and "one more hit" or ("%g more hits"):format(round(extra * 10) / 10)),
+			adds = { pool = math.min(whole, own) }, average = true, upTo = 1,
+			estimate = ("you survive %s on average, however hard it is; the hardest single hit you can take stays the same"):format(extra == 1 and "one more hit" or ("%g more hits"):format(round(extra * 10) / 10)),
 			note = whole > own and "Counted as no more than double, because a single hit of this enemy kills you otherwise." or nil,
 		}
 	end },

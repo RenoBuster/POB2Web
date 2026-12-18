@@ -612,6 +612,10 @@ async function checkNewBuild(): Promise<void> {
 			check(worn.holds?.length > 0 && worn.without?.length > 0, "and a worn unique says what depends on it");
 		});
 		check((await bow.call("items.preview", { text: await bow.text("Blackheart"), slot: ring.slot })).breaks === undefined, "an item that breaks nothing does not say so");
+		// A Sceptre tried in the main hand keeps the Focus next to it: the same one as worn changes nothing.
+		const worn = (await army.call("items.list")).items.find((item: any) => item.equippedIn === "Weapon 1");
+		const sameAgain = await army.call("items.preview", { text: worn.text, slot: "Weapon 1" });
+		check(Math.abs(big(sameAgain.changes, "TotalEHP")) < 1, `trying on the Sceptre one wears keeps the Focus in the other hand (${big(sameAgain.changes, "TotalEHP")})`);
 		// A mace for the main hand, with the Sceptre kept in the other one, as many minion builds do it.
 		const mace = await army.call("items.preview", { text: await army.text("Trenchtimbre"), slot: "Weapon 1" });
 		const armyOf = (changes: any[]) => big(changes, "ArmyBestDPS");
