@@ -42,12 +42,12 @@
 		<PlayerStat stat="ReqInt" value="157"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="16957.336932888"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="9113"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="28977"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="28976"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="28977"/>
-		<PlayerStat stat="ChaosMaximumHitTaken" value="10154"/>
+		<PlayerStat stat="TotalEHP" value="18422.873629671"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="9833"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="31269"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="31269"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="31269"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="10852"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="412"/>
@@ -70,9 +70,9 @@
 		<PlayerStat stat="ManaLeechGainRate" value="0"/>
 		<PlayerStat stat="ManaLeechAmountTotal" value="0"/>
 		<PlayerStat stat="ManaLeechDuration" value="1"/>
-		<PlayerStat stat="EnergyShield" value="6885"/>
-		<PlayerStat stat="EnergyShieldRecoveryCap" value="6885"/>
-		<PlayerStat stat="Spec:EnergyShieldInc" value="331"/>
+		<PlayerStat stat="EnergyShield" value="7527"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="7527"/>
+		<PlayerStat stat="Spec:EnergyShieldInc" value="376"/>
 		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechGainRate" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechAmountTotal" value="0"/>
@@ -117,19 +117,19 @@
 		<PlayerStat stat="EnduranceCharges" value="0"/>
 		<PlayerStat stat="EnduranceChargesMax" value="3"/>
 		<PlayerStat stat="ActiveMinionLimit" value="0"/>
-		<MinionStat stat="AverageDamage" value="6886.2412771264"/>
+		<MinionStat stat="AverageDamage" value="6990.0950785963"/>
 		<MinionStat stat="Speed" value="0.81333333333333"/>
 		<MinionStat stat="Speed" value="0.81333333333333"/>
-		<MinionStat stat="TotalDPS" value="5600.8095720628"/>
+		<MinionStat stat="TotalDPS" value="5685.2773305917"/>
 		<MinionStat stat="TotalDot" value="0"/>
-		<MinionStat stat="WithBleedDPS" value="5600.8095720628"/>
-		<MinionStat stat="WithIgniteDPS" value="5600.8095720628"/>
-		<MinionStat stat="WithPoisonDPS" value="5600.8095720628"/>
+		<MinionStat stat="WithBleedDPS" value="5685.2773305917"/>
+		<MinionStat stat="WithIgniteDPS" value="5685.2773305917"/>
+		<MinionStat stat="WithPoisonDPS" value="5685.2773305917"/>
 		<MinionStat stat="TotalDotDPS" value="0"/>
 		<MinionStat stat="CullingDPS" value="0"/>
 		<MinionStat stat="ReservationDPS" value="0"/>
-		<MinionStat stat="CombinedDPS" value="5600.8095720628"/>
-		<MinionStat stat="Life" value="5934"/>
+		<MinionStat stat="CombinedDPS" value="5685.2773305917"/>
+		<MinionStat stat="Life" value="8011"/>
 		<MinionStat stat="LifeRegenRecovery" value="0"/>
 		<MinionStat stat="LifeLeechGainRate" value="0"/>
 		<MinionStat stat="EnergyShield" value="0"/>
@@ -1375,6 +1375,34 @@ Used when you become Frozen
 			<ModRange id="3" range="0.5"/>
 			<ModRange id="4" range="0.5"/>
 		</Item>
+		<Item id="18">
+			Rarity: MAGIC
+Authoritative Sapphire of Gripping
+Crafted: true
+Prefix: {range:0.5}JewelMinionDamage
+Suffix: {range:0.5}JewelMinionCriticalMultiplier
+Item Level: 75
+LevelReq: 0
+Implicits: 0
+{tags:minion_damage,damage,minion}{prefix}Minions deal 10% increased Damage
+{tags:minion_damage,damage,minion,critical}{suffix}Minions have 20% increased Critical Damage Bonus
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+		</Item>
+		<Item id="19">
+			Rarity: MAGIC
+Authoritative Sapphire of Gripping
+Crafted: true
+Prefix: {range:0.5}JewelMinionDamage
+Suffix: {range:0.5}JewelMinionCriticalMultiplier
+Item Level: 75
+LevelReq: 0
+Implicits: 0
+{tags:minion_damage,damage,minion}{prefix}Minions deal 10% increased Damage
+{tags:minion_damage,damage,minion,critical}{suffix}Minions have 20% increased Critical Damage Bonus
+			<ModRange id="1" range="0.5"/>
+			<ModRange id="2" range="0.5"/>
+		</Item>
 		<ItemSet id="1" title="Level 65+" weaponSet="1">
 			<Slot itemId="11" itemPbURL="" name="Weapon 1" note="The most important item. Use a sceptre that grants Skeletal Warriors: Hallowed Sceptre. Two of them are free, and Pain Offering needs one.
 Look for, in this order:
@@ -1407,6 +1435,8 @@ Each tier better on levels and damage is worth more than anything else you can b
 			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<SocketIdURL itemPbURL="" name="Jewel 28544" nodeId="28544"/>
+			<SocketIdURL itemPbURL="" name="Jewel 29123" nodeId="29123"/>
 			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
@@ -1444,6 +1474,8 @@ Look for, in this order:
 			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<SocketIdURL itemPbURL="" name="Jewel 28544" nodeId="28544"/>
+			<SocketIdURL itemPbURL="" name="Jewel 29123" nodeId="29123"/>
 			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
@@ -1481,6 +1513,8 @@ Look for, in this order:
 			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<SocketIdURL itemPbURL="" name="Jewel 28544" nodeId="28544"/>
+			<SocketIdURL itemPbURL="" name="Jewel 29123" nodeId="29123"/>
 			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
@@ -1518,6 +1552,8 @@ Look for, in this order:
 			<Slot itemId="0" itemPbURL="" name="Leg 2"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 1"/>
 			<Slot itemId="0" itemPbURL="" name="Prospero&apos;s Coin 2"/>
+			<SocketIdURL itemPbURL="" name="Jewel 28544" nodeId="28544"/>
+			<SocketIdURL itemPbURL="" name="Jewel 29123" nodeId="29123"/>
 			<RuneSlot runeName="None" slotName="Helmet Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #1"/>
 			<RuneSlot runeName="None" slotName="Body Armour Rune #2"/>
@@ -1544,23 +1580,23 @@ Share, &quot;Follow it in the game&quot; turns all this into a file for the buil
 Where to get the spectre: bind a Vaal Guard that throws grenades. According to the game data it lives in the Library of Kamasa and in Utzaal (both Act 3) and in maps. Several monsters are called Vaal Guard; this is the one with Explosive Grenade and Oil Grenade.
 
 Numbers at level 90
-- Army DPS 541,738: 433,693 from 8 Vaal Guards, 91,700 from Ravenous Swarm, 15,062 from the Infernal Hound.
-- What your minions survive: an elemental hit of 20,748 (Vaal Guard), 21,906 (Infernal Hound), 18,769 (Ravenous Swarm).
-- Effective hit pool 16,957 against the strongest bosses, 27,038 against normal monsters that your Demon Magus has cursed. Energy Shield 6,885, Life 1,687. Elemental resistances 75%, chaos 54%.
+- Army DPS 549,538: 439,857 from 8 Vaal Guards, 93,081 from Ravenous Swarm, 15,290 from the Infernal Hound.
+- What your minions survive: an elemental hit of 36,249 (Vaal Guard), 38,271 (Infernal Hound), 32,792 (Ravenous Swarm).
+- Effective hit pool 18,423 against the strongest bosses, 29,018 against normal monsters that your Demon Magus has cursed. Energy Shield 7,527, Life 1,687. Elemental resistances 75%, chaos 54%.
 - All 412 Spirit are in use. Each Vaal Guard costs 45, the Skeletal Cleric 17.
-- On the way, with the gear of each stage: 44 at level 8, 356 at level 11, 1,150 at level 20, 3,184 at level 30, 9,531 at level 42, 15,417 at level 43, 27,749 at level 50, 161,187 at level 65, 360,644 at level 80. That is the life of 5 to 7 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
+- On the way, with the gear of each stage: 44 at level 8, 356 at level 11, 1,187 at level 20, 3,211 at level 30, 8,998 at level 42, 15,253 at level 43, 27,204 at level 50, 165,748 at level 65, 382,830 at level 80. That is the life of 5 to 7 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
 
 How you stay alive
-- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage. Without it the effective hit pool against them is 18,596 instead of 27,038. The calculator does not count it against unique bosses. With Vulnerability instead you deal 567,386.
+- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage. Without it the effective hit pool against them is 20,214 instead of 29,018. The calculator does not count it against unique bosses. With Vulnerability instead you deal 575,204.
 - Charms with Guard: Ruby and Thawing in the endgame. They are not in the numbers.
-- If you still die a lot: one Vaal Guard less (487,526) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
+- If you still die a lot: one Vaal Guard less (494,556) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
 
 Strength, Dexterity, Intelligence
 - The tree gives exactly what gems and gear of this plan need: 47 Strength, 7 Dexterity, 167 Intelligence. Attributes on your own items change that. In the game, every small attribute passive says how much you need at that point and what to choose instead.
 
-Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no jewels, no gem quality, no lineage supports. The sets for lower levels hold what you can find there.
+Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no gem quality, no lineage supports. The sets for lower levels hold what you can find there. Two magic Sapphires sit in the jewel sockets; without them and the two sockets it is 515,367.
 
-Notable passives: Insightfulness, Illuminated Crown, Pure Energy, Melding, Power of the Dead, Dampening Shield, Growing Swarm, Silent Guardian, Heavy Buffer, Entropic Incarnation, Grip of Evil, Lord of Horrors, Restless Dead, Expendable Army, Bringer of Order, Armed Force, Raw Destruction, Relentless Fallen, Crystalline Flesh, Patient Barrier, Living Death.
+Notable passives: Insightfulness, Illuminated Crown, Pure Energy, Melding, Power of the Dead, Dampening Shield, Growing Swarm, Silent Guardian, Heavy Buffer, Entropic Incarnation, Grip of Evil, Lord of Horrors, Dead can Dance, Holy Protector, Bringer of Order, Armed Force, Raw Destruction, Relentless Fallen, Crystalline Flesh, Patient Barrier, Living Death.
 Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, Altered Flesh, Beidat&apos;s Will.
 
 The two skills from the ascendancy
@@ -1575,13 +1611,13 @@ Do others play this? (poe.ninja, league Conquerors of Wraeclast, 13 and 14 Decem
 
 Know before you play
 - Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes. It has nobody hitting back.
-- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 256,686.
-- If you keep your distance, Ravenous Swarm does nothing: 450,038. With a ninth Vaal Guard instead of it and the Cleric: 474,686.
-- Without Pain Offering: 434,255. Without the Skeletal Cleric: 515,459.
+- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 260,438.
+- If you keep your distance, Ravenous Swarm does nothing: 456,457. With a ninth Vaal Guard instead of it and the Cleric: 481,475.
+- Without Pain Offering: 440,929. Without the Skeletal Cleric: 522,903.
 - Danse Macabre makes Pain Offering stronger but needs two Skeletons. With only one alive Pain Offering does nothing.
 - Mana: Pain Offering costs about 85, you regenerate 41 per second. How often the Demon Magus casts is not in the data; if your mana runs dry, take the curse out of him.
 
-Gear and upgrades (measured in the version before this one, with Vulnerability and without the Cleric; the shares stay about the same)
+Gear and upgrades (measured with an earlier version of the passives, with Vulnerability and without the Cleric; the shares stay about the same)
 - All modifiers at T5: 75% of the damage, half the effective hit pool, resistances 44%. At T2: 131% and 116%. At T1: 232% and 134%.
 - 20% quality on Spectre: 16% more. Bones of Ullr (boots) with ten Vaal Guards: 20% more, but two resistances drop to 47%. Enfolding Dawn (body armour) with nine: 10% more, but a quarter less effective hit pool.
 	</Notes>
@@ -1790,13 +1826,16 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="1" ascendancyInternalId="Witch1" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,517,752,1218,1433,1447,1755,1823,2254,3025,3215,3443,3823,4140,4271,4725,4739,5314,5695,6715,7424,7793,8616,8737,8854,8983,9065,9642,10192,11672,11679,13174,14543,14666,14945,15408,15782,15809,15885,17229,17378,17394,17501,17672,17754,18348,18845,19006,19355,22314,22393,22783,22821,23382,23880,26945,27491,28092,28458,29009,29148,30720,31175,32699,33240,33612,34199,34493,34840,35896,36994,37594,37974,38732,38972,39037,39461,39470,40200,40894,41372,41965,43557,43842,44344,44495,46554,46628,46644,46819,47155,47420,48030,48565,48611,49088,49512,49593,50104,50720,50816,51184,54036,54447,54453,54964,55180,56935,57710,59093,59362,60230,61026,61042,61842,62230,62436,62677,62887,63545,64653,65328" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="1" ascendancyInternalId="Witch1" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,229,517,1218,1433,1447,1755,1823,2254,3025,3215,3443,3823,4061,4140,4271,4725,4739,5314,6715,7424,7793,8616,8737,8854,8983,9065,9642,10192,11672,11679,13174,14543,14666,14945,15408,15782,15809,15885,17229,17378,17394,17501,17672,17754,18348,18845,19006,19355,22314,22331,22393,22783,22821,23078,23382,23880,26945,27491,28458,28544,29009,29123,29432,30523,30720,31175,31238,32699,33240,33612,34006,34493,35896,36994,37594,37974,38732,39037,39461,39470,40200,40894,41372,41965,44495,44733,46554,46628,46644,46819,47155,48030,48552,48565,48611,49088,49512,49593,50104,50720,50816,51184,54036,54447,54453,54964,55180,56935,57710,59093,59362,60230,61026,61042,61842,62230,62436,62677,62887,63545,65328" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgEBeQBfAHQCBQLwBMIFmQWnBtsHHwjOC9EMjw1zDu8QLBCvEnUSgxTCFj8aOx0AHnEhqCIhIpYjFyNpJaon0C2YLZ8zdjjPOUo6YTwwPaY9wT4NQ01D4kPyRF1FCEVaR6xJnUo-S5tXKld5WP9ZJVtWXUhpQWtjbbxvKnFRcdx4AHnHgdiDTIWXhr2IGIw4kIKS2pRWl0yYPJh9miWaLp0In76hnKPtqiWrQq04rc-12rYktjS247gzuTy7nr21veO_wMFowbnDuMYgxoDH8NMU1LXWtNeM3mfhbubV5-LrRu5i7nLxkvMW8-T01fWn-Dn8jf8wAAA=
+				https://www.pathofexile.com/passive-skill-tree/AAAABgEBeQBfAHQA5QIFBMIFmQWnBtsHHwjOC9EMjw1zDu8P3RAsEK8SdRKDFMIaOx0AHnEhqCIhIpYjFyNpJaon0C2YLZ8zdjjPOUo6YTwwPaY9wT4NQ01D4kPyRF1FCEVaR6xJnUo-S5tXKlc7V3lY_1klWiZbVl1IaUFrY28qb4BxUXHDcvh3O3gAecd6BoHYg0yE1oa9jDiQgpLalFaXTJh9miWaLp0In76hnKPtrc-uvbXatiS2NLbjuDO7nr2ovbW947_AwWjBucO4xiDGgMfw0xTUtda014zeZ-Fu5tXn4utG7mLucvGS8xbz5PTV9af4Of8wAAA=
 			</URL>
-			<Sockets/>
+			<Sockets>
+				<Socket itemId="18" nodeId="28544"/>
+				<Socket itemId="19" nodeId="29123"/>
+			</Sockets>
 			<Overrides>
-				<AttributeOverride dexNodes="" intNodes="1433,3025,4140,5314,8616,11679,14543,17672,23382,29148,34840,35896,44344,44495,46554,46628,46819,49512,50104,59093,59362,61042,62677" strNodes="11672,15782,15885,29009,38732,39037,56935,57710"/>
+				<AttributeOverride dexNodes="" intNodes="1433,3025,4140,5314,8616,11679,14543,17672,23382,31238,35896,44495,44733,46554,46628,46819,48552,49512,50104,59093,59362,61042,62677" strNodes="11672,15782,15885,29009,38732,39037,56935,57710"/>
 			</Overrides>
 			<Notes>
 				<Note nodeId="46644">
@@ -1808,21 +1847,30 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 				<Note nodeId="18348">
 					Physical, Cold and Lightning damage partly become Fire damage, so keep the Fire resistance at its maximum.
 				</Note>
-				<Note nodeId="13174">
-					A Demon Magus who casts the spells you socket with him: Elemental Weakness at first, Vulnerability from level 43. Add the support Loyalty: he then takes 10% of the hits that would hurt you.
-If your mana runs dry, take a spell out of him: you pay for his casts.
+				<Note nodeId="30523">
+					A quarter more life for your minions. Those that stay alive do not have to be revived.
 				</Note>
-				<Note nodeId="38972">
-					Dead minions are back a quarter sooner.
+				<Note nodeId="44733">
+					The short way from the Energy Shield passives to the minion passives on the left.
+				</Note>
+				<Note nodeId="62887">
+					For your minions&apos; lives. With this, Silent Guardian and Crystalline Flesh a Vaal Guard survives five times as much.
+				</Note>
+				<Note nodeId="28544">
+					Take this only once you have a jewel for it, an empty socket does nothing. Look for a Sapphire with &quot;Minions deal increased Damage&quot; and &quot;Minions have increased Critical Damage Bonus&quot;; two modifiers are enough. A rare one that also has &quot;increased maximum Energy Shield&quot; is better. It costs one point, next to Relentless Fallen.
 				</Note>
 				<Note nodeId="55180">
 					Vaal Guards are slow on their feet. This helps them keep up, and they throw more often.
 				</Note>
+				<Note nodeId="29123">
+					Take this only once you have a jewel for it, an empty socket does nothing. Look for a Sapphire with &quot;Minions deal increased Damage&quot; and &quot;Minions have increased Critical Damage Bonus&quot;; two modifiers are enough. A rare one that also has &quot;increased maximum Energy Shield&quot; is better. Do not walk on from here to Gigantic Following: it makes every Vaal Guard cost more Spirit, and you would lose two of them.
+				</Note>
 				<Note nodeId="33240">
 					Your minions cost less Spirit from here on. See if one more fits.
 				</Note>
-				<Note nodeId="62887">
-					For your minions&apos; lives. With this, Silent Guardian and Crystalline Flesh a Vaal Guard survives five times as much.
+				<Note nodeId="13174">
+					A Demon Magus who casts the spells you socket with him: Elemental Weakness at first, Vulnerability from level 43. Add the support Loyalty: he then takes 10% of the hits that would hurt you.
+If your mana runs dry, take a spell out of him: you pay for his casts.
 				</Note>
 				<Note nodeId="10694">
 					Two more Infernal Hounds, also free.

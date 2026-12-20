@@ -125,9 +125,10 @@ browser (app/)  --HTTP-->  server (server/)  --JSON lines-->  engine worker (eng
 1. Look at what players actually do before optimising: passives, supports, which minions, what triggers what. Where a build differs from nearly all of them, find out why.
 2. Give skill sets and item sets names with levels ("Level 14-42", "Level 43+"). They become the stages of the guide and of the item filter.
 3. Walk through the levels with `scripts/walk.py`: it gives the build at each level only the gems, supports, passives, quest rewards and Spirit that exist by then. Look for dips, for requirements that are not met, and for "not yet" on something the stage depends on. Its gear is the gear you put into the item set, so make that modest: `items.affixes` with the item level shows which tiers are possible, `items.craft` builds the item, and a second item set with lower tiers shows how much the build leans on them. `build.violations` must be empty with the sets of the last levels open.
-4. Look at what the numbers do not show, see below.
-5. Write notes at gems, slots and passives for someone who is playing, in terms of what they see there: "with 130 Spirit", not "at level 14". The methods are `skills.updateGem` with `note`, `items.setNote`, `tree.setNote`, and `build.notes.set` for the page of notes; all of them replace what was there.
-6. Save it with the engine version you measured with, name that version in the notes, and say what is open.
+4. Check the whole passive tree at the end, not only what was added last. Take each passive out once and look for those that change nothing, and look for a shorter way between the clusters. A build here walked over three Archon passives that did nothing for it, until a player saw it; a way over attribute passives was two points shorter. Think of jewel sockets too: no ranking proposes them, because they are empty.
+5. Look at what the numbers do not show, see below.
+6. Write notes at gems, slots and passives for someone who is playing, in terms of what they see there: "with 130 Spirit", not "at level 14". The methods are `skills.updateGem` with `note`, `items.setNote`, `tree.setNote`, and `build.notes.set` for the page of notes; all of them replace what was there.
+7. Save it with the engine version you measured with, name that version in the notes, and say what is open.
 
 ## What the numbers do not show
 
@@ -140,6 +141,7 @@ Every one of these has misled an earlier version of a build here.
 - **Exports from poe.ninja are incomplete.** The chosen monster of a Spectre gem and spells inside a Demon Magus are missing, and minions are often counted as 1. Use `minions.choose` and `army.plan` before you compare.
 - **Gems can exist in the data and not in the game.** `api.cannotBeCut` finds supports that no gem gives any more; bases tagged `demigods` are old race prizes.
 - **Passives can share a name.** There are two called Living Death. Use ids.
+- **Not every passive in the data can be taken.** `tree.static` also lists about 170 that only an Oracle can reach, some of them very good for minions. `tree.path` says so.
 
 ## Traps in the code
 
