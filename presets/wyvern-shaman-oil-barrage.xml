@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
 	<Build ascendClassName="Shaman" characterLevelAutoMode="false" className="Druid" level="90" mainSocketGroup="1" targetVersion="0_1" viewMode="TREE">
-		<PlayerStat stat="AverageDamage" value="20870.142225469"/>
-		<PlayerStat stat="AverageBurstDamage" value="20870.142225469"/>
+		<PlayerStat stat="AverageDamage" value="20928.251213299"/>
+		<PlayerStat stat="AverageBurstDamage" value="20928.251213299"/>
 		<PlayerStat stat="Speed" value="7.2933"/>
 		<PlayerStat stat="PreEffectiveCritChance" value="11.46"/>
 		<PlayerStat stat="CritChance" value="11.46"/>
 		<PlayerStat stat="CritMultiplier" value="2.8"/>
 		<PlayerStat stat="HitChance" value="100"/>
-		<PlayerStat stat="TotalDPS" value="152212.20829301"/>
+		<PlayerStat stat="TotalDPS" value="152636.01457396"/>
 		<PlayerStat stat="TotalDot" value="0"/>
-		<PlayerStat stat="WithBleedDPS" value="152212.20829301"/>
-		<PlayerStat stat="WithIgniteDPS" value="152212.20829301"/>
-		<PlayerStat stat="WithPoisonDPS" value="152212.20829301"/>
-		<PlayerStat stat="TotalDotDPS" value="0"/>
+		<PlayerStat stat="WithBleedDPS" value="152636.01457396"/>
+		<PlayerStat stat="IgniteDPS" value="41.975219622436"/>
+		<PlayerStat stat="WithIgniteDPS" value="152677.98979358"/>
+		<PlayerStat stat="WithPoisonDPS" value="152636.01457396"/>
+		<PlayerStat stat="TotalDotDPS" value="41.975219622436"/>
 		<PlayerStat stat="CullingDPS" value="0"/>
 		<PlayerStat stat="ReservationDPS" value="0"/>
-		<PlayerStat stat="CombinedDPS" value="152212.20829301"/>
+		<PlayerStat stat="CombinedDPS" value="152677.98979358"/>
 		<PlayerStat stat="AreaOfEffectRadiusMetres" value="1.5"/>
 		<PlayerStat stat="ManaCost" value="70"/>
 		<PlayerStat stat="ManaPercentCost" value="0"/>
@@ -65,12 +66,12 @@
 		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
 		<PlayerStat stat="LifeLeechDuration" value="1"/>
 		<PlayerStat stat="Mana" value="783"/>
-		<PlayerStat stat="Spec:ManaInc" value="0"/>
+		<PlayerStat stat="Spec:ManaInc" value="5"/>
 		<PlayerStat stat="ManaUnreserved" value="783"/>
 		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
 		<PlayerStat stat="ManaRegenRecovery" value="59.5"/>
-		<PlayerStat stat="ManaLeechGainRate" value="132.04132169266"/>
-		<PlayerStat stat="ManaLeechAmountTotal" value="132.04132169266"/>
+		<PlayerStat stat="ManaLeechGainRate" value="129.40083979086"/>
+		<PlayerStat stat="ManaLeechAmountTotal" value="129.40083979086"/>
 		<PlayerStat stat="ManaLeechDuration" value="1"/>
 		<PlayerStat stat="EnergyShield" value="1188"/>
 		<PlayerStat stat="EnergyShieldRecoveryCap" value="1188"/>
@@ -205,8 +206,11 @@
 			<Placeholder name="enemySpeed" number="700"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -522,6 +526,9 @@ Implicits: 1
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -543,18 +550,19 @@ Implicits: 1
 
 Idea: one two-handed talisman carries the damage, so the build stays cheap. All gear is graded Mid (modifiers around T3, middle rolls).
 
-Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0.
+Game data: all numbers come from Path of Building 0.27.0, unless something else is said.
 
-Main skill: Oil Barrage with Brutality III, Concentrated Area, Heft, Rapid Attacks II. Chosen by measuring all ten shapeshift attacks side by side and ranking every support gem.
+Main skill: Oil Barrage with Brutality II, Concentrated Area, Heft, Rapid Attacks II. Chosen by measuring all ten shapeshift attacks side by side and ranking every support gem.
 Ascendancy: Shaman - Turning of the Seasons, Reactive Growth, Avatar of Evolution, Sacred Flow.
 Buff: none yet. 272 Spirit are free. (An earlier version used Discipline as a gem. It only comes with a sceptre, so it was removed.)
 
 Numbers at level 90 against a pinnacle boss, no optional conditions switched on:
-Hit DPS 152k, Effective Hit Pool 11.3k, Life 2.6k, Energy Shield 1.2k, Armour 5.1k, elemental resistances 76%, chaos resistance 54%. Mana: 68 per second spent, covered by leech from the weapon and regeneration.
+Hit DPS 153k, Effective Hit Pool 11.3k, Life 2.6k, Energy Shield 1.2k, Armour 5.1k, elemental resistances 76%, chaos resistance 54%. Mana: 68 per second spent, covered by leech from the weapon and regeneration.
 
 Weapon grades (same base, measured with 0.25.0): Low 103k, Mid 156k (equipped), Good 190k, Top 225k (showcase item).
 
 Open points:
+- Version 0.27.0 corrected Pure Brutality, which was here as Brutality III: it lowers the damage of this skill. Brutality II took its place, with the same result as before.
 - Sacred Flow gives 40 Spirit per empty charm slot. That Spirit is in the 272 above and is not used yet.
 - Lineage supports would add a lot of damage but are left out on purpose (cost).
 - One support slot of Oil Barrage is free. Heightened Accuracy II was in it and did nothing: the hit chance is 100% without it, and it only raised the mana cost.
@@ -566,7 +574,7 @@ Open points:
 		<SkillSet id="1">
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemOilBarrage" level="20" nameSpec="Oil Barrage" quality="0" skillId="OilBarragePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="OilBarrage"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityThree" level="1" nameSpec="Pure Brutality" quality="0" skillId="SupportBrutalityPlayerThree" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportThree"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempoTwo" level="1" nameSpec="Rapid Attacks II" quality="0" skillId="SupportRapidAttacksPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RapidAttacksSupportTwo"/>
@@ -574,9 +582,9 @@ Open points:
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="2" ascendancyInternalId="Druid2" classId="11" classInternalId="11" masteryEffects="" nodes="506,1143,1170,1433,1502,1546,1855,2653,2955,3027,5728,5777,6222,6416,6898,7128,9037,10635,11087,11248,11741,12232,13505,14439,14654,15782,16204,16721,16725,17468,17655,18465,19873,20848,21017,21081,21568,22045,22558,22616,25745,26092,27373,28002,28022,28800,28950,30123,30494,30704,30896,31724,31890,32194,32353,32474,33730,34187,34210,34308,34415,35535,36478,36602,37414,38827,38856,39131,39540,39710,41126,41665,42635,43014,43893,44872,46628,46654,47263,47931,48387,49172,49256,49357,49938,50062,50084,50558,50562,51052,51183,51821,52392,53405,54228,54640,55101,55308,55422,55789,55888,55933,57608,58016,58170,58295,58646,58651,60064,61067,61525,61703,61722,61983,62523,63209,64240,64299,64357,64443,64939,65193" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="2" ascendancyInternalId="Druid2" classId="11" classInternalId="11" masteryEffects="" nodes="506,1143,1170,1433,1502,1546,1855,2653,2955,3027,5728,5777,6222,6416,6898,7128,9037,9654,10635,11087,11248,11741,12232,13505,14354,14439,14654,15782,16204,16721,16725,17386,17468,17655,18465,19873,20848,21017,21081,21568,22045,22558,22616,25745,26092,27373,28002,28022,28800,28950,30123,30494,30704,30896,31724,31890,32194,32353,32474,33730,34187,34210,34308,34415,34570,35535,36478,36602,37414,38827,38856,39131,39540,39710,41126,41665,42635,43014,43893,44872,46213,46628,46654,47263,47931,48343,48387,49123,49172,49256,49308,49357,49938,50062,50084,50558,50562,51052,51183,51821,52392,53405,54228,54640,55101,55308,55422,55625,55789,55888,55933,57608,58016,58170,58295,58646,58651,60064,61067,61525,61703,61722,61983,62523,63209,64240,64299,64357,64443,64939,65193" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgsCeAH6BHcEkgWZBd4GCgc_Cl0LiwvTFmAWkRhOGRAa8hvYI00piytPK_At3S_INME4Zzk-PaY_TEFRQVVEPET3SCFNoVFwUhlSWVRAVh1YHlhYZJFl7GrtbWJtdnCAcRZ1q3ced_B4sHvsfJJ9wn5hftqDwoWLhaKGBIZvjn6O-pIml6uXyJjbmnSbHqCmosGmi6gGq3WvSLYktj64n7s7vQPAFMBowM3DEsOOw6TFfsWCx2zH78ptzKjQndPU1XDXPdgM2H7Z7dpQ2n3hCOKg4zrjt-UW5RvqoO6L8QfxGvIf9Dv26frw-yv7Zfu7_av-qQAA
+				https://www.pathofexile.com/passive-skill-tree/AAAABgsCgQH6BHcEkgWZBd4GCgc_Cl0LiwvTFmAWkRhOGRAa8hvYI00ltimLK08r8C3dL8g0wTgSOGc5Pj2mP0xBUUFVQ-pEPET3SCFNoVFwUhlSWVRAVh1YHlhYZJFl7GrtbWJtdnCAcRZ1q3ced_B4sHvsfJJ9wn5hftqDwoWLhaKGBIZvhwqOfo76kiaXq5fImNuadJseoKaiwaaLqAarda9ItIW2JLY-uJ-7O7zXvQO_48AUwGjAnMDNwxLDjsOkxX7Fgsdsx-_Kbcyo0J3T1NVw1z3YDNh-2UnZ7dpQ2n3hCOKg4zrjt-UW5RvqoO6L8QfxGvIf9Dv26frw-yv7Zfu7_av-qQAA
 			</URL>
 			<Sockets/>
 			<Overrides>

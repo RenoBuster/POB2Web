@@ -6,6 +6,7 @@ import { TreeRenderer } from "../tree/renderer";
 import { NoteField } from "./NoteField";
 import { SetBar } from "./SetBar";
 import { AttributeHint } from "./AttributeHint";
+import { QuestHint } from "./QuestHint";
 import type { TipLine, TreeNode } from "../types";
 
 interface PathReply {
@@ -75,8 +76,8 @@ export function TreeView() {
 	}, [tree]);
 
 	const allocated = useMemo(() => {
-		const map = new Map<number, { set?: number; attr?: string }>();
-		for (const entry of treeState?.allocated ?? []) map.set(entry.id, { set: entry.set, attr: entry.attr });
+		const map = new Map<number, { set?: number; attr?: string; option?: number }>();
+		for (const entry of treeState?.allocated ?? []) map.set(entry.id, { set: entry.set, attr: entry.attr, option: entry.option });
 		return map;
 	}, [treeState]);
 
@@ -251,8 +252,8 @@ export function TreeView() {
 
 	async function clickNode(node: TreeNode, x: number, y: number) {
 		const isAllocated = allocated.has(node.id);
-		if (node.attr) {
-			// Attribute passives ask which attribute they should give.
+		if (node.options?.length) {
+			// Attribute passives ask which attribute they should give, some quest rewards which reward.
 			setChooser({ node, x, y, allocated: isAllocated });
 			return;
 		}
@@ -260,10 +261,10 @@ export function TreeView() {
 		else await allocate(node);
 	}
 
-	async function allocate(node: TreeNode, attribute?: string) {
+	async function allocate(node: TreeNode, attribute?: string, option?: number) {
 		setChooser(undefined);
 		setHover(undefined);
-		await call("tree.alloc", { nodeId: node.id, weaponSet, attribute }).catch(() => undefined);
+		await call("tree.alloc", { nodeId: node.id, weaponSet, attribute, option }).catch(() => undefined);
 	}
 
 	async function removeNode(node: TreeNode) {
@@ -328,6 +329,7 @@ export function TreeView() {
 			</div>
 
 			<div className="tree-corner">
+			<QuestHint />
 			<AttributeHint />
 			{points?.passives && (
 				<div className="tree-points" title={points.hint}>
@@ -376,13 +378,22 @@ export function TreeView() {
 			)}
 
 			{chooser && (
-				<div className="chooser" style={{ left: Math.min(chooser.x + 14, (hostRect?.width ?? 600) - 220), top: Math.max(8, chooser.y - 20) }}>
-					<div className="chooser-title">{chooser.allocated ? t("Change attribute") : t("Which attribute?")}</div>
-					{ATTRIBUTES.map((attribute) => (
-						<button key={attribute.key} onClick={() => void allocate(chooser.node, attribute.key)}>
-							<i style={{ background: attribute.colour }} /> +5 {attribute.label}
-						</button>
-					))}
+				<div className="chooser" style={{ left: Math.min(chooser.x + 14, (hostRect?.width ?? 600) - (chooser.node.attr ? 220 : 330)), top: Math.max(8, chooser.y - 20) }}>
+					<div className="chooser-title">{!chooser.node.attr ? chooser.node.name : chooser.allocated ? t("Change attribute") : t("Which attribute?")}</div>
+					{chooser.node.attr &&
+						ATTRIBUTES.map((attribute) => (
+							<button key={attribute.key} onClick={() => void allocate(chooser.node, attribute.key)}>
+								<i style={{ background: attribute.colour }} /> +5 {attribute.label}
+							</button>
+						))}
+					{!chooser.node.attr &&
+						chooser.node.options?.map((option, index) => (
+							<button key={index} className="option" disabled={allocated.get(chooser.node.id)?.option === index + 1} onClick={() => void allocate(chooser.node, undefined, index + 1)}>
+								{option.stats.map((line) => (
+									<span key={line}>{line}</span>
+								))}
+							</button>
+						))}
 					{chooser.allocated && (
 						<button className="danger" onClick={() => void removeNode(chooser.node)}>
 							{t("Remove")}

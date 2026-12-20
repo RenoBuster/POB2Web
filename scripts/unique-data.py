@@ -34,26 +34,19 @@ CACHE = os.environ.get("UNIQUE_CACHE") or os.path.join(tempfile.gettempdir(), "p
 NINJA = "https://poe.ninja/poe2/api/economy/"
 KINDS = ["UniqueWeapons", "UniqueArmours", "UniqueAccessories", "UniqueFlasks", "UniqueCharms", "UniqueJewels"]
 
-PATCH = "patch notes 1.0.0c, 16 December 2026 (pathofexile2.com/community/post/12865)"
-BY_HAND = {
-    # The exported data is older than the patch.
-    "Igniferis": {
-        "cut": ["Every 4 seconds, Recover 4 Life for every 0.2 Life Recovery per second from Regeneration"],
-        "add": ["Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration"],
-        "source": PATCH,
-    },
-    "Atsak's Sight": {"cut": ["Critical Hits Poison the enemy"], "add": ["Ambushing Hits inflict Poison"], "source": PATCH},
-    # One of five curses at random, which Path of Building has as Temporal Chains. Only the damage changed.
-    "Cursecarver": {"cut": ["(80-100)% increased Spell Damage"], "add": ["(34-44)% more Spell Damage"]},
-}
+# What a patch changed after the data was exported, for example
+#   "Igniferis": {"cut": ["... for every 0.2 Life Recovery ..."], "add": ["... for every 0.5 Life Recovery ..."], "source": "patch notes 1.0.0c, 16 December 2026"},
+# Take an entry out once the original has it. Version 0.27.0 has everything up to patch 1.0.0c.
+BY_HAND = {}
 # Traded, but nothing to add: the lines are drawn from a list, which Path of Building has as variants.
 LEAVE = {
     "Against the Darkness", "Atziri's Splendour", "Controlled Metamorphosis", "Darkness Enthroned", "Flesh Crucible", "From Nothing",
     "Glimpse of Chaos", "Grand Spectrum", "Grip of Kulemak", "Heart of the Well", "Heroic Tragedy", "Loreweave", "Mageblood", "Megalomaniac",
     "Morior Invictus", "Prism of Belief", "Rite of Passage", "Safrin's Resolve", "Split Personality", "The Unborn Lich",
     "Undying Hate", "Ventor's Gamble",
+    "Byrnabas", "Serpent's Egg", "The Fallen Formation",
     # Only another wording of the same line, or sockets, which the engine needs as a line.
-    "The Raven's Flock", "Greymake", "The Bringer of Rain",
+    "The Raven's Flock", "Greymake", "The Bringer of Rain", "The Auspex",
 }
 
 

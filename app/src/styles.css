@@ -922,6 +922,17 @@ textarea {
 	text-align: left;
 }
 
+.chooser:has(button.option) {
+	width: 310px;
+}
+
+.chooser button.option {
+	white-space: normal;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+}
+
 .chooser i {
 	width: 9px;
 	height: 9px;

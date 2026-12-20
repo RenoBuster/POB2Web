@@ -106,6 +106,7 @@ In the army, [engine/minion_damage.lua](engine/minion_damage.lua) does two thing
 Also good to know:
 
 - Raging Spirits and Ravenous Swarm count. Raging Spirits only exist while you cast fire spells yourself: how many there are on average, what that costs in time and mana, and what is left without casting is in the dialog. Minions made from corpses (Unearth, Raise Zombie) are still missing.
+- **Shock:** a minion that Shocks makes the target take more damage from all the others. How often that holds follows from the calculator's chance per hit, how often it hits and how long a Shock lasts; only the strongest one counts. It needs a target that lives for some seconds, so the number without it stands next to it.
 - **Minion Elemental Max Hit** stands below Army DPS: the elemental hit that kills a minion, weighted by the Spirit each kind costs. The model knows no enemies that hit back; without this value every optimisation prefers minions that die at once. The order of the passives in the guide takes it into account as well, and so does the mana the army keeps using up.
 - `ComboDPS`, `ArmyDPS`, `ArmyBestDPS` (with the number of minions fitted to the Spirit) and `ArmyElementalMaximumHitTaken` can be used as the goal in all comparisons and rankings of the assistant.
 
@@ -126,7 +127,7 @@ The most important thing about a unique is often none of its lines, but what it 
 
 Put to the test with the ready-made Vaal Guard Battery: of 474 uniques that fit, three came out as clearly useful: Bones of Ullr, Prism Guardian, and Trenchtimbre with the Sceptre in the other hand. Bonemeld is worth it once its Spirit comes from elsewhere. Of 1,278 Infernalists with Vaal Guards (poe.ninja, 17 December 2026), 73%, 34%, 14% and 13% wear them. For helmet, gloves and belt it found nothing better than a good rare, and there 85 to 100% wear rares.
 
-**Ahead of the release.** Path of Building 0.26.0 lacks 68 uniques of patch 1.0 and still has 88 others as they were before it, or before patch 1.0.0c. We add them to the list you choose from ([engine/game_uniques.lua](engine/game_uniques.lua)), and the search says so at each of them. Nobody typed them in: [scripts/unique-data.py](scripts/unique-data.py) takes the items that are traded in the current league (poe.ninja), their lines (poe2db.tw), and accepts a line only if it is word for word among the modifiers that Path of Building exported from the game. An item you already wear keeps its text, and the calculation itself is not touched. Once the original knows an item, ours steps aside.
+**Ahead of the release.** After a patch the game has uniques that Path of Building does not know yet, or still has as they were. With version 0.26.0 those were 68 and 88; version 0.27.0 has all of them, so the list is empty until the next patch. We add them to the list you choose from ([engine/game_uniques.lua](engine/game_uniques.lua)), and the search says so at each of them. Nobody typed them in: [scripts/unique-data.py](scripts/unique-data.py) takes the items that are traded in the current league (poe.ninja), their lines (poe2db.tw), and accepts a line only if it is word for word among the modifiers that Path of Building exported from the game. An item you already wear keeps its text, and the calculation itself is not touched. Once the original knows an item, ours steps aside.
 
 From that come up to four comparisons with the item you wear: as Path of Building counts it, with what we add, with the estimates too, and in its best moments. The original number never changes, and what depends on luck stays out of all four.
 
@@ -185,7 +186,7 @@ Limits: only for the game in English, only identified items, and only where the 
 | `server/` | Node and TypeScript. Sessions (one LuaJIT process per open build), undo, import and export, the assistant (`src/ai/`) and the MCP connector (`src/ai/mcp.ts`). |
 | `app/` | The page (React, Vite, TypeScript). |
 | `presets/` | Ready-made builds for the start page. |
-| `tests/` | Test builds, the comparison with the original (`parity/`), checks for assistant and connector, browser tests (`ui/`). |
+| `tests/` | Test builds, the comparison with the original (`parity/`), checks for assistant and connector, the decoders for the pictures (`textures/`), browser tests (`ui/`). |
 | `filters/` | A copy of NeverSink's item filter, the base of ours. |
 | `scripts/` | Checking, measuring, deploying and automatic updates. |
 

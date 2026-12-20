@@ -658,6 +658,13 @@ M.silent = {
 	{ "^Hits against you have ([%d%.]+)%% reduced Critical Hit Chance while you are Chilled$", function(value)
 		return { mods = { onEnemy("CritChance", "INC", -value) }, situation = "while you are Chilled" }
 	end },
+	-- The original reads these two, but no number of it shows them.
+	{ "^Minions Revive ([%d%.]+)%% slower$", function(value)
+		return { text = ("A drawback: minions that died are back after %.1f seconds instead of %g. It costs nothing as long as they live."):format(effects.REVIVE_TIME / (1 - value / 100), effects.REVIVE_TIME) }
+	end },
+	{ "^Minions Revive ([%d%.]+)%% faster$", function(value)
+		return { text = ("Minions that died are back after %.1f seconds instead of %g."):format(effects.REVIVE_TIME / (1 + value / 100), effects.REVIVE_TIME) }
+	end },
 }
 
 local silentWords = {
@@ -799,6 +806,8 @@ end
 -- special stands above what is general. The last value says that a line is only a part of another one.
 for _, entry in ipairs({
 	{ "^Used when ", "It goes off by itself then.", true },
+	{ "increased Archon Buff duration$", "Your Archon Buffs last longer, if a skill or a passive gives you one." },
+	{ "^Incubating a new Modifier on drop$", "A placeholder: the item you find has another modifier here. Choose it with \"Edit text\"." },
 	{ "^Effect is not removed when", "It goes on although you are full already.", true },
 	{ "Chance to gain a charge when you kill", "It is ready again sooner against groups." },
 	{ "^Energy Shield Recharge starts on use", "Your Energy Shield starts to come back at once." },

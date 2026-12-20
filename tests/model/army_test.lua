@@ -101,6 +101,23 @@ do
 	near("plan keeps what is already better", model.plan({ djinn, archer }, 300, rules(), nil, { 1, 0 }).result.dps >= 500 and 1 or 0, 1)
 end
 
+-- One minion that Shocks is worth the Spirit of another that does more damage itself. Worked out by hand:
+-- 1 hit per second for 8 seconds at 10% leaves 0.9^8 = 43% without a Shock, so 57% of the time 20% more.
+do
+	local mage = { basic = 10, basicRate = 1, cost = 40, free = 0, shocks = { { perSecond = 1, chance = 0.1, effect = 20, duration = 8 } } }
+	local guard = { basic = 100, basicRate = 1, cost = 40, free = 0 }
+	local factor = 1 + 0.2 * (1 - 0.9 ^ 8)
+	local with = model.evaluate({ guard, mage }, { 9, 1 }, rules())
+	near("Shock raises what everyone does", with.dps, 910 * factor)
+	near("and says how often", with.shock.uptime, 1 - 0.9 ^ 8)
+	near("a target that takes 50% more already gains less", model.evaluate({ guard, mage }, { 9, 1 }, rules({ taken = 50 })).dps, 910 * (1.5 + factor - 1) / 1.5)
+	near("a target that is Shocked already gains nothing", model.evaluate({ guard, mage }, { 9, 1 }, rules({ noShock = true })).dps, 910)
+	local strong = { basic = 0, basicRate = 1, cost = 40, free = 0, shocks = { { perSecond = 1, chance = 1, effect = 30, duration = 8 } } }
+	near("only the strongest Shock counts", model.evaluate({ guard, mage, strong }, { 1, 1, 1 }, rules()).dps, 110 * 1.3)
+	local plan = model.plan({ guard, mage }, 400, rules())
+	near("the planner keeps room for it", plan.counts[2] >= 1 and plan.counts[1] >= 7 and 1 or 0, 1)
+end
+
 -- A large task is not tried out completely. It must still find what a complete search finds.
 do
 	local large = { }

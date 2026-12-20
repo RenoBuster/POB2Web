@@ -13,6 +13,7 @@
 --
 -- This call changes sets and level while it measures. The server runs it on a copy of the build.
 local api = require("api.init")
+local questData = require("quests")
 local steps = require("steps")
 local passiveIds = require("passive_ids")
 
@@ -105,7 +106,7 @@ local function newScale(skills, items, seconds)
 	function scale.now(taken)
 		local remove = { }
 		for id, node in pairs(build.spec.allocNodes) do
-			if not taken[id] and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then remove[node] = true end
+			if not taken[id] and not node.isQuestReward and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then remove[node] = true end
 		end
 		local calc, output = api.calculator()
 		return worth(next(remove) and calc({ removeNodes = remove }) or output)
@@ -119,7 +120,7 @@ local function newScale(skills, items, seconds)
 		end
 		local remove, key = { }, { }
 		for id, node in pairs(build.spec.allocNodes) do
-			if not taken[id] and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then remove[node] = true else key[#key + 1] = id end
+			if not taken[id] and not node.isQuestReward and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then remove[node] = true else key[#key + 1] = id end
 		end
 		table.sort(key)
 		key = table.concat(key, ",")
@@ -146,7 +147,7 @@ local function graphs()
 	local spec = build.spec
 	local main, ascendancy, names = { }, { }, { }
 	for id, node in pairs(spec.allocNodes) do
-		if type(id) == "number" and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
+		if type(id) == "number" and not node.isQuestReward and node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
 			local links = { }
 			for _, other in ipairs(node.linked or { }) do links[#links + 1] = other.id end
 			local entry = { links = links, target = node.type == "Notable" or node.type == "Keystone" or node.type == "Socket", node = node }
@@ -203,9 +204,7 @@ end
 
 local function planPassives(trees, scale, notes)
 	local quests = { }
-	for _, quest in ipairs(data.questRewards) do
-		if quest.questPoints then quests[#quests + 1] = { level = quest.AreaLevel, points = quest.questPoints } end
-	end
+	for index, quest in ipairs(questData.points) do quests[index] = { level = quest[1], points = quest[2] } end
 	local out, byId = { }, { }
 	local taken, ascended = { }, 0
 	local missing = 0
@@ -791,12 +790,7 @@ api.register("guide.at", function(params)
 	end
 	build.spec:BuildAllDependsAndPaths()
 
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig ~= false and (quest.Stat or quest.Options) and quest.AreaLevel > level then
-			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
-			api.handlers["config.set"]({ var = var, value = quest.Options and "None" or false })
-		end
-	end
+	api.questsUntil(level)
 
 	local off = { }
 	for _, group in ipairs(build.skillsTab.socketGroupList) do

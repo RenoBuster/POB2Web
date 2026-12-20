@@ -150,7 +150,7 @@ api.register("tree.rank", function(params)
 	end
 	local candidates = { }
 	for id, node in pairs(spec.nodes) do
-		if not node.alloc and node.path and node.pathDist and node.pathDist <= maxDist and wantTypes[node.type]
+		if not node.alloc and not node.isQuestReward and node.path and node.pathDist and node.pathDist <= maxDist and wantTypes[node.type]
 			and node.group and ((params.ascendancy and node.ascendancyName == currentAsc) or (not params.ascendancy and not node.ascendancyName)) then
 			candidates[#candidates + 1] = node
 		end

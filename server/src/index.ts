@@ -6,6 +6,7 @@ import { existsSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { config } from "./config.js";
+import { withIcons } from "./icons.js";
 import { EngineError, WorkerLostError } from "./engine/worker.js";
 import { SessionManager, SessionNotFoundError } from "./sessions.js";
 import { ImportError, encodeBuildCode, resolveBuildInput } from "./buildcode.js";
@@ -61,19 +62,36 @@ app.get("/api/info", async (_request, reply) => {
 	}
 });
 
-const treeCache = new Map<string, string>();
+const treeCache = new Map<string, { body: string; icons?: Buffer }>();
+async function treeOf(version: string) {
+	let found = treeCache.get(version);
+	if (!found) {
+		const { tree, pack } = await withIcons(version, await sessions.shared("tree.static", { version }));
+		treeCache.set(version, (found = { body: JSON.stringify(tree), icons: pack?.data }));
+	}
+	return found;
+}
 app.get<{ Params: { version: string } }>("/api/tree/:version", async (request, reply) => {
 	const version = request.params.version;
 	if (!/^\d+_\d+(_\w+)?$/.test(version)) return reply.code(400).send({ error: { message: "bad version", code: "bad_tree_version" } });
 	try {
-		let body = treeCache.get(version);
-		if (!body) {
-			body = JSON.stringify(await sessions.shared("tree.static", { version }));
-			treeCache.set(version, body);
-		}
+		const { body } = await treeOf(version);
 		// The tree of a game version never changes within one engine version.
 		reply.header("cache-control", "public, max-age=3600").type("application/json");
 		return body;
+	} catch (error) {
+		return sendError(reply, error);
+	}
+});
+
+// The address carries a checksum, so it may be kept for good.
+app.get<{ Params: { version: string } }>("/api/tree/:version/icons", async (request, reply) => {
+	const version = request.params.version;
+	if (!/^\d+_\d+(_\w+)?$/.test(version)) return reply.code(400).send({ error: { message: "bad version", code: "bad_tree_version" } });
+	try {
+		const { icons } = await treeOf(version);
+		if (!icons) return reply.code(404).send({ error: { message: "This tree has no textures.", code: "no_icons" } });
+		return reply.header("cache-control", "public, max-age=604800, immutable").type("application/octet-stream").send(icons);
 	} catch (error) {
 		return sendError(reply, error);
 	}

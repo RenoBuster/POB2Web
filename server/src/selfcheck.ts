@@ -4,6 +4,7 @@
 // Exit code 0 means every check passed. The update task only switches versions on 0.
 import { LIMIT as SEARCH_LIMIT, highlights as lightsUp, makeHighlights, type HighlightFacts } from "./highlight/make.js";
 import { steady } from "./steady.js";
+import { withIcons } from "./icons.js";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { mkdtempSync } from "node:fs";
@@ -198,6 +199,12 @@ async function checkNewBuild(): Promise<void> {
 		const tree = await sessions.shared<any>("tree.static", { version: info.latestTreeVersion });
 		check(tree.nodes.length > 1000 && tree.connectors.length > 1000, "the passive tree has nodes and connections");
 		check(tree.nodes.every((node: any) => num(node.x) && num(node.y)), "every passive has a position");
+		// Without them the page still works, so nobody would notice: every passive has a picture (server/src/icons.ts).
+		const drawn = await withIcons(info.latestTreeVersion, tree);
+		const pictures = drawn.tree.icons ?? tree.sprites?.["skills.webp"] ?? {};
+		const bare = tree.nodes.filter((node: any) => node.icon && !["OnlyImage", "ClassStart", "AscendClassStart"].includes(node.type) && !pictures[node.icon]);
+		const fits = !drawn.pack || Object.values(drawn.pack.icons).every((icon) => icon.offset + Math.ceil(icon.w / 4) * Math.ceil(icon.h / 4) * (icon.format === 7 ? 16 : 8) <= drawn.pack!.data.length);
+		check(Object.keys(pictures).length > 300 && fits && bare.length < tree.nodes.length * 0.01, `${Object.keys(pictures).length} pictures for the passives${bare.length ? `, missing for ${bare.length}: ${[...new Set(bare.map((node: any) => node.icon.split("/").pop()))].slice(0, 4).join(", ")}` : ""}`);
 		const sorceress = info.classes.find((entry: any) => entry.name === "Sorceress") ?? info.classes[0];
 		const created = await sessions.create({ kind: "new", classId: sorceress.id, ascendClassId: sorceress.ascendancies[0]?.id, name: "selfcheck" });
 		const id = created.id;
@@ -242,7 +249,8 @@ async function checkNewBuild(): Promise<void> {
 		check((await sessions.exportXml(id)).xml === before, "calculating the army leaves the build untouched");
 		for (const unit of army.units) {
 			const own = single.find((entry: any) => entry.group === unit.group)?.minionDPS ?? 0;
-			check(own > 0 && Math.abs(own - unit.dpsEach) < 0.01, `one ${unit.name} is rated exactly as by the calculator`);
+			// Without what the Storm Mage's Shock adds to all of them.
+			check(own > 0 && Math.abs(own - unit.dpsEach / (army.shock?.factor ?? 1)) < 0.01, `one ${unit.name} is rated exactly as by the calculator`);
 		}
 		check(Math.abs(army.parts.reduce((sum: number, part: any) => sum + part.dps, 0) - army.dps) < 0.01, "the parts of the army add up");
 		check(shown.ArmyDPS === undefined || Math.abs(shown.ArmyDPS - army.dps) < 0.01, "the character sheet shows the same army");
@@ -274,6 +282,45 @@ async function checkNewBuild(): Promise<void> {
 		const thorough = await call("army.plan");
 		check(quick <= thorough.dps * 1.001, "the army adjusted to the Spirit is not better than the best one planned");
 		check((await sessions.exportXml(id)).xml === beforePlan, "planning the army leaves the build untouched");
+		await sessions.remove(id);
+	});
+
+	// Rewards of quests are passives of their own since 0.27.0 (engine/quests.lua, engine/api/quests.lua).
+	await attempt("quest rewards", async () => {
+		const { id } = await sessions.create({ kind: "new", classId: 1, level: 90, name: "selfcheck quests" });
+		const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(id, method, params)).result;
+		const list = async () => (await call("tree.quests.get")).rewards as any[];
+		const all = await list();
+		check(all.length >= 19 && all.every((entry) => entry.from && (entry.stats?.length || entry.options?.length > 1)), `${all.length} quest rewards are on the tree, each with where it comes from`);
+		const fresh = await call("build.summary");
+		check(fresh.output.Spirit === 100 && fresh.quests.missing.length === 0 && fresh.quests.open.length === 7 && fresh.points.passives.used === 0, "a new character has those without a choice, and they cost no point");
+		const lesson = all.find((entry) => entry.name === "Karui Lesson");
+		const chosen = async () => (await list()).find((entry) => entry.id === lesson.id)?.option;
+		await call("tree.alloc", { nodeId: lesson.id, option: 2 });
+		const second = await chosen();
+		await call("tree.alloc", { nodeId: lesson.id, option: 1 });
+		check(second === 2 && (await chosen()) === 1, "a reward with a choice gives what was chosen, and the choice can change");
+		await call("tree.reset");
+		check((await call("build.summary")).output.Spirit === 100 && (await chosen()) === 1, "refunding all passives does not take quest rewards away");
+		const spirit = all.find((entry) => entry.stats?.[0] === "+40 to Spirit");
+		await call("tree.dealloc", { nodeId: spirit.id });
+		check((await call("build.summary")).quests.missing.length === 1, "a missing reward is named");
+		await sessions.batch(id, (inner) => runActions(inner, [{ type: "take_quest_rewards", choices: [{ node_id: lesson.id, option: 2 }] }], []));
+		check((await call("build.summary")).quests.missing.length === 0 && (await chosen()) === 2, "and the assistant can take it");
+		const ranked = await call("tree.rank", { stats: ["Life"], types: ["Normal"], maxPoints: 1 });
+		check(!ranked.ranked.some((entry: any) => all.some((reward) => reward.id === entry.id)), "they do not turn up among passives that cost a point");
+		// Saved before 0.27.0: the rewards were options of the Config tab.
+		const xml = (await sessions.exportXml(id)).xml;
+		const bare = xml.replace(/(<Spec [^>]*nodes=")([^"]*)"/, (_, start, nodes) => `${start}${nodes.split(",").filter((node: string) => !all.some((reward) => String(reward.id) === node)).join(",")}"`).replace(/<VariantOverride [^>]*>/g, "");
+		const inputs = '<Input name="questAct 2Valley of the TitansMedallion" string="30% increased Charm Effect Duration&#10;&#9;+1 Charm Slot"/><Input name="questAct 1ClearfellBeira" boolean="false"/>';
+		const older = await sessions.create({ kind: "xml", xml: bare.replace(/<ConfigSet[^>]*>/, (tag: string) => tag + inputs), name: "selfcheck older quests" });
+		const moved = (await sessions.call<any>(older.id, "tree.quests.get", {})).result.rewards as any[];
+		const of = (name: string) => moved.find((entry) => all.find((reward) => reward.id === entry.id)?.name === name);
+		check(of("Gembloom Skull")?.taken && !of("Head of the Winter Wolf")?.taken && of("Clan Relics")?.option === 2, "a build from before 0.27.0 keeps what it said about its quests");
+		await sessions.remove(older.id);
+		const unknown = await sessions.create({ kind: "xml", xml: bare, name: "selfcheck no quests" });
+		check((await sessions.call<any>(unknown.id, "build.summary", {})).result.quests.missing.length === 9, "a build that says nothing about them is left as it is, and the page offers to take them");
+		await sessions.remove(unknown.id);
 		await sessions.remove(id);
 	});
 
@@ -367,13 +414,16 @@ async function checkNewBuild(): Promise<void> {
 		check(!early.rules.some((text) => /gem level|passives need character level (2[3-9]|[3-9])/.test(text)), "and no gem or passive that comes later");
 		const file = JSON.parse(guide.file);
 		const tree = await call("tree.state");
-		check(file.passives.length === tree.allocated.length || file.passives.length === tree.allocated.length - 2, `${file.passives.length} passives of ${tree.allocated.length} are in the guide`);
+		// Quest rewards are no step: the character has them anyway. They are not sent to the game either.
+		const rewards = new Set((await call("tree.quests.get")).rewards.filter((entry: any) => entry.taken).map((entry: any) => entry.id));
+		const own = tree.allocated.filter((entry: any) => !rewards.has(entry.id)).length;
+		check(rewards.size > 0 && (file.passives.length === own || file.passives.length === own - 2), `${file.passives.length} passives of ${own} are in the guide`);
 		const ids = file.passives.map((entry: any) => entry.id);
 		check(new Set(ids).size === ids.length, "every passive is in it once");
 		check(ids.every((name: string) => /^[A-Za-z_]+\w*$/.test(name)) && file.passives.filter((entry: any) => /\d/.test(entry.id)).length > ids.length * 0.9, "the passives carry the ids of the game, not their names");
 		check(file.ascendancy === "Witch1", "the ascendancy carries the id of the game");
 		// Switching an attribute passive there and back (it once only took effect after reloading).
-		const choice = tree.allocated.find((entry: any) => entry.attr);
+		const choice = tree.allocated.find((entry: any) => entry.attr && entry.attr !== "Dexterity");
 		const attributes = async () => { const { Str, Dex, Int } = (await call("build.summary")).output; return [Str, Dex, Int].join("/"); };
 		const was = await attributes();
 		await call("tree.setAttribute", { nodeId: choice.id, attribute: "dex" });
@@ -532,7 +582,7 @@ async function checkNewBuild(): Promise<void> {
 		// Every line we put into other words has to exist, and the engine has to know our words. If it learned
 		// the original wording in the meantime, ours is not needed any more.
 		const bare = await sessions.create({ kind: "new", classId: 1, level: 90, name: "selfcheck uniques" });
-		for (const [name, part] of [["Rathpith Globe", "increased Spell Damage per"], ["Blackheart", "Intimidate"], ["Kaom's Heart", "Intimidate"], ["Wulfsbane", "Intimidate"], ["Veilpiercer", "against targets in your Presence"], ["Twisted Empyrean", "Fire Damage with Mace"], ["The Dark Defiler", "per Undead Minion"], ["The Sunken Vessel", "is Unlucky"], ["The Burrower", "is Unlucky"], ["The Wicked Quill", "inflict Withered"], ["Blackflame", "Fire Hit Damage"], ["Effigy of Cruelty", "Critical Weakness"], ["Silverthorne", "Critical Weakness"], ["Amor Mandragora", "Druidic Prowess"], ["Duality", "Finality"], ["The Unleashed", "Unbound Potential"], ["The Black Insignia", "Gain Tailwind"], ["Dustbloom", "Gain 1 Fragile Regrowth"], ["Eyes of the Runefather", "Runefather's Boast"], ["Redemption", "Explosive Fervour"], ["Brutus' Lead Sprinkler", "Sunder"], ["Blessed Bonds", "Cold Exposure"], ["The Pandemonius", "Blind Chilled"], ["Defiance of Destiny", "Missing Life"], ["The Hammer of Faith", "Shrine buff"], ["The Flesh Poppet", "Copy a random"]] as const) {
+		for (const [name, part] of [["Rathpith Globe", "increased Spell Damage per"], ["Blackheart", "Intimidate"], ["Kaom's Heart", "Intimidate"], ["Wulfsbane", "Intimidate"], ["Twisted Empyrean", "Fire Damage with Mace"], ["The Dark Defiler", "per Undead Minion"], ["The Sunken Vessel", "is Unlucky"], ["The Burrower", "is Unlucky"], ["The Wicked Quill", "inflict Withered"], ["Blackflame", "Fire Hit Damage"], ["Effigy of Cruelty", "Critical Weakness"], ["Silverthorne", "Critical Weakness"], ["Amor Mandragora", "Druidic Prowess"], ["Duality", "Finality"], ["The Unleashed", "Unbound Potential"], ["The Black Insignia", "Gain Tailwind"], ["Dustbloom", "Gain 1 Fragile Regrowth"], ["Eyes of the Runefather", "Runefather's Boast"], ["Redemption", "Explosive Fervour"], ["Brutus' Lead Sprinkler", "Sunder"], ["Blessed Bonds", "Cold Exposure"], ["The Pandemonius", "Blind Chilled"], ["Defiance of Destiny", "Missing Life"], ["The Hammer of Faith", "Shrine buff"], ["The Flesh Poppet", "Copy a random"]] as const) {
 			const text = await caster.text(name);
 			const state = text && line((await sessions.call<any>(bare.id, "items.effects", { text })).result, part)?.state;
 			if (state === "counted") notes.push(`the original now reads "${part}" (${name}): our translation in engine/unique_effects.lua can go`);
@@ -566,7 +616,7 @@ async function checkNewBuild(): Promise<void> {
 		const regeneration = await bow.text("Igniferis");
 		check(regeneration?.includes("for every 0.5 Life Recovery") && !regeneration.includes("for every 0.2 Life"), "a unique that a patch changed has its current text");
 		const prism = await bow.text("Prism Guardian");
-		check(prism?.includes("Intricate Crest Shield") && prism.includes("{variant:2}+1 to Maximum Spirit per 25 Maximum Life"), "a unique on another base keeps its older versions");
+		check(prism?.includes("Intricate Crest Shield") && /\{(variant|version):2\}\+1 to Maximum Spirit per 25 Maximum Life/.test(prism), "a unique on another base keeps its older versions");
 		const errant = await bow.effects("The Knight-errant");
 		check(errant.lines.filter((entry: any) => entry.why?.includes("alternates")).length === 2 && big(line(errant, "100% increased Evasion")?.changes, "Evasion") > 500, "two lines that take turns count half of the time each, and for the whole character");
 		// What an item makes possible: Spirit that is in use, and requirements that another attribute meets.
@@ -597,6 +647,15 @@ async function checkNewBuild(): Promise<void> {
 			await inner("skills.addGem", { group: magus, name: "Flame Wall" });
 			const told = await inner<any>("army.get", {});
 			check(without === 0 && (await spirits()) > 1 && told.assumptions.some((text: string) => text.includes("from your Demon Magus") && text.includes("is not known")), "a Demon Magus with a fire spell calls Raging Spirits, and the guess in it is said");
+		});
+		// A minion that Shocks helps all the others, unless the Config tab says the enemy is Shocked anyway.
+		await sessions.trial(army.id, async (inner) => {
+			const told = await inner<any>("army.get", {});
+			const never = told.variants.find((entry: any) => entry.label === "The target is never Shocked")?.dps;
+			check(never > 0 && told.dps > never * 1.05 && told.assumptions.some((text: string) => text.startsWith("Skeletal Storm Mage Shocks the target")), `a Storm Mage raises the damage of the whole army (${Math.round((told.dps / never - 1) * 100)}%), and that is said`);
+			await inner("config.set", { var: "conditionEnemyShocked", value: true });
+			const always = await inner<any>("army.get", {});
+			check(!always.variants.some((entry: any) => entry.label === "The target is never Shocked") && always.dps > told.dps, "a Shock from the Config tab does not count twice");
 		});
 		const dawn = await army.text("Enfolding Dawn");
 		const sylvan = await army.text("Sylvan's Effigy");

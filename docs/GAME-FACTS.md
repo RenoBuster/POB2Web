@@ -105,7 +105,7 @@ Out on 16 December 2026 in the evening (US), with three hotfixes since. [Patch n
 
 | Change | Here |
 |---|---|
-| Igniferis gives 4 Life per 0.5 regenerated Life per second instead of 0.2 | Done, `scripts/unique-data.py` |
+| Igniferis gives 4 Life per 0.5 regenerated Life per second instead of 0.2 | Done, and in the original since 0.27.0 |
 | Atsak's Sight Poisons with Ambushing Hits instead of Critical Hits | Done, same place |
 | Thunderstep drops now | Done, with its current lines |
 | Fire spells of a Demon Magus bring Raging Spirits | Done, `engine/api/army.lua`. How often he casts is a guess (half of the time) |
@@ -116,7 +116,11 @@ Out on 16 December 2026 in the evening (US), with three hotfixes since. [Patch n
 | Volcano channels faster, Blazing Glare grows with its level | The same |
 | Living Bomb, Untether and Ruzhan's Brand can be supported by Spell Cascade | Waits for the original |
 
-The development branch of Path of Building has fixes since 0.26.0 as well, among them one for Enfeeble, which does nothing in 0.26.0 (#2853). The Vaal Guard Battery uses it, so its numbers will be a little better with the next release.
+Version 0.27.0 of 20 December 2026 fixed Enfeeble, which did nothing in 0.26.0 (#2853).
+
+## Quest rewards
+
+16 rewards of campaign quests give 100 Spirit, 20 and 5% more Life, 5% more Mana and 10% to each elemental Resistance without a choice, and seven with one. The levels of the areas are from the data of Path of Building 0.26.0. Three more (Uhtred's, Vorana's and Medved's Boon) are in the data since 0.27.0; their internal names speak of Logbook quests, and from which level on they can be had is not known.
 
 ## What players did
 

@@ -76,6 +76,8 @@ export interface Summary {
 		rows: { key: string; name: string; have: number; need: number; needFor?: string; gear: number; passives: number; free: number; short: number; missing?: number }[];
 		switches: { from: string; to: string; count: number }[];
 	};
+	/** Quest rewards up to the character's level that the tree does not have: without a choice, and with one. */
+	quests?: { taken: number; missing: string[]; open: string[] };
 	mainSocketGroup: number;
 	mainSkillName?: string;
 	stats: StatRow[];
@@ -105,6 +107,10 @@ export interface TreeNode {
 	socket?: boolean;
 	classStart?: string[];
 	options?: { name: string; icon: string; stats: string[] }[];
+	/** The reward of a quest: costs no point and hangs on nothing. */
+	quest?: boolean;
+	from?: string;
+	level?: number;
 	reminder?: string[];
 	size?: number;
 	unknown?: boolean;
@@ -126,6 +132,9 @@ export interface TreeStatic {
 	connectors: TreeConnector[];
 	classes: ClassInfo[];
 	sprites: Record<string, Record<string, { x: number; y: number; w: number; h: number }>>;
+	/** Pictures as textures, see tree/textures.ts. Trees of older versions of the original have `sprites` instead. */
+	icons?: Record<string, { format: 1 | 7; w: number; h: number; offset: number; part?: [number, number, number, number] }>;
+	iconFile?: string;
 }
 
 export interface TreeState {
@@ -135,7 +144,7 @@ export interface TreeState {
 	ascendKey?: string;
 	/** Passives that are a different one for this class than the general tree says. */
 	own?: { id: number; name: string; stats: string[] }[];
-	allocated: { id: number; set?: number; attr?: string }[];
+	allocated: { id: number; set?: number; attr?: string; option?: number }[];
 	jewels: { nodeId: number; itemId: number; name?: string }[];
 	allocMode: number;
 	attributeIndex: number;

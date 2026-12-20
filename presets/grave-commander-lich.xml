@@ -61,7 +61,7 @@
 		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
 		<PlayerStat stat="LifeLeechDuration" value="1"/>
 		<PlayerStat stat="Mana" value="828"/>
-		<PlayerStat stat="Spec:ManaInc" value="-4"/>
+		<PlayerStat stat="Spec:ManaInc" value="1"/>
 		<PlayerStat stat="ManaUnreserved" value="828"/>
 		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
 		<PlayerStat stat="ManaRegenRecovery" value="187.6"/>
@@ -220,8 +220,11 @@
 			<Placeholder name="enemySpeed" number="700"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -509,6 +512,9 @@ Implicits: 2
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -657,9 +663,9 @@ Know before you play
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="3" ascendancyInternalId="Witch3" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,229,517,1433,1823,2877,3215,3823,4140,4345,4725,4739,4925,5314,5695,6715,7104,7424,8569,8616,8737,8983,9642,11672,11679,14258,14543,14598,14686,14725,15809,15885,17501,18407,18845,19006,19318,19779,20772,21336,22314,22419,22783,22821,23382,23710,25927,26085,26926,27491,28092,28431,29009,29148,30720,31175,31950,32545,32847,33141,33240,33570,33612,34233,34493,34840,35560,36696,36994,37594,37974,39037,39461,39886,40200,41372,41511,42999,43842,43979,44344,44495,45885,46365,46554,46819,47177,47555,48030,48552,48565,49220,49512,49593,50104,50720,50816,50837,51142,51184,53795,54036,54447,54453,54733,56935,57710,58329,59093,59362,61027,61042,61196,61842,62210,62230,62436,62677,62984,63074,63891,65328" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="3" ascendancyInternalId="Witch3" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,229,517,1433,1823,2877,3215,3823,4140,4345,4725,4739,4925,5314,5695,6715,7104,7424,8569,8616,8737,8983,9642,9654,11672,11679,14258,14354,14543,14598,14686,14725,15809,15885,17386,17501,18407,18845,19006,19318,19779,20772,21336,22314,22419,22783,22821,23382,23710,25927,26085,26926,27491,28092,28431,29009,29148,30720,31175,31950,32545,32847,33141,33240,33570,33612,34233,34493,34570,34840,35560,36696,36994,37594,37974,39037,39461,39886,40200,41372,41511,42999,43842,43979,44344,44495,45885,46213,46365,46554,46819,47177,47555,48030,48343,48552,48565,49123,49220,49308,49512,49593,50104,50720,50816,50837,51142,51184,53795,54036,54447,54453,54733,55625,56935,57710,58329,59093,59362,61027,61042,61196,61842,62210,62230,62436,62677,62984,63074,63891,65328" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgEDeQBfAHQA5QIFBZkHHws9DI8O7xAsEPkSdRKDEz0UwhY_GjsbwB0AIXkhqCIhIxclqi2YLZ83sjjPOQY5XjmFPcE-DURdR-dJnUo-S3ZNQ1EkU1hXKleTWP9ZJVtWZUdl5Wkua2NtvG8PcVFx3HgAecd8zn8hgE-BdYHYgyKDTIW5hr2IGIroj1iQgpLalFaYfZolm86dCKGcoien96tCq8utOK3Psz21HbXatuO4SbnDu569qL21wETBaMG5w7jGIMaAxpXHxsfw0iPTFNS11c3eZ-Fu49nm1efi7mPucu8M8ZLzAvMW8-T01fYI9mL5k_8wAAA=
+				https://www.pathofexile.com/passive-skill-tree/AAAABgEDggBfAHQA5QIFBZkHHws9DI8O7xAsEPkSdRKDEz0UwhY_GjsbwB0AIXkhqCIhIxclqiW2LZgtnzeyOBI4zzkGOV45hT3BPg1D6kRdR-dJnUo-S3ZNQ1EkU1hXKleTWP9ZJVtWZUdl5Wkua2NtvG8PcVFx3HgAecd8zn8hgE-BdYHYgyKDTIW5hr2HCogYiuiPWJCCktqUVph9miWbzp0IoZyiJ6f3q0Kry604rc-zPbSFtR212rbjuEm5w7uevNe9qL21v-PARMCcwWjBucO4xiDGgMaVx8bH8NIj0xTUtdXN2UneZ-Fu49nm1efi7mPucu8M8ZLzAvMW8-T01fYI9mL5k_8wAAA=
 			</URL>
 			<Sockets/>
 			<Overrides>

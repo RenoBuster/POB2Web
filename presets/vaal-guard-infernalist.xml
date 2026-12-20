@@ -34,45 +34,45 @@
 		<PlayerStat stat="WardPerSecondCost" value="0"/>
 		<PlayerStat stat="RageCost" value="0"/>
 		<PlayerStat stat="SoulCost" value="0"/>
-		<PlayerStat stat="Str" value="47"/>
+		<PlayerStat stat="Str" value="52"/>
 		<PlayerStat stat="ReqStr" value="45"/>
-		<PlayerStat stat="Dex" value="7"/>
-		<PlayerStat stat="ReqDex" value="5"/>
+		<PlayerStat stat="Dex" value="17"/>
+		<PlayerStat stat="ReqDex" value="15"/>
 		<PlayerStat stat="Int" value="167"/>
 		<PlayerStat stat="ReqInt" value="157"/>
 		<PlayerStat stat="Devotion" value="0"/>
 		<PlayerStat stat="Tribute" value="0"/>
-		<PlayerStat stat="TotalEHP" value="18422.873629671"/>
-		<PlayerStat stat="PhysicalMaximumHitTaken" value="9833"/>
-		<PlayerStat stat="LightningMaximumHitTaken" value="31269"/>
-		<PlayerStat stat="FireMaximumHitTaken" value="31269"/>
-		<PlayerStat stat="ColdMaximumHitTaken" value="31269"/>
-		<PlayerStat stat="ChaosMaximumHitTaken" value="10852"/>
+		<PlayerStat stat="TotalEHP" value="22828.386398712"/>
+		<PlayerStat stat="PhysicalMaximumHitTaken" value="12147"/>
+		<PlayerStat stat="LightningMaximumHitTaken" value="38615"/>
+		<PlayerStat stat="FireMaximumHitTaken" value="38613"/>
+		<PlayerStat stat="ColdMaximumHitTaken" value="38615"/>
+		<PlayerStat stat="ChaosMaximumHitTaken" value="13332"/>
 		<PlayerStat stat="Nightguard" value="0"/>
 		<PlayerStat stat="ReservedNightguard" value="0"/>
 		<PlayerStat stat="Spirit" value="412"/>
-		<PlayerStat stat="SpiritUnreserved" value="0"/>
-		<PlayerStat stat="SpiritUnreservedPercent" value="0"/>
-		<PlayerStat stat="Life" value="1687"/>
+		<PlayerStat stat="SpiritUnreserved" value="11"/>
+		<PlayerStat stat="SpiritUnreservedPercent" value="2.6699029126214"/>
+		<PlayerStat stat="Life" value="1698"/>
 		<PlayerStat stat="Spec:LifeInc" value="11"/>
-		<PlayerStat stat="LifeUnreserved" value="1130"/>
-		<PlayerStat stat="LifeRecoverable" value="1130"/>
-		<PlayerStat stat="LifeUnreservedPercent" value="66.982809721399"/>
+		<PlayerStat stat="LifeUnreserved" value="1137"/>
+		<PlayerStat stat="LifeRecoverable" value="1137"/>
+		<PlayerStat stat="LifeUnreservedPercent" value="66.961130742049"/>
 		<PlayerStat stat="LifeRegenRecovery" value="0"/>
 		<PlayerStat stat="LifeLeechGainRate" value="0"/>
 		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
 		<PlayerStat stat="LifeLeechDuration" value="1"/>
 		<PlayerStat stat="Mana" value="688"/>
-		<PlayerStat stat="Spec:ManaInc" value="-10"/>
+		<PlayerStat stat="Spec:ManaInc" value="-5"/>
 		<PlayerStat stat="ManaUnreserved" value="688"/>
 		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
-		<PlayerStat stat="ManaRegenRecovery" value="41"/>
+		<PlayerStat stat="ManaRegenRecovery" value="47.9"/>
 		<PlayerStat stat="ManaLeechGainRate" value="0"/>
 		<PlayerStat stat="ManaLeechAmountTotal" value="0"/>
 		<PlayerStat stat="ManaLeechDuration" value="1"/>
-		<PlayerStat stat="EnergyShield" value="7527"/>
-		<PlayerStat stat="EnergyShieldRecoveryCap" value="7527"/>
-		<PlayerStat stat="Spec:EnergyShieldInc" value="376"/>
+		<PlayerStat stat="EnergyShield" value="7954"/>
+		<PlayerStat stat="EnergyShieldRecoveryCap" value="7954"/>
+		<PlayerStat stat="Spec:EnergyShieldInc" value="406"/>
 		<PlayerStat stat="EnergyShieldRegenRecovery" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechGainRate" value="0"/>
 		<PlayerStat stat="EnergyShieldLeechAmountTotal" value="0"/>
@@ -81,8 +81,8 @@
 		<PlayerStat stat="WardRegenRecovery" value="0"/>
 		<PlayerStat stat="Rage" value="0"/>
 		<PlayerStat stat="RageRegenRecovery" value="0"/>
-		<PlayerStat stat="Evasion" value="7"/>
-		<PlayerStat stat="Spec:EvasionInc" value="0"/>
+		<PlayerStat stat="Evasion" value="9"/>
+		<PlayerStat stat="Spec:EvasionInc" value="30"/>
 		<PlayerStat stat="EvadeChance" value="0"/>
 		<PlayerStat stat="MeleeEvadeChance" value="0"/>
 		<PlayerStat stat="ProjectileEvadeChance" value="0"/>
@@ -90,9 +90,9 @@
 		<PlayerStat stat="SpellProjectileEvadeChance" value="0"/>
 		<PlayerStat stat="DeflectionRating" value="0"/>
 		<PlayerStat stat="DeflectChance" value="0"/>
-		<PlayerStat stat="Armour" value="160"/>
-		<PlayerStat stat="Spec:ArmourInc" value="0"/>
-		<PlayerStat stat="PhysicalDamageReduction" value="2"/>
+		<PlayerStat stat="Armour" value="208"/>
+		<PlayerStat stat="Spec:ArmourInc" value="30"/>
+		<PlayerStat stat="PhysicalDamageReduction" value="3"/>
 		<PlayerStat stat="EffectiveBlockChance" value="0"/>
 		<PlayerStat stat="EffectiveSpellBlockChance" value="0"/>
 		<PlayerStat stat="AttackDodgeChance" value="0"/>
@@ -117,18 +117,18 @@
 		<PlayerStat stat="EnduranceCharges" value="0"/>
 		<PlayerStat stat="EnduranceChargesMax" value="3"/>
 		<PlayerStat stat="ActiveMinionLimit" value="0"/>
-		<MinionStat stat="AverageDamage" value="6990.0950785963"/>
+		<MinionStat stat="AverageDamage" value="7439.6288080754"/>
 		<MinionStat stat="Speed" value="0.81333333333333"/>
 		<MinionStat stat="Speed" value="0.81333333333333"/>
-		<MinionStat stat="TotalDPS" value="5685.2773305917"/>
+		<MinionStat stat="TotalDPS" value="6050.8980972347"/>
 		<MinionStat stat="TotalDot" value="0"/>
-		<MinionStat stat="WithBleedDPS" value="5685.2773305917"/>
-		<MinionStat stat="WithIgniteDPS" value="5685.2773305917"/>
-		<MinionStat stat="WithPoisonDPS" value="5685.2773305917"/>
+		<MinionStat stat="WithBleedDPS" value="6050.8980972347"/>
+		<MinionStat stat="WithIgniteDPS" value="6050.8980972347"/>
+		<MinionStat stat="WithPoisonDPS" value="6050.8980972347"/>
 		<MinionStat stat="TotalDotDPS" value="0"/>
 		<MinionStat stat="CullingDPS" value="0"/>
 		<MinionStat stat="ReservationDPS" value="0"/>
-		<MinionStat stat="CombinedDPS" value="5685.2773305917"/>
+		<MinionStat stat="CombinedDPS" value="6050.8980972347"/>
 		<MinionStat stat="Life" value="8011"/>
 		<MinionStat stat="LifeRegenRecovery" value="0"/>
 		<MinionStat stat="LifeLeechGainRate" value="0"/>
@@ -140,7 +140,7 @@
 	</Build>
 	<Calcs>
 		<Input name="misc_buffMode" string="EFFECTIVE"/>
-		<Input name="skill_number" number="3"/>
+		<Input name="skill_number" number="1"/>
 		<Section collapsed="false" id="SkillSelect" subsection="ViewSkillDetails"/>
 		<Section collapsed="false" id="HitDamage" subsection="SkillHitDamage"/>
 		<Section collapsed="false" id="Warcries" subsection="EmpoweredStats"/>
@@ -223,8 +223,11 @@
 			<Placeholder name="enemySpeed" number="700"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -1427,6 +1430,9 @@ Each tier better on levels and damage is worth more than anything else you can b
 			<Slot itemId="10" itemPbURL="" name="Charm 1" note="Triggers when a Fire hit lands on you. With Altered Flesh (ascendancy) part of all other damage reaches you as Fire, so it then triggers on other hits as well. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="14" itemPbURL="" name="Charm 2" note="Ends a Freeze. Standing still is what kills you. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -1466,6 +1472,9 @@ Look for, in this order:
 			<Slot itemId="1" itemPbURL="" name="Charm 1" note="Triggers when a Cold hit lands on you. Look for two modifiers: &quot;Also grants Guard&quot;, which takes damage before you do, and &quot;Gains Charges per Second&quot;. Charges for kills do little here: your minions do the killing. Until you find a second charm slot, have the charm for the resistance you are short of."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -1505,6 +1514,9 @@ Look for, in this order:
 			<Slot itemId="2" itemPbURL="" name="Charm 1" note="Triggers when a Fire hit lands on you. With Altered Flesh (ascendancy) part of all other damage reaches you as Fire, so it then triggers on other hits as well. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="4" itemPbURL="" name="Charm 2" note="Triggers when a Cold hit lands on you. Look for two modifiers: &quot;Also grants Guard&quot;, which takes damage before you do, and &quot;Gains Charges per Second&quot;. Charges for kills do little here: your minions do the killing. Until you find a second charm slot, have the charm for the resistance you are short of."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -1544,6 +1556,9 @@ Look for, in this order:
 			<Slot itemId="8" itemPbURL="" name="Charm 1" note="Triggers when a Fire hit lands on you. With Altered Flesh (ascendancy) part of all other damage reaches you as Fire, so it then triggers on other hits as well. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="9" itemPbURL="" name="Charm 2" note="Ends a Freeze. Standing still is what kills you. Look for &quot;Also grants Guard&quot; and &quot;Gains Charges per Second&quot;."/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -1565,36 +1580,41 @@ Look for, in this order:
 	<Notes>
 		Vaal Guard Battery - Witch, Infernalist, from level 1 to the endgame (built by the assistant with the calculator, then checked against what other players do)
 
-Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0.
+Game data: all numbers come from Path of Building 0.27.0.
 
-How it plays: from level 43 on your army works alone. Eight Vaal Guards throw Explosive Grenades, three at a time, an Infernal Hound, Ravenous Swarm and the two Skeletal Warriors of the sceptre fight next to them, and a Demon Magus curses the enemies for you. The only thing you cast is Pain Offering, in long fights. Stay within 4 metres of the enemies for Ravenous Swarm, or have a ninth Vaal Guard instead and keep your distance.
+How it plays: from level 43 on your army works alone. Up to eight Vaal Guards throw Explosive Grenades, three at a time, an Infernal Hound, Ravenous Swarm and the two Skeletal Warriors of the sceptre fight next to them, and a Demon Magus curses the enemies for you. From level 80 on a Skeletal Storm Mage Shocks what lives longer, and everyone deals more damage to it. The only thing you cast is Pain Offering, in long fights. Stay within 4 metres of the enemies for Ravenous Swarm, or have one more Vaal Guard instead and keep your distance.
 
 The way
 - Level 1-5: Skeletal Snipers, Contagion, Unearth.
 - Level 6-10: Skeletal Arsonists, Contagion with Essence Drain. The slowest part; it ends at level 11.
 - Level 11-42: Raging Spirits, which you call with a level 1 Flame Wall, Ravenous Swarm, Skeletal Arsonists. Pain Offering from level 14. Contagion may stay until about level 20 to open fights against large groups.
 - From level 43: Vaal Guards. Raging Spirits, Flame Wall and the Skeletal Arsonists go. A Skeletal Cleric from level 52, as soon as 17 Spirit are left.
+- From level 80: one Skeletal Storm Mage with Shock and Overamplification, for 34 Spirit. Below seven Vaal Guards another Vaal Guard is worth more.
 - Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, then Altered Flesh and Beidat&apos;s Will.
 Share, &quot;Follow it in the game&quot; turns all this into a file for the build planner inside Path of Exile 2, with a note at every gem, item slot and important passive.
 
 Where to get the spectre: bind a Vaal Guard that throws grenades. According to the game data it lives in the Library of Kamasa and in Utzaal (both Act 3) and in maps. Several monsters are called Vaal Guard; this is the one with Explosive Grenade and Oil Grenade.
 
 Numbers at level 90
-- Army DPS 549,538: 439,857 from 8 Vaal Guards, 93,081 from Ravenous Swarm, 15,290 from the Infernal Hound.
+- Army DPS 607,441 against a boss: 472,899 from 7 Vaal Guards, 107,838 from Ravenous Swarm, 17,714 from the Infernal Hound.
+- The Storm Mage Shocks a boss 53% of the time, which is in that number. Against enemies that die before he does it is 524,315. With an eighth Vaal Guard instead of him: 549,538.
 - What your minions survive: an elemental hit of 36,249 (Vaal Guard), 38,271 (Infernal Hound), 32,792 (Ravenous Swarm).
-- Effective hit pool 18,423 against the strongest bosses, 29,018 against normal monsters that your Demon Magus has cursed. Energy Shield 7,527, Life 1,687. Elemental resistances 75%, chaos 54%.
-- All 412 Spirit are in use. Each Vaal Guard costs 45, the Skeletal Cleric 17.
-- On the way, with the gear of each stage: 44 at level 8, 356 at level 11, 1,187 at level 20, 3,211 at level 30, 8,998 at level 42, 15,253 at level 43, 27,204 at level 50, 165,748 at level 65, 382,830 at level 80. That is the life of 5 to 7 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
+- Effective hit pool 22,828 against the strongest bosses, 31,174 against normal monsters that your Demon Magus has cursed. Energy Shield 7,954, Life 1,698. Elemental resistances 75%, chaos 54%.
+- 401 of 412 Spirit are in use. Each Vaal Guard costs 45, the Storm Mage 34, the Skeletal Cleric 17.
+- On the way, with the gear of each stage: 44 at level 8, 356 at level 11, 1,187 at level 20, 3,126 at level 30, 8,998 at level 42, 15,253 at level 43, 27,204 at level 50, 165,748 at level 65, 419,386 at level 80. That is the life of 5 to 6 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
 
 How you stay alive
-- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage. Without it the effective hit pool against them is 20,214 instead of 29,018. The calculator does not count it against unique bosses. With Vulnerability instead you deal 575,204.
+- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage, unique bosses less of that. Without it the effective hit pool is 21,622 instead of 31,174 against normal monsters and 19,185 instead of 22,828 against bosses. With Vulnerability instead you deal 635,240.
 - Charms with Guard: Ruby and Thawing in the endgame. They are not in the numbers.
-- If you still die a lot: one Vaal Guard less (494,556) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
+- If you still die a lot: one Vaal Guard less (539,885) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
+
+Quest rewards with a choice, as they are set here
+- Clan Relics (Act 2): more Charm charges. Venom Draught (Act 3): Mana Regeneration, for Pain Offering and the Demon Magus. Karui Lesson (Act 4): Energy Shield. The three Tattoos (Act 4): one of each attribute, or a resistance if you are short of it.
 
 Strength, Dexterity, Intelligence
-- The tree gives exactly what gems and gear of this plan need: 47 Strength, 7 Dexterity, 167 Intelligence. Attributes on your own items change that. In the game, every small attribute passive says how much you need at that point and what to choose instead.
+- The tree gives exactly what gems and gear of this plan need: 52 Strength, 17 Dexterity, 167 Intelligence. Attributes on your own items change that. In the game, every small attribute passive says how much you need at that point and what to choose instead.
 
-Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no gem quality, no lineage supports. The sets for lower levels hold what you can find there. Two magic Sapphires sit in the jewel sockets; without them and the two sockets it is 515,367.
+Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no gem quality, no lineage supports. The sets for lower levels hold what you can find there. Two magic Sapphires sit in the jewel sockets; without them and the two sockets it is 565,201.
 
 Notable passives: Insightfulness, Illuminated Crown, Pure Energy, Melding, Power of the Dead, Dampening Shield, Growing Swarm, Silent Guardian, Heavy Buffer, Entropic Incarnation, Grip of Evil, Lord of Horrors, Dead can Dance, Holy Protector, Bringer of Order, Armed Force, Raw Destruction, Relentless Fallen, Crystalline Flesh, Patient Barrier, Living Death.
 Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, Altered Flesh, Beidat&apos;s Will.
@@ -1611,22 +1631,22 @@ Do others play this? (poe.ninja, league Conquerors of Wraeclast, 13 and 14 Decem
 
 Know before you play
 - Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes. It has nobody hitting back.
-- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 260,438.
-- If you keep your distance, Ravenous Swarm does nothing: 456,457. With a ninth Vaal Guard instead of it and the Cleric: 481,475.
-- Without Pain Offering: 440,929. Without the Skeletal Cleric: 522,903.
+- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 296,639.
+- If you keep your distance, Ravenous Swarm does nothing: 499,603. With an eighth Vaal Guard instead of it and the Cleric: 532,841.
+- Without Pain Offering: 465,720. Without the Skeletal Cleric: 576,731.
 - Danse Macabre makes Pain Offering stronger but needs two Skeletons. With only one alive Pain Offering does nothing.
-- Mana: Pain Offering costs about 85, you regenerate 41 per second. How often the Demon Magus casts is not in the data; if your mana runs dry, take the curse out of him.
+- Mana: Pain Offering costs about 85, you regenerate 48 per second. How often the Demon Magus casts is not in the data; if your mana runs dry, take the curse out of him.
 
 Gear and upgrades (measured with an earlier version of the passives, with Vulnerability and without the Cleric; the shares stay about the same)
 - All modifiers at T5: 75% of the damage, half the effective hit pool, resistances 44%. At T2: 131% and 116%. At T1: 232% and 134%.
 - 20% quality on Spectre: 16% more. Bones of Ullr (boots) with ten Vaal Guards: 20% more, but two resistances drop to 47%. Enfolding Dawn (body armour) with nine: 10% more, but a quarter less effective hit pool.
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
-	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
-		<SkillSet id="1" title="Level 43+">
+	<Skills activeSkillSet="5" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+		<SkillSet id="1" title="Level 43-79">
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="8" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" level="20" nameSpec="Spectre: Vaal Guard" note="Go and get them as soon as you reach the Library of Kamasa or Utzaal (Act 3, area level 43). Several monsters are called Vaal Guard; take the one that throws grenades.
-They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of them at first, 6 from about level 65, 8 with Beidat&apos;s Will.
+They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Have 5 of them at first, 6 from about level 65.
 If you die a lot: one Vaal Guard less, and Convalescence for its Spirit. Press it when your Energy Shield is low and it recharges at once, also while you are being hit. Tick your other Spirit skills only for the weapon set with the sceptre, or it will not switch on." quality="0" skillId="SummonSpectrePlayer" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SummonSpectre"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
@@ -1657,7 +1677,7 @@ If you die a lot: one Vaal Guard less, and Convalescence for its Spirit. Press i
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemEnfeeble" level="20" nameSpec="Enfeeble" note="Do not cast it yourself: socket it with your Demon Magus (passive Vassal of K&apos;Tash). He curses the enemies, and you pay half the mana. Cursed enemies deal about a quarter less damage, to you and to your minions. Against unique bosses the calculator does not count it, so do not rely on it there. When nothing threatens you any more, socket Vulnerability instead for 5% more damage." quality="0" skillId="EnfeeblePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Enfeeble"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemEnfeeble" level="20" nameSpec="Enfeeble" note="Do not cast it yourself: socket it with your Demon Magus (passive Vassal of K&apos;Tash). He curses the enemies, and you pay half the mana. Cursed enemies deal about a quarter less damage, to you and to your minions. Against unique bosses the effect is weaker. When nothing threatens you any more, socket Vulnerability instead for 5% more damage." quality="0" skillId="EnfeeblePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Enfeeble"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
@@ -1824,18 +1844,145 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemContagion" level="8" nameSpec="Contagion" note="Optional. Until about level 20 one cast opens a fight against a large group well: it spreads when an enemy dies. Then go back to Flame Wall. Later your minions are faster without it, and you can take it out." quality="0" skillId="ContagionPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Contagion"/>
 			</Skill>
 		</SkillSet>
+		<SkillSet id="5" title="Level 80+">
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="7" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSummonSpectre" level="20" nameSpec="Spectre: Vaal Guard" note="Go and get them as soon as you reach the Library of Kamasa or Utzaal (Act 3, area level 43). Several monsters are called Vaal Guard; take the one that throws grenades.
+They replace Raging Spirits, Flame Wall and the Skeletal Arsonists. Seven of them, next to a Skeletal Storm Mage. With 34 Spirit to spare take the eighth.
+If you die a lot: one Vaal Guard less, and Convalescence for its Spirit. Press it when your Energy Shield is low and it recharges at once, also while you are being hit. Tick your other Spirit skills only for the weapon set with the sceptre, or it will not switch on." quality="0" skillId="SummonSpectrePlayer" skillMinion="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionCalcs="Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SummonSpectre"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemMuster" level="1" nameSpec="Muster" note="Worth more the more kinds of Undead minions you have. Keep the Skeletal Warriors." quality="0" skillId="SupportMusterPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MusterSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemScattershotTwo" level="1" nameSpec="Multishot II" note="Three grenades a throw instead of one." quality="0" skillId="SupportMultishotPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MultishotSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:17754">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancySummonInfernalHound" level="20" nameSpec="Summon Infernal Hound" quality="0" skillId="SummonInfernalHoundPlayer" skillMinion="SummonedHellhound" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AscendancySummonInfernalHound"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFireInfusion" level="1" nameSpec="Fire Attunement" quality="0" skillId="SupportAddedFireDamagePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="AddedFireDamageSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemRageThree" level="1" nameSpec="Rage III" quality="0" skillId="SupportRagePlayerThree" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RageSupportThree"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMeleeSplashTwo" level="1" nameSpec="Minion Splash II" quality="0" skillId="SupportMinionMeleeSplashPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMeleeSplashSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemPainOffering" level="20" nameSpec="Pain Offering" note="The only thing you cast yourself. Keep it up in long fights, and place it next to your minions, not among the enemies." quality="0" skillId="PainOfferingPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="PainOffering"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemDanseMacabre" level="1" nameSpec="Danse Macabre" note="Stronger, but it needs two Skeletons. With only one alive Pain Offering does nothing, so keep both Skeletal Warriors." quality="0" skillId="SupportDanseMacabrePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DanseMacabreSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" level="1" nameSpec="Prolonged Duration II" quality="0" skillId="ProlongedDurationSupportPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ProlongedDurationSupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemInspirationTwo" level="1" nameSpec="Efficiency II" quality="0" skillId="SupportEfficiencyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="EfficiencySupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="20" nameSpec="Ravenous Swarm" note="Take it out at level 43 for one more Vaal Guard, and put it back in at about level 60, when the Spirit is enough for both. It fights by itself, but only enemies within 4 metres of you. If you would rather keep your distance, have one more Vaal Guard instead." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMastery" level="1" nameSpec="Minion Mastery" quality="0" skillId="SupportMinionMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMasterySupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemEnfeeble" level="20" nameSpec="Enfeeble" note="Do not cast it yourself: socket it with your Demon Magus (passive Vassal of K&apos;Tash). He curses the enemies, and you pay half the mana. Cursed enemies deal about a quarter less damage, to you and to your minions. Against unique bosses the effect is weaker. When nothing threatens you any more, socket Vulnerability instead for 5% more damage." quality="0" skillId="EnfeeblePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="Enfeeble"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:13174">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDemonMagus" level="20" nameSpec="Demon Magus" quality="0" skillId="DemonMagusPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="DemonMagus"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:11:Gravecall, Hallowed Sceptre">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill" level="11" nameSpec="Skeletal Warrior" quality="0" skillId="SummonSkeletalWarriorsPlayer" skillMinion="RaisedSkeletonWarriors" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalWarrior"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalCleric" level="20" nameSpec="Skeletal Cleric" note="One, with the last 17 Spirit. Heals your minions and brings fallen Skeletons back, so Pain Offering always has one to use. It is also one more kind of Undead for Muster. It comes after the Vaal Guards and Ravenous Swarm, and needs no supports." quality="0" skillId="SummonSkeletalClericsPlayer" skillMinion="RaisedSkeletonCleric" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalCleric"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalStormMage" level="20" nameSpec="Skeletal Storm Mage" note="One of them. A Shocked enemy takes more damage from your whole army, so against bosses and tough Rare monsters it is worth more than an eighth Vaal Guard. Against groups that die at once it makes no difference." quality="0" skillId="SummonSkeletalStormMagesPlayer" skillMinion="RaisedSkeletonStormMage" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalStormMage"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConduction" level="1" nameSpec="Shock" note="The first support to have here. Without it the Storm Mage hardly ever Shocks." quality="0" skillId="SupportShockPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ShockSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemOvercharge" level="1" nameSpec="Overamplification" note="Makes the Shock half as strong again. Together with Shock this is what the Storm Mage is for." quality="0" skillId="SupportOverchargePlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="OverchargeSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemElementalPenetration" level="1" nameSpec="Elemental Penetration" quality="0" skillId="SupportElementalPenetrationPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ElementalPenetrationSupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemMuster" level="1" nameSpec="Muster" quality="0" skillId="SupportMusterPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MusterSupport"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:10:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:12:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:13:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:14:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:15:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:16:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:17:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:18:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:19:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:1:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:20:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:21:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:22:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:23:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:24:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:25:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:26:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:27:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:28:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:29:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:30:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" removed="true" removedSkillId="SummonSkeletalWarriorsPlayer" removedSlot="Weapon 1" removedSource="Item:31:Gravecall, Hallowed Sceptre" set1="true" set2="false" set3="false">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSacrificialLambTwo" level="1" nameSpec="Sacrificial Lamb II" quality="0" skillId="SupportSacrificialLambPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SacrificialLambSupportTwo"/>
+			</Skill>
+		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="1" ascendancyInternalId="Witch1" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,229,517,1218,1433,1447,1755,1823,2254,3025,3215,3443,3823,4061,4140,4271,4725,4739,5314,6715,7424,7793,8616,8737,8854,8983,9065,9642,10192,11672,11679,13174,14543,14666,14945,15408,15782,15809,15885,17229,17378,17394,17501,17672,17754,18348,18845,19006,19355,22314,22331,22393,22783,22821,23078,23382,23880,26945,27491,28458,28544,29009,29123,29432,30523,30720,31175,31238,32699,33240,33612,34006,34493,35896,36994,37594,37974,38732,39037,39461,39470,40200,40894,41372,41965,44495,44733,46554,46628,46644,46819,47155,48030,48552,48565,48611,49088,49512,49593,50104,50720,50816,51184,54036,54447,54453,54964,55180,56935,57710,59093,59362,60230,61026,61042,61842,62230,62436,62677,62887,63545,65328" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="1" ascendancyInternalId="Witch1" classId="1" classInternalId="1" masteryEffects="" nodes="95,116,229,517,1218,1433,1447,1755,1823,2254,3025,3215,3443,3823,4061,4140,4271,4725,4739,5314,6715,7424,7793,7855,8616,8737,8854,8983,9065,9642,9654,10192,11672,11679,13174,14354,14543,14666,14945,15408,15782,15809,15885,17229,17378,17386,17394,17501,17672,17754,18348,18845,19006,19355,22314,22331,22393,22783,22820,22821,23078,23382,23880,26945,27491,28458,28544,29009,29123,29432,30523,30720,30762,31175,31238,32699,33240,33612,34006,34493,34570,35896,36994,37594,37974,38732,39037,39461,39470,40200,40894,41372,41965,44495,44733,46213,46554,46628,46644,46819,47155,48030,48343,48552,48565,48611,49088,49123,49308,49512,49593,50104,50720,50816,51184,52660,54036,54447,54453,54964,55180,55625,56935,57710,59093,59362,60230,61026,61042,61559,61842,61963,62230,62436,62677,62887,63545,64768,65328" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgEBeQBfAHQA5QIFBMIFmQWnBtsHHwjOC9EMjw1zDu8P3RAsEK8SdRKDFMIaOx0AHnEhqCIhIpYjFyNpJaon0C2YLZ8zdjjPOUo6YTwwPaY9wT4NQ01D4kPyRF1FCEVaR6xJnUo-S5tXKlc7V3lY_1klWiZbVl1IaUFrY28qb4BxUXHDcvh3O3gAecd6BoHYg0yE1oa9jDiQgpLalFaXTJh9miWaLp0In76hnKPtrc-uvbXatiS2NLbjuDO7nr2ovbW947_AwWjBucO4xiDGgMfw0xTUtda014zeZ-Fu5tXn4utG7mLucvGS8xbz5PTV9af4Of8wAAA=
+				https://www.pathofexile.com/passive-skill-tree/AAAABgEBiQBfAHQA5QIFBMIFmQWnBtsHHwjOC9EMjw1zDu8P3RAsEK8SdRKDFMIaOx0AHnEeryGoIiEiliMXI2klqiW2J9AtmC2fM3Y4EjjPOUo6YTwwPaY9wT4NQ01D4kPqQ_JEXUUIRVpHrEmdSj5Lm1cqVztXeVj_WSRZJVomW1ZdSGlBa2NvKm-AcVFxw3L4dzt4AHgqecd6BoHYg0yE1oa9hwqMOJCCktqUVpdMmH2aJZounQifvqGco-2tz669tIW12rYktjS247gzu568172ovbW947_Av-PAnMFowbnDuMYgxoDH8M200xTUtda014zZSd5n4W7m1efi60buYu5y8HfxkvIL8xbz5PTV9af4Of0A_zAAAA==
 			</URL>
 			<Sockets>
 				<Socket itemId="18" nodeId="28544"/>
 				<Socket itemId="19" nodeId="29123"/>
 			</Sockets>
 			<Overrides>
-				<AttributeOverride dexNodes="" intNodes="1433,3025,4140,5314,8616,11679,14543,17672,23382,31238,35896,44495,44733,46554,46628,46819,48552,49512,50104,59093,59362,61042,62677" strNodes="11672,15782,15885,29009,38732,39037,56935,57710"/>
+				<VariantOverride effectId="28411" nodeId="7855"/>
+				<VariantOverride effectId="59392" nodeId="22820"/>
+				<VariantOverride effectId="27836" nodeId="30762"/>
+				<VariantOverride effectId="23584" nodeId="52660"/>
+				<VariantOverride effectId="29191" nodeId="61559"/>
+				<VariantOverride effectId="53541" nodeId="61963"/>
+				<VariantOverride effectId="57480" nodeId="64768"/>
+				<AttributeOverride dexNodes="1433" intNodes="3025,4140,5314,8616,11679,14543,17672,23382,31238,35896,44495,44733,46554,46628,46819,48552,49512,50104,59093,59362,61042,62677" strNodes="11672,15782,15885,29009,38732,39037,56935,57710"/>
 			</Overrides>
 			<Notes>
 				<Note nodeId="46644">
@@ -1859,8 +2006,8 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 				<Note nodeId="28544">
 					Take this only once you have a jewel for it, an empty socket does nothing. Look for a Sapphire with &quot;Minions deal increased Damage&quot; and &quot;Minions have increased Critical Damage Bonus&quot;; two modifiers are enough. A rare one that also has &quot;increased maximum Energy Shield&quot; is better. It costs one point, next to Relentless Fallen.
 				</Note>
-				<Note nodeId="55180">
-					Vaal Guards are slow on their feet. This helps them keep up, and they throw more often.
+				<Note nodeId="10694">
+					Two more Infernal Hounds, also free.
 				</Note>
 				<Note nodeId="29123">
 					Take this only once you have a jewel for it, an empty socket does nothing. Look for a Sapphire with &quot;Minions deal increased Damage&quot; and &quot;Minions have increased Critical Damage Bonus&quot;; two modifiers are enough. A rare one that also has &quot;increased maximum Energy Shield&quot; is better. Do not walk on from here to Gigantic Following: it makes every Vaal Guard cost more Spirit, and you would lose two of them.
@@ -1869,11 +2016,11 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 					Your minions cost less Spirit from here on. See if one more fits.
 				</Note>
 				<Note nodeId="13174">
-					A Demon Magus who casts the spells you socket with him: Elemental Weakness at first, Vulnerability from level 43. Add the support Loyalty: he then takes 10% of the hits that would hurt you.
+					A Demon Magus who casts the spells you socket with him: Elemental Weakness at first, Enfeeble from level 43. Add the support Loyalty: he then takes 10% of the hits that would hurt you.
 If your mana runs dry, take a spell out of him: you pay for his casts.
 				</Note>
-				<Note nodeId="10694">
-					Two more Infernal Hounds, also free.
+				<Note nodeId="55180">
+					Vaal Guards are slow on their feet. This helps them keep up, and they throw more often.
 				</Note>
 				<Note nodeId="14945">
 					Larger explosions, and Vaal Guards throw more often.

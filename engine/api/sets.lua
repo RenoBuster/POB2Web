@@ -63,8 +63,11 @@ KINDS.tree = {
 	add = function(title)
 		local tab, from = build.treeTab, build.spec
 		local spec = new("PassiveSpec"):PassiveSpec(build, from.treeVersion)
-		spec:SelectClass(from.curClassId)
-		spec:SelectAscendClass(from.curAscendClassId)
+		api.keepQuests(from, function()
+			spec:SelectClass(from.curClassId)
+			spec:SelectAscendClass(from.curAscendClassId)
+			return spec
+		end)
 		spec.title = title
 		table.insert(tab.specList, spec)
 		tab:SetActiveSpec(#tab.specList)

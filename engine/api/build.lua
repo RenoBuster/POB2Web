@@ -113,6 +113,7 @@ function api.summary(opts)
 		treeVersion = spec.treeVersion,
 		points = readPoints(),
 		attributes = api.attributes(),
+		quests = api.questSummary(),
 		mainSocketGroup = build.mainSocketGroup,
 		mainSkillName = mainSkill and mainSkill.activeEffect and mainSkill.activeEffect.grantedEffect and mainSkill.activeEffect.grantedEffect.name or nil,
 		stats = api.array(statRows()),
@@ -163,6 +164,7 @@ api.register("build.new", function(params)
 		build.characterLevelAutoMode = false
 		build.configTab:BuildModList()
 	end
+	api.questsForNewBuild()
 	api.recalc()
 	return api.summary()
 end)
@@ -188,6 +190,7 @@ api.register("build.loadXml", function(params)
 	if main.mode ~= "BUILD" or not build.spec then
 		api.fail("The build could not be loaded.", "bad_build")
 	end
+	notices[#notices + 1] = api.questsFromConfig()
 	api.recalc()
 	local summary = api.summary()
 	summary.notices = api.array(notices)
@@ -244,7 +247,7 @@ api.register("build.setClass", function(params)
 		if wouldReset and not params.force then
 			return { needsConfirm = true, reason = "reset_tree" }
 		end
-		spec:SelectClass(classId)
+		api.keepQuests(spec, function() spec:SelectClass(classId) end)
 		spec:AddUndoState()
 		build.treeTab.viewer.searchStrCached = ""
 	end

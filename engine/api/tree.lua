@@ -1,5 +1,6 @@
 -- Passive tree: static geometry for the renderer, allocation state and editing.
 local api = require("api.init")
+local quests = require("quests")
 
 local m_sqrt, m_atan2, m_pi, m_abs = math.sqrt, math.atan2, math.pi, math.abs
 
@@ -70,6 +71,15 @@ end
 
 local staticCache = { }
 
+-- Since version 0.27.0 the pictures are layers of textures: which layer of which file holds which picture.
+local function textureLayers(tree)
+	local files = { }
+	for file, layers in pairs(tree.ddsCoords or { }) do
+		if file:match("^skills_") then files[file] = api.object(layers) end
+	end
+	return api.object(files)
+end
+
 local function buildStatic(version)
 	local tree = main:LoadTree(version)
 	local nodes = { }
@@ -90,19 +100,21 @@ local function buildStatic(version)
 				free = node.isFreeAllocate or nil,
 				choice = node.isMultipleChoice or nil,
 				choiceOption = node.isMultipleChoiceOption or nil,
+				quest = node.isQuestReward or nil,
 				unknown = (node.unknown or node.extra) and true or nil,
 				classStart = node.classesStart,
 				reminder = node.reminderText,
 				flavour = node.flavourText,
 				size = node.size,
 			}
-			if node.isAttribute and node.options then
+			if (node.isAttribute or node.isMultipleChoiceVariant) and node.options then
 				local options = { }
 				for index, option in ipairs(node.options) do
 					options[index] = { name = option.name, icon = option.icon, stats = option.stats }
 				end
 				entry.options = options
 			end
+			if entry.quest and quests.rewards[id] then entry.from, entry.level = quests.rewards[id].from, quests.rewards[id].level end
 			nodes[#nodes + 1] = entry
 		end
 	end
@@ -114,7 +126,7 @@ local function buildStatic(version)
 			if other and node.id ~= other.id and node.type ~= "OnlyImage" and other.type ~= "OnlyImage"
 				and node.x and other.x and node.group and other.group then
 				local key = node.id < other.id and (node.id .. ":" .. other.id) or (other.id .. ":" .. node.id)
-				local drawn = node.ascendancyName == other.ascendancyName and node.classesStart == nil and other.classesStart == nil
+				local drawn = not node.isHideConnection and not other.isHideConnection and node.ascendancyName == other.ascendancyName and node.classesStart == nil and other.classesStart == nil
 				if not seenLink[key] and drawn then
 					seenLink[key] = true
 					local link = { a = node.id, b = other.id, asc = node.ascendancyName }
@@ -152,7 +164,8 @@ local function buildStatic(version)
 		nodes = nodes,
 		connectors = connectors,
 		classes = classes,
-		sprites = tree.spriteCoords,
+		sprites = api.object(tree.spriteCoords or { }),
+		textures = textureLayers(tree),
 		jewelRadii = (function()
 			local radii = { }
 			for index, info in ipairs(data.jewelRadius) do
@@ -187,6 +200,7 @@ local function treeState()
 			-- An allocated attribute node carries the chosen option's name.
 			entry.attr = node.dn
 		end
+		entry.option = api.questOption(spec, id)
 		allocated[#allocated + 1] = entry
 	end
 	table.sort(allocated, function(a, b) return a.id < b.id end)
@@ -201,7 +215,7 @@ local function treeState()
 	local own = { }
 	for id, node in pairs(spec.nodes) do
 		local general = spec.tree.nodes[id]
-		if general and node.dn ~= general.dn and not node.isAttribute and not general.isAttribute and node.type ~= "Socket" then
+		if general and node.dn ~= general.dn and not node.isQuestReward and not node.isAttribute and not general.isAttribute and node.type ~= "Socket" then
 			own[#own + 1] = { id = id, name = node.dn, stats = api.array({ unpack(node.sd or { }) }) }
 		end
 	end
@@ -266,7 +280,9 @@ local function allocProblem(node, allocMode)
 			return "This passive belongs to a different ascendancy (" .. node.ascendancyName .. ")."
 		end
 	end
-	if allocMode > 0 and (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) then
+	if node.isOnlyWeaponSet then
+		if allocMode == 0 then return "This passive only works for one weapon set. Choose Weapon Set 1 or 2 first." end
+	elseif allocMode > 0 and (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) then
 		return "Keystones, jewel sockets and ascendancy passives cannot be weapon-set passives."
 	end
 	if not node.path then
@@ -296,6 +312,20 @@ api.register("tree.alloc", function(params)
 			api.fail("Attribute must be str, dex or int.", "bad_attribute")
 		end
 		spec.attributeIndex = index
+	end
+	if node.isMultipleChoiceVariant or node.isQuestReward then
+		local option = tonumber(params.option)
+		if node.alloc and (not option or option == api.questOption(spec, node.id)) then
+			api.fail("This passive is already allocated.", "already_allocated")
+		end
+		if option and not (spec.tree.nodes[node.id].options or { })[option] then
+			api.fail("This passive has no such option.", "bad_option")
+		end
+		if node.alloc or node.isQuestReward then
+			api.takeQuest(spec, node.id, option)
+			return afterTreeChange()
+		end
+		if option then spec:SwitchVariantNode(node.id, spec.tree.nodes[node.id].options[option].effectId) end
 	end
 	if node.alloc then
 		if node.isAttribute and params.attribute then
@@ -356,8 +386,10 @@ end)
 
 api.register("tree.reset", function()
 	api.requireBuild()
-	build.spec:ResetNodes()
-	build.spec:BuildAllDependsAndPaths()
+	api.keepQuests(build.spec, function()
+		build.spec:ResetNodes()
+		build.spec:BuildAllDependsAndPaths()
+	end)
 	return afterTreeChange()
 end)
 
@@ -403,6 +435,17 @@ api.register("tree.tooltip", function(params)
 	if not ok then
 		error(err, 0)
 	end
+	local lines = api.tooltipLines(tooltip)
+	if node.isQuestReward then
+		-- It costs no point and no way leads to it, so that line would only confuse.
+		for index = #lines, 1, -1 do
+			local text = api.strip(lines[index].text or "")
+			if text:match("^%d+ points? to node") or text:find("Gold required", 1, true) or not lines[index].sep and text:match("^%s*$") then table.remove(lines, index) end
+		end
+		while lines[#lines] and lines[#lines].sep do lines[#lines] = nil end
+		lines[#lines + 1] = { sep = true }
+		lines[#lines + 1] = { text = "^7Quest reward, costs no point. " .. (quests.rewards[node.id] or { from = "" }).from, size = 14 }
+	end
 	return {
 		nodeId = node.id,
 		name = node.dn,
@@ -410,7 +453,7 @@ api.register("tree.tooltip", function(params)
 		allocated = node.alloc or false,
 		note = build.spec.nodeNotes and build.spec.nodeNotes[node.id] or nil,
 		pathDist = node.pathDist,
-		lines = api.tooltipLines(tooltip),
+		lines = lines,
 	}
 end)
 
@@ -452,6 +495,7 @@ api.register("tree.search", function(params)
 					allocated = node.alloc or false,
 					pathDist = (not node.alloc and node.path) and node.pathDist or nil,
 					asc = node.ascendancyName,
+					quest = node.isQuestReward and (quests.rewards[id] or { }).from or nil,
 					rank = (inName and 0 or 1),
 				}
 			end

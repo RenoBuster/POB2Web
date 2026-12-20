@@ -208,10 +208,6 @@ M.translations = {
 	-- Kaom's Heart, Wulfsbane
 	{ pattern = "^Intimidate enemies when they Hit you$", make = function() return intimidate { situation = "after the enemy has hit you" } end },
 	{ pattern = "^Intimidate Enemies on Block for [%d%.]+ seconds$", make = function() return intimidate { situation = "after you have blocked" } end },
-	{ -- Veilpiercer
-		pattern = "^([%d%.]+)%% increased Damage with Hits against targets in your Presence$",
-		make = function(value) return { lines = { value .. "% increased Damage with Hits" }, situation = "while the enemy is in your Presence" } end,
-	},
 	-- Headhunter, The Flesh Poppet
 	{ pattern = "^When you kill a Rare monster, you gain its Modifiers for %d+ seconds$", make = function() return { pool = "monster", unit = "Rare monsters killed in the past minute", note = "Nothing of it against a boss that stands alone." } end },
 	{ pattern = "^Copy a random Modifier from each enemy in your Presence when", make = function() return { pool = "monster", each = 1, unit = "enemies with a Modifier in your Presence", note = "Lasts 30 seconds, or until you shapeshift again." } end },
@@ -395,7 +391,6 @@ M.translations = {
 			return { lines = { ("+%d to Armour"):format(value * count) }, why = count .. " Undead minions in this build", note = "Less while some of them are dead." }
 		end,
 	},
-	{ pattern = "^Minions Revive ([%d%.]+)%% slower$", make = function(value) return { text = ("A drawback: minions that died are back after %.1f seconds instead of %g. It costs nothing as long as they live."):format(M.REVIVE_TIME * (1 + value / 100), M.REVIVE_TIME) } end },
 	{ -- Umbilicus Immortalis
 		pattern = "^Undead Minions cannot be killed$",
 		make = function(_, count)

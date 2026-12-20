@@ -8,6 +8,7 @@ export type Action =
 	| { type: "allocate_passives"; node_ids: number[]; weapon_set?: number; attribute?: string }
 	| { type: "remove_passives"; node_ids: number[] }
 	| { type: "balance_attributes" }
+	| { type: "take_quest_rewards"; choices?: { node_id: number; option: number }[] }
 	| { type: "set_class"; class_name: string; ascendancy?: string }
 	| { type: "set_ascendancy"; ascendancy: string }
 	| { type: "set_level"; level: number }
@@ -73,6 +74,8 @@ export function describeAction(action: Action, names?: Map<number, string>): str
 			return `Remove ${list(action.node_ids)}`;
 		case "balance_attributes":
 			return "Switch attribute passives so that every requirement is met";
+		case "take_quest_rewards":
+			return `Take the quest rewards of this level${action.choices?.length ? ` and choose ${list(action.choices.map((choice) => choice.node_id))}` : ""}`;
 		case "set_class":
 			return `Change class to ${action.class_name}${action.ascendancy ? ` / ${action.ascendancy}` : ""}`;
 		case "set_ascendancy":
@@ -164,6 +167,10 @@ async function runAction(call: EngineCall, action: Action, classes: ClassEntry[]
 			return;
 		case "balance_attributes":
 			await call("tree.balance");
+			return;
+		case "take_quest_rewards":
+			need(!action.choices || action.choices.every((choice) => Number.isInteger(choice?.node_id) && Number.isInteger(choice?.option)), "choices must be a list of { node_id, option }");
+			await call("tree.quests.take", { options: Object.fromEntries((action.choices ?? []).map((choice) => [String(choice.node_id), choice.option])) });
 			return;
 		case "set_class": {
 			const entry = classes.find((candidate) => candidate.name.toLowerCase() === String(action.class_name).toLowerCase());

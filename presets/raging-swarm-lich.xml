@@ -63,7 +63,7 @@
 		<PlayerStat stat="LifeLeechAmountTotal" value="0"/>
 		<PlayerStat stat="LifeLeechDuration" value="1"/>
 		<PlayerStat stat="Mana" value="851"/>
-		<PlayerStat stat="Spec:ManaInc" value="-4"/>
+		<PlayerStat stat="Spec:ManaInc" value="1"/>
 		<PlayerStat stat="ManaUnreserved" value="851"/>
 		<PlayerStat stat="ManaUnreservedPercent" value="100"/>
 		<PlayerStat stat="ManaRegenRecovery" value="86.85"/>
@@ -222,8 +222,11 @@
 			<Placeholder name="enemySpeed" number="700"/>
 			<Placeholder name="monsterPower" number="20"/>
 			<Placeholder name="multiplierCurrentEnergyShield" number="100"/>
+			<Placeholder name="multiplierDarkWhisper" number="10"/>
 			<Placeholder name="multiplierDifferentAmmoFired" number="1"/>
 			<Placeholder name="multiplierDifferentGrenadeFired" number="1"/>
+			<Placeholder name="multiplierLeviathanScale" number="10"/>
+			<Placeholder name="multiplierSacrificialFlame" number="3"/>
 			<Placeholder name="multiplierStunnedRecently" number="1"/>
 			<Placeholder name="multiplierWarcryUsedRecently" number="1"/>
 			<Placeholder name="multiplierWitheredStackCountSelf" number="10"/>
@@ -2440,6 +2443,9 @@ Each tier better on levels and damage is worth more than anything else you can b
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -2477,6 +2483,9 @@ Look for, in this order:
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -2514,6 +2523,9 @@ Look for, in this order:
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -2551,6 +2563,9 @@ Look for, in this order:
 			<Slot itemId="0" itemPbURL="" name="Charm 1"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 2"/>
 			<Slot itemId="0" itemPbURL="" name="Charm 3"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 4"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 5"/>
+			<Slot itemId="0" itemPbURL="" name="Charm 6"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 1"/>
 			<Slot itemId="0" itemPbURL="" name="Flask 2"/>
 			<Slot itemId="0" itemPbURL="" name="Arm 1"/>
@@ -2796,9 +2811,9 @@ Before Soulless Form your mana does not last; then only curse rare enemies and b
 		</SkillSet>
 	</Skills>
 	<Tree activeSpec="1">
-		<Spec ascendClassId="3" ascendancyInternalId="Witch3" classId="1" classInternalId="1" masteryEffects="" nodes="95,517,752,1218,1433,1447,1755,1928,2877,3025,3215,3242,3443,3823,4140,4725,4739,5314,5695,6715,7424,8616,8737,8983,9065,10192,11048,11672,11679,14543,14548,14945,15782,15809,15885,17229,17378,17394,17501,17672,18160,18845,19006,20772,22314,22393,22783,22821,23078,23382,23710,26085,26945,27491,28092,28431,28458,29009,29148,30720,31175,33141,33240,33570,33612,34199,34493,34840,35408,35896,36696,36994,37594,37974,38596,38732,38972,39037,39461,40200,40894,41372,41965,43557,43842,44344,44495,46554,46628,46819,47155,47420,48030,48565,49088,49512,49593,50104,50720,50816,51142,51184,54036,54447,54453,54964,55180,56284,56935,57710,59093,59362,59541,59636,60230,61026,61042,61842,62436,62677,63545,64653,65328" secondaryAscendClassId="nil" treeVersion="1_0">
+		<Spec ascendClassId="3" ascendancyInternalId="Witch3" classId="1" classInternalId="1" masteryEffects="" nodes="95,517,752,1218,1433,1447,1755,1928,2877,3025,3215,3242,3443,3823,4140,4725,4739,5314,5695,6715,7424,8616,8737,8983,9065,9654,10192,11048,11672,11679,14354,14543,14548,14945,15782,15809,15885,17229,17378,17386,17394,17501,17672,18160,18845,19006,20772,22314,22393,22783,22821,23078,23382,23710,26085,26945,27491,28092,28431,28458,29009,29148,30720,31175,33141,33240,33570,33612,34199,34493,34570,34840,35408,35896,36696,36994,37594,37974,38596,38732,38972,39037,39461,40200,40894,41372,41965,43557,43842,44344,44495,46213,46554,46628,46819,47155,47420,48030,48343,48565,49088,49123,49308,49512,49593,50104,50720,50816,51142,51184,54036,54447,54453,54964,55180,55625,56284,56935,57710,59093,59362,59541,59636,60230,61026,61042,61842,62436,62677,63545,64653,65328" secondaryAscendClassId="nil" treeVersion="1_0">
 			<URL>
-				https://www.pathofexile.com/passive-skill-tree/AAAABgEDeQBfAgUC8ATCBZkFpwbbB4gLPQvRDI8Mqg1zDu8QLBJ1EoMUwhY_GjsdACGoIiEjFyNpJ9ArKC2YLZ84zzjUOmE9pj3BPg1DTUPiQ_JEXUUIRvBJnUo-USRXKld5WP9ZJVomW1Zl5WlBa2NtvG8PbypxUXHceAB5x4F1gdiDIoNMhZeGvYgYilCMOI9YkIKS2pRWlsSXTJg8mH2aJZ0In76hnKPtqiWrQq04rc-12rYktuO4M7k8u569tb_AwWjBucO4xiDGgMfGx_DTFNS11rTXjNvc3mfhbubV5-Lolej060buYu5y8ZLz5PTV-Dn8jf8wAAA=
+				https://www.pathofexile.com/passive-skill-tree/AAAABgEDggBfAgUC8ATCBZkFpwbbB4gLPQvRDI8Mqg1zDu8QLBJ1EoMUwhY_GjsdACGoIiEjFyNpJbYn0CsoLZgtnzgSOM841DphPaY9wT4NQ01D4kPqQ_JEXUUIRvBJnUo-USRXKld5WP9ZJVomW1Zl5WlBa2NtvG8PbypxUXHceAB5x4F1gdiDIoNMhZeGvYcKiBiKUIw4j1iQgpLalFaWxJdMmDyYfZolnQifvqGco-2qJatCrTitz7SFtdq2JLbjuDO5PLuevNe9tb_Av-PAnMFowbnDuMYgxoDHxsfw0xTUtda014zZSdvc3mfhbubV5-Lolej060buYu5y8ZLz5PTV-Dn8jf8wAAA=
 			</URL>
 			<Sockets/>
 			<Overrides>
@@ -2817,17 +2832,18 @@ Before Soulless Form your mana does not last; then only curse rare enemies and b
 				<Note nodeId="28431">
 					If you die too often, take this before Blackened Heart: the damage that gets past your Energy Shield then does nothing.
 				</Note>
-				<Note nodeId="38972">
-					Dead minions are back a quarter sooner.
+				<Note nodeId="10694">
+					Two more Infernal Hounds, also free.
 				</Note>
 				<Note nodeId="59636">
 					With this your mana comes back as fast as Elemental Weakness uses it. Low Mana would switch off Unholy Might.
 				</Note>
-				<Note nodeId="47420">
-					Raging Spirits live longer, so you need fewer casts.
+				<Note nodeId="14945">
+					Larger explosions, and Vaal Guards throw more often.
 				</Note>
-				<Note nodeId="61026">
-					For your minions&apos; lives. Dead minions deal nothing, so do not skip these.
+				<Note nodeId="26085">
+					Only after Soulless Form: it drains 5% of your mana every second, and without Soulless Form nothing comes back.
+Unholy Might reaches allies in your Presence, so stay with your minions.
 				</Note>
 				<Note nodeId="33240">
 					Your minions cost less Spirit from here on. See if one more fits.
@@ -2835,15 +2851,14 @@ Before Soulless Form your mana does not last; then only curse rare enemies and b
 				<Note nodeId="2877">
 					Every 100 maximum Mana make Unholy Might stronger.
 				</Note>
-				<Note nodeId="26085">
-					Only after Soulless Form: it drains 5% of your mana every second, and without Soulless Form nothing comes back.
-Unholy Might reaches allies in your Presence, so stay with your minions.
+				<Note nodeId="38972">
+					Dead minions are back a quarter sooner.
 				</Note>
-				<Note nodeId="14945">
-					Larger explosions, and Vaal Guards throw more often.
+				<Note nodeId="47420">
+					Raging Spirits live longer, so you need fewer casts.
 				</Note>
-				<Note nodeId="10694">
-					Two more Infernal Hounds, also free.
+				<Note nodeId="61026">
+					For your minions&apos; lives. Dead minions deal nothing, so do not skip these.
 				</Note>
 			</Notes>
 		</Spec>

@@ -1,8 +1,9 @@
+import { buildAtlas } from "./textures";
 import type { TreeConnector, TreeNode, TreeStatic } from "../types";
 
 /** Everything about the build that changes how the tree looks. */
 export interface TreeScene {
-	allocated: Map<number, { set?: number; attr?: string }>;
+	allocated: Map<number, { set?: number; attr?: string; option?: number }>;
 	classId: number;
 	/** Name of the chosen ascendancy as the tree data spells it, if one is chosen. */
 	ascendKey?: string;
@@ -57,7 +58,7 @@ export class TreeRenderer {
 	private captions: TreeNode[] = [];
 	private grid = new Map<string, TreeNode[]>();
 	private sprites: Record<string, { x: number; y: number; w: number; h: number }> = {};
-	private atlas: HTMLImageElement | undefined;
+	private atlas: HTMLImageElement | HTMLCanvasElement | undefined;
 	private classAscendancies = new Set<string>();
 	private scene: TreeScene = { allocated: new Map(), classId: 0, pathIds: new Set(), removeIds: new Set(), markIds: new Set(), weaponSet: 0 };
 	private tree: TreeStatic | undefined;
@@ -74,13 +75,27 @@ export class TreeRenderer {
 		this.tree = tree;
 		this.sprites = tree.sprites["skills.webp"] ?? {};
 		this.atlas = undefined;
-		const image = new Image();
-		image.onload = () => {
-			this.atlas = image;
-			this.requestDraw();
-		};
-		image.src = `/treedata/${tree.version}/skills.webp`;
+		if (tree.icons && tree.iconFile) void this.loadTextures(tree);
+		else {
+			const image = new Image();
+			image.onload = () => {
+				this.atlas = image;
+				this.requestDraw();
+			};
+			image.src = `/treedata/${tree.version}/skills.webp`;
+		}
 		this.rebuild();
+	}
+
+	private async loadTextures(tree: TreeStatic): Promise<void> {
+		const reply = await fetch(tree.iconFile!).catch(() => undefined);
+		if (!reply?.ok) return;
+		const { atlas, sprites } = buildAtlas(new Uint8Array(await reply.arrayBuffer()), tree.icons!);
+		// Another tree may have been opened in the meantime.
+		if (this.tree !== tree) return;
+		this.atlas = atlas;
+		this.sprites = sprites;
+		this.requestDraw();
 	}
 
 	setScene(patch: Partial<TreeScene>): void {
@@ -310,7 +325,7 @@ export class TreeRenderer {
 			else if (scene.matchIds && !matched && !allocated) alpha = 0.3;
 			ctx.globalAlpha = alpha;
 
-			const important = node.type !== "Normal";
+			const important = node.type !== "Normal" || node.quest;
 			if (!showIcons && !important && !allocated && !inPath && !matched) {
 				// Far away: plain dots keep the shape of the tree readable.
 				ctx.fillStyle = COLOURS.ring;
@@ -325,7 +340,7 @@ export class TreeRenderer {
 			ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
 			ctx.fill();
 
-			const iconKey = this.iconFor(node, allocation?.attr);
+			const iconKey = this.iconFor(node, allocation);
 			const sprite = iconKey ? this.sprites[iconKey] : undefined;
 			if (atlas && sprite && radius * scale >= 4.5) {
 				const inner = radius * (node.type === "Normal" ? 0.86 : 0.8);
@@ -394,10 +409,11 @@ export class TreeRenderer {
 		}
 	}
 
-	private iconFor(node: TreeNode, attribute?: string): string | undefined {
-		if (node.attr && attribute && node.options) {
-			return node.options.find((option) => option.name === attribute)?.icon ?? node.icon;
+	private iconFor(node: TreeNode, allocation?: { attr?: string; option?: number }): string | undefined {
+		if (node.attr && allocation?.attr && node.options) {
+			return node.options.find((option) => option.name === allocation.attr)?.icon ?? node.icon;
 		}
+		if (allocation?.option && node.options) return node.options[allocation.option - 1]?.icon ?? node.icon;
 		return node.icon;
 	}
 

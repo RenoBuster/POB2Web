@@ -95,6 +95,8 @@ browser (app/)  --HTTP-->  server (server/)  --JSON lines-->  engine worker (eng
 | Where | What |
 |---|---|
 | `engine/worker.lua` | Starts the original engine without a window, answers one JSON document per line. |
+| `server/src/icons.ts`, `app/src/tree/textures.ts` | The pictures of the passives. The original ships them as textures; the server packs the ones a tree needs, the page unpacks them. `tests/textures/compare.py` checks the decoders. |
+| `engine/quests.lua`, `engine/api/quests.lua` | Rewards of quests. The original has them as passives without a connection, we add the level and the area, and carry them over from builds of before 0.27.0. |
 | `engine/game_data.lua` | Adds uniques to the list to choose from that the release does not have yet (`game_uniques.lua`, made by `scripts/unique-data.py`). |
 | `engine/api/*.lua` | The methods. They call the engine's own objects (`build.spec`, `skillsTab`, `itemsTab`, `configTab`, `calcsTab`) and turn results into plain tables. `init.lua` has the helpers and the list of files to load. |
 | `engine/model/*.lua` | Our own models as plain functions without the engine: an army of minions, two skills used in turn, the order of passives. Tested by `tests/model`. |
