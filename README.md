@@ -63,7 +63,7 @@ The first build takes a few minutes. Then open one of the ready-made builds on t
 
 ## Features
 
-- **Create, import and share builds:** links from pobb.in, poe.ninja, Maxroll and poe2db, build codes, or XML files. The code is the same as in the desktop app.
+- **Create, import and share builds:** links from pobb.in, poe.ninja, Maxroll (also its planners) and poe2db, build codes, or XML files. The code is the same as in the desktop app.
 - **Edit everything:** Tree, Skills, Items, Config, Calcs and Notes. Every change shows beforehand what it does to the numbers, and can be undone.
 - **Saved in your browser.** The server only keeps working copies.
 - **An assistant on your own account**, in one of two ways:

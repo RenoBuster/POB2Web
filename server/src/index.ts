@@ -143,7 +143,7 @@ app.post<{ Body: CreateBody }>("/api/session", async (request, reply) => {
 		}
 		if (typeof body.input === "string" && body.input.trim()) {
 			const resolved = await resolveBuildInput(body.input);
-			const created = await sessions.create({ kind: "xml", xml: resolved.xml, name: body.name });
+			const created = "planner" in resolved ? await sessions.create({ kind: "planner", planner: resolved.planner, name: body.name }) : await sessions.create({ kind: "xml", xml: resolved.xml, name: body.name });
 			return { sessionId: created.id, summary: created.summary, source: resolved.source };
 		}
 		const created = await sessions.create({ kind: "new", name: body.name, classId: body.classId, ascendClassId: body.ascendClassId, level: body.level });

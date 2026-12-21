@@ -25,8 +25,9 @@ export class SessionNotFoundError extends Error {
 }
 
 export interface BuildInit {
-	kind: "new" | "xml";
+	kind: "new" | "xml" | "planner";
 	xml?: string;
+	planner?: { plan: unknown; name: string; date?: string };
 	name?: string;
 	classId?: number;
 	ascendClassId?: number;
@@ -211,6 +212,8 @@ export class SessionManager {
 				summary =
 					init.kind === "xml"
 						? await worker.call("build.loadXml", { xml: init.xml, name: init.name })
+						: init.kind === "planner"
+						? await worker.call("build.fromPlanner", { ...init.planner, name: init.name || init.planner?.name })
 						: await worker.call("build.new", { name: init.name, classId: init.classId, ascendClassId: init.ascendClassId, level: init.level });
 			} catch (error) {
 				worker.kill();

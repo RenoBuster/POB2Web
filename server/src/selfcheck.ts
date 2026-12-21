@@ -324,6 +324,36 @@ async function checkNewBuild(): Promise<void> {
 		await sessions.remove(id);
 	});
 
+	// A planner of maxroll.gg holds the game's ids, which the engine looks up (engine/api/planner.lua). The same
+	// shape as theirs, made up here so that the check needs no network.
+	await attempt("maxroll planner", async () => {
+		const ring = { base: "Metadata/Items/Rings/FourRing2", rarity: "rare", name: "Check Loop", quality: 0, flags: 0, sockets: [], stats: { rune: {} }, mods: { implicit: {}, explicit: { IncreasedLife6: { base_maximum_life: 95 } } } };
+		const plan = {
+			items: { "1": ring },
+			profiles: [
+				{ name: "Start", ascendancy: "Witch1", buildMetadata: { minLevel: 1 }, questMods: { QuestFlagRewardPassiveAct4Totem: 1 }, passives: { active: 0, variants: [{ history: [4739, { add: [18845, 1755] }], attributes: {} }] }, skills: { steps: [{ name: "Act 1", skills: [{ gems: [{ id: "Metadata/Items/Gems/SkillGemSkeletalWarriorWeaponSkill", level: 5, quality: 0 }] }] }, { name: "Later", skills: [{ gems: [{ id: "Metadata/Items/Gems/SkillGemRaiseZombie", level: 10, quality: 0 }, { id: "Metadata/Items/Gems/SupportGemFeedingFrenzyTwo", level: 1, quality: 0 }] }] }] }, equipment: { variants: [{ items: { Ring: 1 } }] } },
+				{ name: "End", ascendancy: "Witch1", buildMetadata: { minLevel: 60 }, passives: { active: 0, variants: [{ history: [4739], attributes: {} }] }, skills: { steps: [{ name: "End", skills: [] }] }, equipment: { variants: [{ items: {} }] } },
+			],
+		};
+		const created = await sessions.create({ kind: "planner", planner: { plan, name: "selfcheck planner" } });
+		const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(created.id, method, params)).result;
+		const sets = await call("sets.get");
+		check(sets.tree.sets.map((set: any) => set.title).join("|") === "Start (Level 1-59)|End (Level 60+)" && sets.skills.sets.map((set: any) => set.title).join("|") === "Start: Act 1 (Level 1-15)|Start: Later (Level 16-59)|End (Level 60+)", "a planner becomes trees and sets named by their levels");
+		await call("sets.use", { kind: "tree", id: 1 });
+		await call("sets.use", { kind: "items", id: 1 });
+		const tree = (await call("tree.state")).allocated.map((entry: any) => entry.id);
+		// A reward with a choice takes the name of what was chosen.
+		const lesson = (await call("tree.quests.get")).rewards.find((entry: any) => entry.options?.some((option: any) => option.name === "Rakiata's Lesson"));
+		check([4739, 18845, 1755].every((id) => tree.includes(id)) && lesson?.option === 2, "with its passives and the quest rewards it chose");
+		const items = await call("items.list");
+		const worn = items.items.find((item: any) => item.equippedIn === "Ring 1");
+		check(worn?.mods?.includes("+95 to maximum Life") && worn.base === "Lazuli Ring", "and its items, with the values they rolled");
+		await call("sets.use", { kind: "skills", id: 2 });
+		const groups = (await call("skills.list")).groups.filter((group: any) => !group.source);
+		check(groups.length === 1 && groups[0].gems.map((gem: any) => gem.name).join("+") === "Raise Zombie+Feeding Frenzy II", "and the skills of each step");
+		await sessions.remove(created.id);
+	});
+
 	// Monsters that fight for the player (engine/api/minions.lua, engine/minion_damage.lua).
 	await attempt("spectres", async () => {
 		const info = await sessions.shared<any>("sys.info", {});
