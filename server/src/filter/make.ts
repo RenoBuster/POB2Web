@@ -34,6 +34,8 @@ export interface FilterFacts {
 	jewels: Gear[];
 	supports: { name: string; skill?: string }[];
 	notes: string[];
+	/** Type of every base of the game, "Type" or "Type/subType", to tell the item class of a unique by its base. */
+	kinds?: Record<string, string>;
 }
 
 export interface FilterWishes {
@@ -98,6 +100,13 @@ const FIRST_SALVAGE_AREA = 5;
 const FILLED_SLOTS_AREA = 10;
 
 const heldClass = (item: Gear) => HELD[`${item.type}/${item.subType}`] ?? HELD[item.type];
+const OTHER: Record<string, string> = { Charm: "Charms", Jewel: "Jewels", "Flask/Life": "Life Flasks", "Flask/Mana": "Mana Flasks" };
+/** The item class of a base as the game names it in filters, or "" where it is not known. */
+const classOfKind = (kind?: string) => {
+	if (!kind) return "";
+	const type = kind.split("/")[0]!;
+	return ARMOUR[type] ?? JEWELLERY[type] ?? HELD[kind] ?? HELD[type] ?? OTHER[kind] ?? OTHER[type] ?? "";
+};
 const unique = <T>(list: T[]) => [...new Set(list)];
 const sorted = (list: string[]) => unique(list).sort((a, b) => a.localeCompare(b, "en"));
 const quoted = (list: string[]) => sorted(list).map((name) => `"${name.replace(/"/g, "")}"`).join(" ");
@@ -385,7 +394,7 @@ const SAMPLE_AREAS = [1, 5, 10, 20, 35, 50, LAST_CAMPAIGN_AREA];
  * first waystones. Until maps none of that is hidden, whatever the strictness: every such item is
  * sent through the base filter, and what it would hide gets a plain label here.
  */
-function writeSupplies(out: Writer, base: ParsedFilter): void {
+function writeSupplies(out: Writer, base: ParsedFilter, kinds: Record<string, string>): void {
 	const section = "On the way";
 	out.title("Nothing of this is hidden before maps");
 	const shown = (item: GroundItem) => judge(base, { ItemLevel: Number(item.AreaLevel), GemLevel: 1, Rarity: "Normal", ...item }).shown;
@@ -418,7 +427,8 @@ function writeSupplies(out: Writer, base: ParsedFilter): void {
 	if (found) out.mark(section, "plain", "All currency, runes and uncut gems", `none of it is hidden up to area level ${LAST_CAMPAIGN_AREA}`);
 
 	const uniques = new Set(base.blocks.filter((block) => block.conditions.some((condition) => condition.key === "Rarity" && condition.values.includes("Unique"))).flatMap((block) => block.conditions.filter((condition) => condition.key === "BaseType" && condition.operator === "==").flatMap((condition) => condition.values)));
-	const buried = [...uniques].filter((BaseType) => SAMPLE_AREAS.some((AreaLevel) => !shown({ Class: "", BaseType, Rarity: "Unique", AreaLevel })));
+	// With its class: a base filter may show all uniques of a class whatever their base, such as unique rings.
+	const buried = [...uniques].filter((BaseType) => SAMPLE_AREAS.some((AreaLevel) => !shown({ Class: classOfKind(kinds[BaseType]), BaseType, Rarity: "Unique", AreaLevel })));
 	if (buried.length) {
 		out.rule("plain", "Uniques", ["Rarity Unique", `BaseType == ${quoted(buried)}`, `AreaLevel <= ${LAST_CAMPAIGN_AREA}`]);
 		out.mark(section, "plain", "Every unique", `up to area level ${LAST_CAMPAIGN_AREA}`);
@@ -508,7 +518,7 @@ export async function makeFilter(facts: FilterFacts, wishes: FilterWishes, given
 	writeAlways(top, facts, parsed, strictness);
 	const final = stages.filter((stage) => stage.to >= FIRST_MAP_AREA).flatMap((stage) => stage.gear);
 	if (final.some((item) => heldClass(item) || ARMOUR[item.type] || JEWELLERY[item.type])) writeMaps(top, final, parsed, known, strictness);
-	if (!wishes.own) writeSupplies(top, parsed);
+	if (!wishes.own) writeSupplies(top, parsed, facts.kinds ?? {});
 	for (const stage of stages) if (stage.from <= LAST_CAMPAIGN_AREA) writeCampaign(top, stage, parsed, known, strictness);
 
 	const later = new Writer();

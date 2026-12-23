@@ -165,5 +165,10 @@ api.register("filter.facts", function()
 			end
 		end
 	end
-	return { stages = api.array(stages), jewels = api.array(jewels), supports = api.array(supports), notes = api.array(notes), level = build.characterLevel }
+	-- The kind of every base, so that the filter can tell the item class of a unique by its base.
+	local kinds = { }
+	for _, base in pairs(game.bases) do
+		kinds[base.name] = base.subType ~= "" and base.type .. "/" .. base.subType or base.type
+	end
+	return { stages = api.array(stages), jewels = api.array(jewels), supports = api.array(supports), notes = api.array(notes), level = build.characterLevel, kinds = api.object(kinds) }
 end)
