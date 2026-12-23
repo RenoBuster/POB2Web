@@ -118,6 +118,25 @@ Out on 16 December 2026 in the evening (US), with three hotfixes since. [Patch n
 
 Version 0.27.0 of 20 December 2026 fixed Enfeeble, which did nothing in 0.26.0 (#2853).
 
+## Patch 1.0.1
+
+Out on 23 December 2026. [Patch notes](https://pathofexile2.com/community/post/24252). No version of Path of Building has it yet. Until one does, the preview variant `notes` (port 8094) runs release 0.27.0 with its numbers, from [engine/changes/notes.lua](../engine/changes/notes.lua). The live site waits for the release.
+
+| Change | In the preview |
+|---|---|
+| Fire Trap, Cyclone, Worldcutter and its Blood Pools, the Sand Disks of Sword Slash, the Backstab of Shadow Extraction | Done |
+| Mana cost of six Crossbow skills, Streamlined Rounds without its higher cost | Done. Four of the six reductions are given as "approximately" in the patch notes |
+| Aftershocks of Molten Fissure skills, Multitrap, Contingency Plan, Buried Blades, Intimidate, Blade Vortex, Poison Trap, the quality of Living Bomb | Done. Intimidate gets the 7 shockwaves of gem level 20 at every level |
+| Adaptive Skin, Burnout, Firestarter, the three Walker notables, Potent Incantation, Entwined Realities (Oracle) | Done. The new line of Potent Incantation about Mana Cost Efficiency is not read by the calculator |
+| Fire, Cold, Lightning and Chaos Damage on rings, Spell Damage on amulets | Done for crafting. Existing items keep their values until a Divine Orb |
+| Runeforged Exquisite Vest, attribute requirements of level 54 body armours | Done. The requirements are "roughly 8%" lower, rounded here |
+| New supports, new amulets, the Bat Idol, new passive clusters, Explosives Expert, Shaper of Storms and Shaper of Winter as one node | Waits for the original: new things and new connections cannot be made from numbers |
+| Breath of Fire, Ice and Lightning, and the Flammability passives of the Witch area get increased damage | Waits: the patch notes give no numbers |
+| Prospero's Coin, the Killstreak of the Soul Collector, Queen's Procession, Cadigan's Forge | Waits: mods of a new item, or rules in the engine's code |
+| How often modifiers appear, two Puppet Master modifiers on Sceptres | Waits: Path of Building has no weights, and the two modifiers are not in its data |
+| Trap limit 7 instead of 5 | Nothing to do here: Path of Building reads a constant under another name and has no base limit |
+| Demon Magus casts while moving, Ravenous Swarm counts as undamageable for support gems, other fixes | Nothing to do: behaviour the calculator does not model. Whether a support on Ravenous Swarm stops working is not in the data either |
+
 ## Quest rewards
 
 16 rewards of campaign quests give 100 Spirit, 20 and 5% more Life, 5% more Mana and 10% to each elemental Resistance without a choice, and seven with one. The levels of the areas are from the data of Path of Building 0.26.0. Three more (Uhtred's, Vorana's and Medved's Boon) are in the data since 0.27.0; their internal names speak of Logbook quests, and from which level on they can be had is not known.

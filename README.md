@@ -289,14 +289,14 @@ Run `bash web/scripts/check.sh` before you say that something works. The single 
 
 ### Preview variants
 
-The live site only follows released versions. Next to it, two preview sites can be run that show what is coming. They were made when no released version had the data of patch 1.0. Version 0.26.0 has it now, so their corrections are out of date, but the pattern is there for next time. Both are marked as a preview on the start page, in every build and in the assistant's briefing.
+The live site only follows released versions. Next to it, two preview sites can be run that show what is coming. Both are marked as a preview on the start page, in every build and in the assistant's briefing.
 
 | Variant | Port | Base | What we change |
 |---|---|---|---|
-| `reviewed` | 8093 | Unreleased development version of the original, fixed to a reviewed commit | [engine/changes/reviewed.lua](engine/changes/reviewed.lua): effects that were lost through renamed stats and new wordings, and Added Attack Time |
-| `notes` | 8094 | Released version 0.25.0 | [engine/changes/notes.lua](engine/changes/notes.lua): changes to existing skills and supports from the patch notes. New gems, items and rolls are missing |
+| `reviewed` | 8093 | Unreleased development version of the original, fixed to a reviewed commit | [engine/changes/reviewed.lua](engine/changes/reviewed.lua): effects that were lost through renamed stats and new wordings, and Added Attack Time. Made for patch 1.0, out of date since version 0.26.0 |
+| `notes` | 8094 | Released version 0.27.0 | [engine/changes/notes.lua](engine/changes/notes.lua): the numbers of patch 1.0.1 for existing skills, supports, passives, item modifiers and bases. New gems, items and passives are missing. What is in and what waits is in [docs/GAME-FACTS.md](docs/GAME-FACTS.md#patch-101) |
 
-The original stays untouched here as well: [engine/overlay.lua](engine/overlay.lua) changes the data in memory after loading, and only if `POB_VARIANT` is set. Every change first checks whether it is still needed. If the original fixes something itself, our correction drops out and is reported as skipped.
+The original stays untouched here as well: [engine/overlay.lua](engine/overlay.lua) changes the data in memory after loading, and only if `POB_VARIANT` is set. It can change values of skills, gems, minions and item bases, the quality bonus of a gem, the range of an item modifier, lines of passives and the wording the parser reads. Every change first checks whether it is still needed. If the original fixes something itself, our correction drops out and is reported as skipped.
 
 ```bash
 bash web/scripts/review-dev.sh            # review the newest development version

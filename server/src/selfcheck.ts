@@ -173,22 +173,41 @@ async function checkVariant(): Promise<void> {
 			if (String(change.reason).startsWith("could not be applied")) failures.push(`${change.about}: ${change.reason}`);
 			else notes.push(`${change.about}, ${change.what}: ${change.reason}`);
 		}
-		const measure = async (weapon: string, gems: string[]) => {
+		const measure = async (weapon: string, gems: string[], level = 15) => {
 			const created = await sessions.create({ kind: "new", classId: info.classes[0].id, level: 90, name: "selfcheck variant" });
 			const call = async (method: string, params: unknown = {}) => (await sessions.call<any>(created.id, method, params)).result;
 			await call("items.add", { text: `Rarity: NORMAL\n${weapon}` });
-			await call("skills.addGroup", { gems: gems.map((name) => ({ name, level: name === gems[0] ? 15 : 1 })) });
+			await call("skills.addGroup", { gems: gems.map((name) => ({ name, level: name === gems[0] ? level : 1 })) });
 			const summary = await call("build.summary");
 			check(summary.mainSkillName === gems[0], `${gems[0]} becomes the main skill although the weapon brings an attack of its own`);
 			await sessions.remove(created.id);
 			return summary.output;
 		};
-		// 1.4 seconds are added to each use of Spear of Solaris, so it cannot come near one use per second.
-		const slow = await measure("Hardwood Spear", ["Spear of Solaris"]);
-		check(slow.Speed > 0.2 && slow.Speed < 0.7, `Spear of Solaris takes its Added Attack Time (${slow.Speed?.toFixed(2)} per second)`);
-		const plain = await measure("Crude Bow", ["Lightning Arrow"]);
-		const brutal = await measure("Crude Bow", ["Lightning Arrow", "Brutality II"]);
-		check(brutal.TotalDPS > plain.TotalDPS * 0.4 && brutal.TotalDPS < plain.TotalDPS, "Brutality II halves Elemental Damage instead of removing it");
+		if (wanted === "reviewed") {
+			// 1.4 seconds are added to each use of Spear of Solaris, so it cannot come near one use per second.
+			const slow = await measure("Hardwood Spear", ["Spear of Solaris"]);
+			check(slow.Speed > 0.2 && slow.Speed < 0.7, `Spear of Solaris takes its Added Attack Time (${slow.Speed?.toFixed(2)} per second)`);
+			const plain = await measure("Crude Bow", ["Lightning Arrow"]);
+			const brutal = await measure("Crude Bow", ["Lightning Arrow", "Brutality II"]);
+			check(brutal.TotalDPS > plain.TotalDPS * 0.4 && brutal.TotalDPS < plain.TotalDPS, "Brutality II halves Elemental Damage instead of removing it");
+		}
+		if (wanted === "notes") {
+			// Patch 1.0.1 on release 0.27.0. Fire Trap went from 158% to 160% at gem level 5 and from 398% to 449% at 20,
+			// so the gap between the two levels grows from about 2.6 to about 2.8 times.
+			const low = await measure("Crude Bow", ["Fire Trap"], 5);
+			const high = await measure("Crude Bow", ["Fire Trap"], 20);
+			const ratio = high.TotalDPS / low.TotalDPS;
+			check(ratio > 2.7 && ratio < 2.9, `Fire Trap grows by its new values between gem levels 5 and 20 (${ratio.toFixed(2)} times)`);
+			// A passive line changed in memory has to reach the passive tree that people see.
+			const created = await sessions.create({ kind: "new", classId: info.classes[0].id, level: 90, name: "selfcheck variant" });
+			const found = (await sessions.call<any>(created.id, "tree.search", { query: "Firestarter", limit: 3 })).result;
+			const lines = found.nodes.flatMap((node: any) => node.stats ?? []);
+			check(lines.includes("Enemies Ignited by you have -15% to Fire Resistance"), "Firestarter shows its new value on the passive tree");
+			// And a changed range of an item modifier has to reach crafting.
+			const affixes = (await sessions.call<any>(created.id, "items.affixes", { base: "Gold Amulet", itemLevel: 82, search: "Spell Damage" })).result;
+			check(affixes.families.some((family: any) => family.best.text === "(42-48)% increased Spell Damage"), "Spell Damage on amulets rolls its new range when crafting");
+			await sessions.remove(created.id);
+		}
 	});
 }
 

@@ -24,9 +24,14 @@ local function world()
 		},
 	}
 	for level = 1, 20 do
-		data.skills.Fire.levels[level] = { cooldown = 4, storedUses = 3, baseMultiplier = level }
+		data.skills.Fire.levels[level] = { cooldown = 4, storedUses = 3, baseMultiplier = level, cost = { Mana = level } }
 		data.skills.Fire.statSets[1].levels[level] = { level * 10, level * 20 }
 	end
+	data.skills.Fire.qualityStats = { { "old_quality", 1, { } } }
+	data.itemMods = { Item = { Ring1 = { "(8-12)% increased Fire Damage" } } }
+	local tree = { nodes = { [7] = { sd = { "10% Old", "5% Older" } } } }
+	function tree:ProcessStats(node) node.read = (node.read or 0) + 1 end
+	__mainObject__ = { main = { tree = { ["1_0"] = tree } } }
 	modLib = { parseMod = function(line)
 		local value = line:match("^%+(%d+)%% to Old$")
 		if value then return { { name = "Old", value = tonumber(value) } } end
@@ -72,6 +77,28 @@ for _, pair in ipairs(data.skills.Fire.statSets[1].constantStats) do const[pair[
 equal("a dropped stat is gone", const.old_time, nil)
 equal("a new stat is there", const.new_time, 400)
 equal("a fixed value is changed", const.radius, 30)
+
+result = install({ { about = "a", skill = "Fire", level = "cost.Mana", points = { { 20, 20, 10 } }, round = true } })
+equal("a cost inside a level is changed", data.skills.Fire.levels[20].cost.Mana, 10)
+equal("and rounded to the nearest whole number", data.skills.Fire.levels[5].cost.Mana, 3)
+
+result = install({ { about = "a", skill = "Fire", quality = { "new_quality", 1.5 }, was = { "old_quality", 1 } }, { about = "b", skill = "Fire", quality = { "new_quality", 1.5 }, was = { "old_quality", 1 } } })
+equal("the quality of a gem gives something else", data.skills.Fire.qualityStats[1][1], "new_quality")
+equal("as much as asked", data.skills.Fire.qualityStats[1][2], 1.5)
+equal("and only once", result.skipped[1] and result.skipped[1].reason, "the data already has the new value")
+
+result = install({ { about = "a", affix = "Ring1", was = "(8-12)% increased Fire Damage", value = "(12-14)% increased Fire Damage" }, { about = "b", affix = "Ring1", was = "(1-2)% increased Fire Damage", value = "(3-4)% increased Fire Damage" } })
+equal("an item modifier gets its new range", data.itemMods.Item.Ring1[1], "(12-14)% increased Fire Damage")
+equal("a modifier whose old range is gone is left out", result.skipped[1] and result.skipped[1].reason, "the old value is not there")
+
+result = install({ { about = "a", passive = 7, was = "10% Old", value = "20% Old" }, { about = "b", passive = 7, was = "5% Older" }, { about = "c", passive = 7, after = "20% Old", value = "1 New" }, { about = "d", passive = 7, was = "10% Old", value = "20% Old" }, { about = "e", passive = 8, was = "x", value = "y" } })
+local node = __mainObject__.main.tree["1_0"].nodes[7]
+equal("a line of a passive is changed", node.sd[1], "20% Old")
+equal("a line is added after another one", node.sd[2], "1 New")
+equal("a line is taken out", #node.sd, 2)
+equal("the passive is read again after each change", node.read, 3)
+equal("a change that is there already is left out", result.skipped[1] and result.skipped[1].reason, "the passive already has the new line")
+equal("so is a passive that does not exist", result.skipped[2] and result.skipped[2].reason, "the passive does not exist in this data")
 
 local map = { { name = "Damage" } }
 result = install({ { about = "a", stat = "renamed", map = map }, { about = "b", stat = "known", map = map }, { about = "c", stat = "renamed", map = map, skills = { "Help" } }, { about = "d", stat = "absent", map = map, skills = { "Help" } } })

@@ -1,92 +1,117 @@
--- Variant "notes": the released version with the changes of patch 1.0.0 put in by hand and by script
--- from the patch notes. The developers' unreleased data is not used.
+-- Variant "notes": the released version 0.27.0 with the numbers of patch 1.0.1, entered by hand from
+-- its patch notes (23 December 2026). The developers' unreleased data is not used.
 --
--- Covers existing skills, support gems and minions. It cannot cover what the patch notes only
--- announce without numbers: new gems, new item bases, new unique items, rolls of item modifiers.
+-- Covers values of existing skills, support gems, passives, item modifiers and item bases. It cannot
+-- cover what the patch notes only describe: new gems, new items, new passives and connections, new
+-- behaviour of skills, and changes without a number. Where the patch notes give an approximate
+-- number ("about 33%"), that number is used and the description says so.
+--
+-- Every entry names the old value as it is in 0.27.0. Once a release has the new data, the entry
+-- finds its old value no longer and drops out by itself.
 return function(make)
-	local mod, flag = make.mod, make.flag
+	local mod = make.mod
 	local list = {
-		title = "Release with patch notes",
-		about = "The released version with the changes of patch 1.0 to existing skills and support gems, entered from the patch notes. New gems and new items are missing.",
+		title = "Release with patch 1.0.1",
+		about = "The released version 0.27.0 with the numbers of patch 1.0.1 to existing skills, support gems, passives and item modifiers, entered from the patch notes. New gems, new items and new passives are missing.",
 	}
 	local function add(about, what, change)
 		change.about, change.what, change.source = about, what, "notes"
 		list[#list + 1] = change
 	end
+	local function nameOf(id) return data.skills[id] and data.skills[id].name or id end
 
-	for _, change in ipairs(require("changes.notes_data")) do
-		change.source = "notes"
-		change.what = change.what or (change.const or change.stat or change.level or change.field or "value") .. " changed"
-		list[#list + 1] = change
+	-- ------------------------------------------------------------ skills
+	for _, entry in ipairs({
+		{ "FragmentationRoundsPlayer", 47, 0.10 }, { "IceShardsPlayer", 9, 0.33 }, { "RapidShotPlayer", 10, 0.50 },
+		{ "GalvanicRoundsPlayer", 18, 0.62 }, { "ArmourPiercingBoltsPlayer", 17, 0.59 }, { "ShockburstShardsPlayer", 44, 0.20 },
+	}) do
+		add(nameOf(entry[1]), string.format("Mana cost about %d%% lower", entry[3] * 100), { skill = entry[1], level = "cost.Mana", points = { { 20, entry[2], entry[2] * (1 - entry[3]) } }, round = true })
 	end
-
-	-- ------------------------------------------------------------ Added Attack Time, and what it replaces
-	data.skillStatMap["web_added_attack_time_ms"] = { mod("Speed", "BASE", nil, ModFlag.Attack), div = 1000 }
-	for _, entry in ipairs(require("changes.attack_time")) do
-		local name = data.skills[entry[1]] and data.skills[entry[1]].name or entry[1]
-		for _, set in ipairs(data.skills[entry[1]] and data.skills[entry[1]].statSets or { }) do
-			for _, pair in ipairs(set.constantStats or { }) do
-				if pair[1] == "total_attack_time_+_ms" then
-					add(name, "Total Attack Time removed", { skill = entry[1], set = set.label, drop = "total_attack_time_+_ms" })
-					break
+	add("Streamlined Rounds", "No longer raises the mana cost (was 120%)", { skill = "SupportStreamlinedRoundsPlayer", remove = { "manaMultiplier" } })
+	for id, effect in pairs(data.skills) do
+		if tostring(effect.description):find("Molten Fissure", 1, true) then
+			for _, set in ipairs(effect.statSets or { }) do
+				for _, pair in ipairs(set.constantStats or { }) do
+					if pair[1] == "active_skill_aftershock_damage_+%_final" and pair[2] == -70 then
+						add(effect.name, "Aftershocks deal 40% less damage (was 70% less)", { skill = id, set = set.label, const = "active_skill_aftershock_damage_+%_final", was = -70, value = -40 })
+					end
 				end
 			end
 		end
-		add(name, entry[2] .. " seconds Added Attack Time", { skill = entry[1], const = "web_added_attack_time_ms", value = entry[2] * 1000 })
 	end
-	for _, id in ipairs({ "WhirlingAssaultPlayer" }) do add("Whirling Assault", "Attack speed penalty removed", { skill = id, remove = { "attackSpeedMultiplier" } }) end
-	for _, id in ipairs({ "CometPlayer", "LightningConduitPlayer", "SkyfallPlayer", "HisFoulEmergencePlayer" }) do
-		add(data.skills[id] and data.skills[id].name or id, "No longer has +1 second to Total Cast Time", { skill = id, drop = "total_cast_time_+_ms" })
+	add("Cyclone", "About 28% more base damage", { skill = "CyclonePlayer", level = "baseMultiplier", points = { { 1, 0.18, 0.18 * 1.28 }, { 20, 0.56, 0.56 * 1.28 } } })
+	add("Fire Trap", "160% to 449% of attack damage at gem levels 5 to 20 (was 158% to 398%)", { skill = "FireTrapPlayer", level = "baseMultiplier", points = { { 5, 1.58, 1.60 }, { 20, 3.98, 4.49 } } })
+	add("Poison Trap", "The explosion has 100% more Flammability Magnitude", { skill = "PoisonTrapPlayer", set = "Explosion", const = "active_skill_ignite_chance_+%_final", value = 100 })
+	add("Multitrap", "2 additional traps (was 1)", { skill = "SupportMultiTrapPlayer", const = "base_number_of_additional_traps_to_attempt_to_throw", was = 1, value = 2 })
+	add("Multitrap", "20% less damage (was 30% less)", { skill = "SupportMultiTrapPlayer", const = "support_clustertrap_damage_+%_final", was = -30, value = -20 })
+	add("Contingency Plan", "2 additional traps (was 1)", { skill = "ContingencyPlanPlayer", const = "contingency_plan_additional_traps_to_attempt_to_throw", was = 1, value = 2 })
+	add("Backstab of Shadow Extraction", "197% to 374% of attack damage at gem levels 7 to 20 (was 147% to 281%)", { skill = "ShadowExtractionBackstabPlayer", level = "baseMultiplier", points = { { 7, 1.47, 1.97 }, { 20, 2.81, 3.74 } } })
+	for _, id in ipairs({ "TriggeredBladePillarPlayer", "TriggeredBladePillarOnHitPlayer", "WeaponmasterTriggeredBladePillarPlayer", "TriggeredBuriedBladeFromFrenzyChargePlayer" }) do
+		add(nameOf(id), "Up to 12 Buried Blades (was 10)", { skill = id, const = "base_maximum_number_of_blade_pillars_allowed", was = 10, value = 12 })
 	end
-	add("His Foul Emergence", "2.4 seconds Base Cast Time", { skill = "HisFoulEmergencePlayer", field = "castTime", was = 1, value = 2.4 })
+	add("Intimidate", "7 shockwaves at gem level 20 (was 5 at every level; the value of level 20 is used for all levels)", { skill = "IntimidatePlayer", const = "insulting_cry_max_triggered_shockwaves_per_action", was = 5, value = 7 })
+	add("Worldcutter", "15% more damage", { skill = "WorldcutterPlayer", level = "baseMultiplier", points = { { 1, 0.8, 0.92 }, { 20, 2.9, 3.335 } } })
+	add("Worldcutter", "The Blood Pools of Blood-Enhanced deal 40% more damage", { skill = "WorldcutterPlayer", set = "Blood-Enhanced", stat = "base_physical_damage_to_deal_per_minute", points = { { 1, 130, 182 }, { 20, 7580, 10612 } } })
+	for _, id in ipairs({ "MeleeSwordSwordPlayer", "MeleeSwordShieldPlayer" }) do
+		add("Sword Slash", "Sand Disks reach 91% damage effectiveness at gem level 20 (was 78%, level 1 unchanged)", { skill = id, set = "Sand Disk", level = "baseMultiplier", points = { { 1, 0.25, 0.25 }, { 20, 0.78, 0.91 } } })
+	end
+	add("Living Bomb", "Quality gives 30% more Ignite Magnitude at 20% (was 20% more Flammability Magnitude)", { skill = "LivingBombPlayer", quality = { "active_skill_ignite_effect_+%_final", 1.5 }, was = { "active_skill_ignite_chance_+%_final", 1 } })
+	for _, set in ipairs({ "Extraction", "Blades", "Enhanced Blades" }) do
+		add("Blade Vortex", "35% less movement speed while channelling (was 70%)", { skill = "BladeVortexPlayer", set = set, const = "movement_speed_+%_final_while_performing_action", was = -70, value = -35 })
+	end
+	for _, set in ipairs({ "Blades", "Enhanced Blades" }) do
+		add("Blade Vortex", "Blades last 85% longer against Normal and Magic enemies (was 65%)", { skill = "BladeVortexPlayer", set = set, const = "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability", was = -65, value = -85 })
+		add("Blade Vortex", "Each blade lasts one more hit", { skill = "BladeVortexPlayer", set = set, stat = "blade_vortex_maximum_number_of_hits_per_blade", points = { { 1, 5, 6 }, { 20, 8, 9 } }, whole = true })
+	end
 
-	add("Spectres, Tamed Beasts", "Damage calculated like for other minions: their level factor only counts for the base damage of attacks, added attack damage counts times the monster's damage factor", { rule = "monster damage" })
+	-- ------------------------------------------------------------ passives
+	add("Adaptive Skin", "+2% to Maximum Resistances (was +1%)", { passive = 43250, was = "+1% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently", value = "+2% to Maximum Resistances of each Elemental Damage Type you have been Hit with Recently" })
+	add("Burnout", "Also +1 to Level of all Fire Skills", { passive = 35324, after = "Ignites you inflict deal Damage 15% faster", value = "+1 to Level of all Fire Skills" })
+	add("Firestarter", "Enemies Ignited by you have -15% to Fire Resistance (was -5%)", { passive = 54911, was = "Enemies Ignited by you have -5% to Fire Resistance", value = "Enemies Ignited by you have -15% to Fire Resistance" })
+	for _, entry in ipairs({ { 62963, "Flamewalker", "Fire", "40% reduced Magnitude of Ignite on you" }, { 48699, "Frostwalker", "Cold", "40% reduced Effect of Chill on you" }, { 13515, "Stormwalker", "Lightning", "40% reduced effect of Shock on you" } }) do
+		add(entry[2], "Also a smaller movement speed penalty from " .. entry[3] .. " Skills", { passive = entry[1], after = entry[4], value = "5% reduced Movement Speed Penalty from using " .. entry[3] .. " Skills while moving" })
+	end
+	add("Potent Incantation", "25% increased Spell Damage (was 30%)", { passive = 19125, was = "30% increased Spell Damage", value = "25% increased Spell Damage" })
+	add("Potent Incantation", "No longer reduces Cast Speed", { passive = 19125, was = "5% reduced Cast Speed" })
+	add("Potent Incantation", "Also cheaper Spells on Low Mana", { passive = 19125, after = "25% increased Spell Damage", value = "25% increased Mana Cost Efficiency of Spells while on Low Mana" })
+	local entwined = "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+	add("Entwined Realities", "Very Large radius (was Medium)", { line = "^Non%-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree$", example = entwined,
+		like = function() return { mod("AllocateFromNodeRadius", "LIST", { from = "Keystone", radiusIndex = 4, to = { "Notable", "Normal" } }) } end })
+	add("Entwined Realities", "Very Large radius (was Medium)", { passive = 32905, was = "Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree", value = entwined })
 
-	-- ------------------------------------------------------------ skills
-	for _, id in ipairs({ "FlameblastPlayer", "EyeOfWinterPlayer", "SnapPlayer", "LightningConduitPlayer" }) do
-		add(data.skills[id] and data.skills[id].name or id, "Cooldown removed", { skill = id, remove = { "cooldown", "storedUses" } })
+	-- ------------------------------------------------------------ item modifiers (existing items change with a Divine Orb)
+	for _, entry in ipairs({
+		{ "FireDamagePercent", "Fire", { "(8-12)", "(12-14)" }, { "(13-17)", "(15-18)" }, { "(18-22)", "(19-23)" }, { "(23-28)", "(24-28)" } },
+		{ "ColdDamagePercent", "Cold", { "(8-12)", "(12-14)" }, { "(13-17)", "(15-18)" }, { "(18-22)", "(19-23)" }, { "(23-28)", "(24-28)" } },
+		{ "LightningDamagePercent", "Lightning", { "(8-12)", "(12-14)" }, { "(13-17)", "(15-18)" }, { "(18-22)", "(19-23)" }, { "(23-28)", "(24-28)" } },
+		{ "ChaosDamagePercent", "Chaos", { "(8-12)", "(12-14)" }, { "(13-17)", "(15-18)" }, { "(18-22)", "(19-23)" }, { "(23-28)", "(24-28)" } },
+	}) do
+		for tier = 1, 4 do
+			local was, value = entry[2 + tier][1], entry[2 + tier][2]
+			add("Ring modifier " .. entry[1] .. tier, value .. "% increased " .. entry[2] .. " Damage (was " .. was .. "%)", { affix = entry[1] .. tier, was = was .. "% increased " .. entry[2] .. " Damage", value = value .. "% increased " .. entry[2] .. " Damage" })
+		end
 	end
-	add("Electrocuting Arrow", "Hits against Targets with Attached Rods gain 20% of Damage as Extra Lightning Damage by default", { skill = "ElectrocutingArrowPlayer", const = "electrocuting_arrow_%_damage_gained_as_extra_lightning_on_debuffed_target", value = 20 })
-	add("Snap", "No longer 50% more damage for explosions from a Unique Enemy", { skill = "SnapPlayer", drop = "snap_damage_+%_final_if_created_from_unique" })
-	add("Snipe", "No longer more damage for explosions from a Unique Enemy", { skill = "SnipePlayer", drop = "snipe_damage_+%_final_if_created_from_unique" })
-	add("Rampage", "About 6% more damage", { skill = "BearRampagePlayer", level = "baseMultiplier", points = { { 1, 0.75, 0.795 }, { 20, 3.06, 3.244 } } })
-	add("Wing Blast", "About 10% more damage", { skill = "WingBlastPlayer", set = "Shockwave", level = "baseMultiplier", points = { { 1, 1.75, 1.925 }, { 20, 6.34, 6.974 } } })
-	-- The patch notes say 632% at gem level 20. The game's own data has 347%, as poe2db shows it.
-	add("Stormblast Bolts", "Explosion damage changed (patch notes and game disagree; the game's value is used)", { skill = "StormblastBoltsPlayer", set = "Explosion", level = "baseMultiplier", points = { { 9, 2.22, 1.64 }, { 20, 4.7, 3.47 } } })
-	for _, id in ipairs({ "TriggeredFanTheFlamesPlayer", "TriggeredFanTheFlamesPlayerTwo" }) do
-		add("Fan the Flames", "Cooldown 0.1 seconds (patch notes and game disagree; the game's value is used)", { skill = id, level = "cooldown", points = { { 1, 0.5, 0.1 } } })
+	for tier, range in ipairs({ { "(9-14)", "(14-18)" }, { "(15-20)", "(19-23)" }, { "(21-26)", "(24-28)" }, { "(27-32)", "(29-34)" }, { "(33-38)", "(35-41)" }, { "(39-45)", "(42-48)" } }) do
+		add("Amulet modifier SpellDamage" .. tier, range[2] .. "% increased Spell Damage (was " .. range[1] .. "%)", { affix = "SpellDamage" .. tier, was = range[1] .. "% increased Spell Damage", value = range[2] .. "% increased Spell Damage" })
 	end
-	add("Glacial Cascade", "Consumes Freeze to deal 250 to 345% more Damage, also against Unique Enemies", { skill = "GlacialCascadePlayer", const = "active_skill_consume_enemy_freeze_to_gain_damage_against_unique_+%_final", was = 425, value = 345 })
-	add("Glacial Cascade", "Consumes Freeze to deal 250 to 345% more Damage", { skill = "GlacialCascadePlayer", const = "active_skill_consume_enemy_freeze_to_gain_damage_against_non_unique_+%_final", was = 250, value = 345 })
-	add("Incendiary Shot", "Ignites deal Damage 200% more rapidly (before: faster)", { skill = "IncendiaryShotPlayer", stat = "faster_burn_%", map = { mod("IgniteFaster", "MORE", nil) }, replace = true, skills = { "IncendiaryShotPlayer" } })
-	add("Leylines", "More damage, no longer only Spells", { stat = "skill_leylines_spell_damage_+%_final", map = { mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }) }, replace = true, skills = { "LeylinesPlayer" } })
-	add("Charge Regulation", "27 to 30% increased Critical Hit Chance (before: more)", { stat = "charge_mastery_crit_chance_+%_final_with_power_charges", map = { mod("CritChance", "INC", nil, 0, 0, { type = "StatThreshold", stat = "PowerCharges", threshold = 1 }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charge Infusion" }), mult = 1.14 }, replace = true, skills = { "ChargeRegulationPlayer" } })
-	add("Charge Regulation", "18 to 19% increased Skill Speed", { skill = "ChargeRegulationPlayer", stat = "charge_mastery_skill_speed_+%_with_frenzy_charges", points = { { 14, 24, 18 }, { 20, 25, 19 } } })
-	add("Skeletal Brute", "20% more damage", { minion = "RaisedSkeletonBrute", field = "damage", was = 2, value = 2.4 })
 
-	-- ------------------------------------------------------------ support gems
-	for _, entry in ipairs({ { "SupportBrutalityPlayer", "Brutality I", 25 }, { "SupportBrutalityPlayerTwo", "Brutality II", 30 } }) do
-		add(entry[2], "Gain " .. entry[3] .. "% of Damage as Extra Physical Damage, 50% less Elemental Damage", { stat = "support_brutality_physical_damage_+%_final", map = { mod("DamageGainAsPhysical", "BASE", nil) }, replace = true, skills = { entry[1] } })
-		add(entry[2], "50% less Elemental Damage instead of none", { stat = "deal_no_elemental_damage", map = { mod("ElementalDamage", "MORE", nil), value = -50 }, replace = true, skills = { entry[1] } })
-		add(entry[2], "Chaos Damage is allowed", { skill = entry[1], drop = "base_deal_no_chaos_damage" })
+	-- ------------------------------------------------------------ item bases (the list is keyed by the game's ids)
+	local keys = { }
+	for key, base in pairs(data.itemBases) do
+		if base.name == "Runeforged Exquisite Vest" then
+			add(base.name, "340 Evasion (was 187)", { base = key, path = { "armour" }, field = "Evasion", was = 187, value = 340 })
+			add(base.name, "No Energy Shield (was 58, a bug)", { base = key, path = { "armour" }, field = "EnergyShield", was = 58, value = nil })
+		end
+		if base.type == "Body Armour" and base.req and base.req.level == 54 then keys[#keys + 1] = key end
 	end
-	add("Crescendo II", "25% increased Attack Speed (before: 15% more)", { stat = "support_crescendo_non_final_strike_attack_speed_+%_final", map = { mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "Condition", var = "FinalStrike", neg = true }), value = 25 }, replace = true, skills = { "SupportCrescendoPlayerTwo" } })
-	add("Derange", "30% more non-Ailment Damage over time, no longer by Intelligence", { stat = "support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence", map = { mod("Damage", "MORE", nil, ModFlag.Dot), value = 30 }, replace = true, skills = { "SupportDerangePlayer" } })
-	add("Derange", "No Energy Shield cost by Intelligence", { skill = "SupportDerangePlayer", drop = "gain_energy_shield_cost_equal_to_intelligence" })
-	add("Pursuit III", "35% more Melee Damage", { skill = "SupportPursuitPlayerThree", const = "support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds", was = 30, value = 35 })
-	add("Morgana's Tempest", "No longer 35% less Damage", { skill = "SupportMorganasTempestPlayer", drop = "support_approaching_storms_damage_+%_final" })
-	add("Withering Touch", "No longer 25% less Damage", { skill = "SupportWitheringTouchPlayer", drop = "support_withering_touch_damage_+%_final" })
-	add("Spectral Volley", "No longer less Damage for the other Projectiles", { skill = "SupportSpectralVolleyPlayer", drop = "support_spectral_arrows_damage_+%_final_with_non_spectral_projectiles" })
-	for _, entry in ipairs({ { "SupportProjectileDecelerationPlayer", "Heavy Projectiles I", 10 }, { "SupportProjectileDecelerationPlayerTwo", "Heavy Projectiles II", 15 } }) do
-		add(entry[2], entry[3] .. "% more Damage with Projectiles", { skill = entry[1], const = "web_projectile_damage_+%_final", value = entry[3] })
-	end
-	data.skillStatMap["web_projectile_damage_+%_final"] = { mod("Damage", "MORE", nil, ModFlag.Projectile) }
-	for _, entry in ipairs({ { "SupportSwiftAfflictionPlayer", "Swift Affliction I" }, { "SupportSwiftAfflictionPlayerTwo", "Swift Affliction II" } }) do
-		add(entry[2], "30% more Damaging Ailment magnitude", { skill = entry[1], const = "web_damaging_ailment_magnitude_+%_final", value = 30 })
-	end
-	data.skillStatMap["web_damaging_ailment_magnitude_+%_final"] = { mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)) }
-	for _, entry in ipairs({ { "SupportMysticismPlayer", "Mysticism I", 15 }, { "SupportMysticismPlayerTwo", "Mysticism II", 20 } }) do
-		add(entry[2], entry[3] .. "% more Spell Damage while on full Energy Shield (before: increased)", { stat = "support_spell_damage_spirit_cost_spell_damage_+%_on_full_energy_shield", map = { mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "Condition", var = "FullEnergyShield" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Mysticism" }), value = entry[3] }, replace = true, skills = { entry[1] } })
+	table.sort(keys)
+	for _, key in ipairs(keys) do
+		for _, attribute in ipairs({ "str", "dex", "int" }) do
+			local was = data.itemBases[key].req[attribute]
+			if was then
+				add(data.itemBases[key].name, "About 8% lower attribute requirement", { base = key, path = { "req" }, field = attribute, was = was, value = math.floor(was * 0.92 + 0.5) })
+			end
+		end
 	end
 	return list
 end
