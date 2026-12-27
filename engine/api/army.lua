@@ -150,12 +150,14 @@ end
 local rateAsEngine
 
 local function rate(unit, index, part, override, lines)
-	return minionDamage.withFittingSupports(function()
-		-- Spectres and tamed beasts by the rule of patch 1.0, see minion_damage.lua.
-		if unit.monster then
-			return minionDamage.during(build.calcsTab.calcs, function() return rateAsEngine(unit, index, part, override, lines) end)
-		end
-		return rateAsEngine(unit, index, part, override, lines)
+	return minionDamage.withLostAttackSpeed(function()
+		return minionDamage.withFittingSupports(function()
+			-- Spectres and tamed beasts by the rule of patch 1.0, see minion_damage.lua.
+			if unit.monster then
+				return minionDamage.during(build.calcsTab.calcs, function() return rateAsEngine(unit, index, part, override, lines) end)
+			end
+			return rateAsEngine(unit, index, part, override, lines)
+		end)
 	end)
 end
 
