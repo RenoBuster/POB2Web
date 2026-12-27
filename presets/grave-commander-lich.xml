@@ -517,14 +517,14 @@ Implicits: 2
 	<Notes>
 		Grave Commander - Witch, Lich, level 90 (built by the assistant with the calculator only)
 
-Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0. Version 0.28.1 gives the same numbers for the finished build.
+Game data: the numbers of the army and what the minions survive come from Path of Building 0.28.1. Those marked (0.26.0) are older and count no Shock; they would be about 1.6% higher.
 
 How it plays: your Skeletal Snipers, the Arsonist and the Brute fight on their own. You give commands all the time: Command: Gas Arrow with the Snipers whenever one is ready, and Command: Explosive Demise with the Arsonist as soon as a gas cloud lies on the target. Because of Sacrificial Lamb II the Arsonist blows up a Skeletal Warrior instead of itself. The explosion is a Detonator and sets off every gas cloud it reaches. When a command is free, use Command: Death Storm with the Storm Mage.
 
 Why it works: every command can add a Puppet Master stack and can start Archon of Undeath, and both make the next commands faster and stronger. So do not stop giving commands.
 
 Numbers
-- Army DPS 365,748. 317,455 of it are exploding gas clouds.
+- Army DPS 371,705. 322,626 of it are exploding gas clouds. The Storm Mage Shocks the target 8% of the time, which is in that number; without it 365,748.
 - What your minions survive: an elemental hit of 2,515 (Skeletal Sniper), 5,094 (Skeletal Brute). That is little: the Vaal Guards of other players survive 7,000 and more at level 80 to 90. If your Snipers die a lot, put points into Silent Guardian, Crystalline Flesh and Restless Dead.
 - Effective hit pool 19,548, Energy Shield 6,250, Life 1,654. Elemental resistances 75%, chaos 72%.
 - Spirit 291 of 292.
@@ -538,11 +538,11 @@ Ascendancy: Necromantic Conduit, Blackened Heart, Soulless Form, Eternal Life.
 
 Know before you play
 - Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes.
-- The biggest open question: the model gives each Sniper its own cooldown for Gas Arrow. If all Snipers share one, it is 174,013.
-- If you give only half as many commands: 207,818. If half of the explosions miss: 228,015. With no commands at all: 67,651. Without Archon of Undeath and Puppet Master: 165,584.
+- The biggest open question: the model gives each Sniper its own cooldown for Gas Arrow. If all Snipers share one, it is 176,847.
+- If you give only half as many commands: 211,203. If half of the explosions miss: 231,729. With no commands at all: 68,753. Without Archon of Undeath and Puppet Master: 167,744.
 - Mana: commands cost 212 per second, you regenerate 188. The 828 mana last for about 34 seconds without a break, then use a mana flask or pause.
-- Option: Multishot II instead of Concentrated Area in Skeletal Sniper makes three clouds per command. 538,012 if all three reach the target, 220,167 if only one does. Better against packs and very large bosses.
-- Option: 6 Skeletal Snipers without the Storm Mage and the Cleric, 336,788.
+- Option: Multishot II instead of Concentrated Area in Skeletal Sniper makes three clouds per command. 538,012 if all three reach the target, 220,167 if only one does (0.26.0). Better against packs and very large bosses.
+- Option: 6 Skeletal Snipers without the Storm Mage and the Cleric, 336,788 (0.26.0).
 - Only level 90 was checked. This is not a levelling plan.
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
