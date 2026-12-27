@@ -17,23 +17,6 @@
 		<PlayerStat stat="CullingDPS" value="0"/>
 		<PlayerStat stat="ReservationDPS" value="0"/>
 		<PlayerStat stat="CombinedDPS" value="0"/>
-		<PlayerStat stat="ManaCost" value="0"/>
-		<PlayerStat stat="ManaPercentCost" value="0"/>
-		<PlayerStat stat="ManaPerSecondCost" value="0"/>
-		<PlayerStat stat="ManaPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="LifeCost" value="0"/>
-		<PlayerStat stat="LifePercentCost" value="0"/>
-		<PlayerStat stat="LifePerSecondCost" value="0"/>
-		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
-		<PlayerStat stat="ESCost" value="0"/>
-		<PlayerStat stat="ESPercentCost" value="0"/>
-		<PlayerStat stat="ESPerSecondCost" value="0"/>
-		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="WardCost" value="0"/>
-		<PlayerStat stat="WardPercentCost" value="0"/>
-		<PlayerStat stat="WardPerSecondCost" value="0"/>
-		<PlayerStat stat="RageCost" value="0"/>
-		<PlayerStat stat="SoulCost" value="0"/>
 		<PlayerStat stat="Str" value="52"/>
 		<PlayerStat stat="ReqStr" value="45"/>
 		<PlayerStat stat="Dex" value="17"/>
@@ -1580,7 +1563,7 @@ Look for, in this order:
 	<Notes>
 		Vaal Guard Battery - Witch, Infernalist, from level 1 to the endgame (built by the assistant with the calculator, then checked against what other players do)
 
-Game data: all numbers come from Path of Building 0.27.0.
+Game data: the numbers come from Path of Building 0.28.1. Those marked (0.27.0) were not measured again; they move by less than 1%.
 
 How it plays: from level 43 on your army works alone. Up to eight Vaal Guards throw Explosive Grenades, three at a time, an Infernal Hound, Ravenous Swarm and the two Skeletal Warriors of the sceptre fight next to them, and a Demon Magus curses the enemies for you. From level 80 on a Skeletal Storm Mage Shocks what lives longer, and everyone deals more damage to it. The only thing you cast is Pain Offering, in long fights. Stay within 4 metres of the enemies for Ravenous Swarm, or have one more Vaal Guard instead and keep your distance.
 
@@ -1596,17 +1579,17 @@ Share, &quot;Follow it in the game&quot; turns all this into a file for the buil
 Where to get the spectre: bind a Vaal Guard that throws grenades. According to the game data it lives in the Library of Kamasa and in Utzaal (both Act 3) and in maps. Several monsters are called Vaal Guard; this is the one with Explosive Grenade and Oil Grenade.
 
 Numbers at level 90
-- Army DPS 607,441 against a boss: 472,899 from 7 Vaal Guards, 107,838 from Ravenous Swarm, 17,714 from the Infernal Hound.
-- The Storm Mage Shocks a boss 53% of the time, which is in that number. Against enemies that die before he does it is 524,315. With an eighth Vaal Guard instead of him: 549,538.
-- What your minions survive: an elemental hit of 36,249 (Vaal Guard), 38,271 (Infernal Hound), 32,792 (Ravenous Swarm).
+- Army DPS 603,091 against a boss: 472,899 from 7 Vaal Guards, 103,488 from Ravenous Swarm, 17,714 from the Infernal Hound.
+- The Storm Mage Shocks a boss 53% of the time, which is in that number. Against enemies that die before he does it is 520,560. With an eighth Vaal Guard instead of him: 545,783.
+- What your minions survive: an elemental hit of 36,249 (Vaal Guard), 38,271 (Infernal Hound), 42,629 (Ravenous Swarm).
 - Effective hit pool 22,828 against the strongest bosses, 31,174 against normal monsters that your Demon Magus has cursed. Energy Shield 7,954, Life 1,698. Elemental resistances 75%, chaos 54%.
 - 401 of 412 Spirit are in use. Each Vaal Guard costs 45, the Storm Mage 34, the Skeletal Cleric 17.
-- On the way, with the gear of each stage: 44 at level 8, 356 at level 11, 1,187 at level 20, 3,126 at level 30, 8,998 at level 42, 15,253 at level 43, 27,204 at level 50, 165,748 at level 65, 419,386 at level 80. That is the life of 5 to 6 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
+- On the way, with the gear of each stage: 44 at level 8, 373 at level 11, 1,244 at level 20, 3,319 at level 30, 8,998 at level 42, 15,934 at level 43, 27,204 at level 50, 164,446 at level 65, 416,415 at level 80. That is the life of 5 to 6 normal monsters of your level every second between level 11 and 42, and 10 or more from level 43 on.
 
 How you stay alive
-- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage, unique bosses less of that. Without it the effective hit pool is 21,622 instead of 31,174 against normal monsters and 19,185 instead of 22,828 against bosses. With Vulnerability instead you deal 635,240.
+- Enfeeble, cast by the Demon Magus: cursed monsters deal about a quarter less damage, unique bosses less of that. Without it the effective hit pool is 21,622 instead of 31,174 against normal monsters and 19,185 instead of 22,828 against bosses. With Vulnerability instead you deal 630,844.
 - Charms with Guard: Ruby and Thawing in the endgame. They are not in the numbers.
-- If you still die a lot: one Vaal Guard less (539,885) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
+- If you still die a lot: one Vaal Guard less (535,534) and Convalescence for its Spirit. It starts your Energy Shield recharge at once and keeps it going while you are hit. That is not in the numbers either.
 
 Quest rewards with a choice, as they are set here
 - Clan Relics (Act 2): more Charm charges. Venom Draught (Act 3): Mana Regeneration, for Pain Offering and the Demon Magus. Karui Lesson (Act 4): Energy Shield. The three Tattoos (Act 4): one of each attribute, or a resistance if you are short of it.
@@ -1614,7 +1597,7 @@ Quest rewards with a choice, as they are set here
 Strength, Dexterity, Intelligence
 - The tree gives exactly what gems and gear of this plan need: 52 Strength, 17 Dexterity, 167 Intelligence. Attributes on your own items change that. In the game, every small attribute passive says how much you need at that point and what to choose instead.
 
-Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no gem quality, no lineage supports. The sets for lower levels hold what you can find there. Two magic Sapphires sit in the jewel sockets; without them and the two sockets it is 565,201.
+Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no gem quality, no lineage supports. The sets for lower levels hold what you can find there. Two magic Sapphires sit in the jewel sockets; without them and the two sockets it is 565,201 (0.27.0).
 
 Notable passives: Insightfulness, Illuminated Crown, Pure Energy, Melding, Power of the Dead, Dampening Shield, Growing Swarm, Silent Guardian, Heavy Buffer, Entropic Incarnation, Grip of Evil, Lord of Horrors, Dead can Dance, Holy Protector, Bringer of Order, Armed Force, Raw Destruction, Relentless Fallen, Crystalline Flesh, Patient Barrier, Living Death.
 Ascendancy: Loyal Hellhound, Vassal of K&apos;Tash, Altered Flesh, Beidat&apos;s Will.
@@ -1631,9 +1614,9 @@ Do others play this? (poe.ninja, league Conquerors of Wraeclast, 13 and 14 Decem
 
 Know before you play
 - Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes. It has nobody hitting back.
-- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 296,639.
+- The biggest open question: the model lets all three grenades of a throw hit. They bounce and take 1.5 seconds to explode, so a moving target gets less. If only one of three hits, it is 292,289.
 - If you keep your distance, Ravenous Swarm does nothing: 499,603. With an eighth Vaal Guard instead of it and the Cleric: 532,841.
-- Without Pain Offering: 465,720. Without the Skeletal Cleric: 576,731.
+- Without Pain Offering: 463,044. Without the Skeletal Cleric: 572,405.
 - Danse Macabre makes Pain Offering stronger but needs two Skeletons. With only one alive Pain Offering does nothing.
 - Mana: Pain Offering costs about 85, you regenerate 48 per second. How often the Demon Magus casts is not in the data; if your mana runs dry, take the curse out of him.
 
@@ -1672,7 +1655,7 @@ If you die a lot: one Vaal Guard less, and Convalescence for its Spirit. Press i
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="20" nameSpec="Ravenous Swarm" note="Take it out at level 43 for one more Vaal Guard, and put it back in at about level 60, when the Spirit is enough for both. It fights by itself, but only enemies within 4 metres of you. If you would rather keep your distance, have one more Vaal Guard instead." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMastery" level="1" nameSpec="Minion Mastery" quality="0" skillId="SupportMinionMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMasterySupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
 			</Skill>
@@ -1823,7 +1806,7 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="8" nameSpec="Ravenous Swarm" note="From your second Uncut Spirit Gem. It fights by itself, but only enemies within 4 metres of you. Stay close to the fight." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempo" level="1" nameSpec="Rapid Attacks I" quality="0" skillId="SupportRapidAttacksPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RapidAttacksSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ConcentratedAreaSupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="2" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" level="8" nameSpec="Skeletal Arsonist" note="Raging Spirits and Ravenous Swarm come first, for 30 Spirit each. Put these on what is left, at about 44 Spirit each: none if you have 100 Spirit, 1 with 130, 2 with 160, 3 with 220, 4 with 250." quality="0" skillId="SummonSkeletalArsonistsPlayer" skillMinion="RaisedSkeletonArsonist" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalArsonist"/>
@@ -1873,7 +1856,7 @@ If you die a lot: one Vaal Guard less, and Convalescence for its Spirit. Press i
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="20" nameSpec="Ravenous Swarm" note="Take it out at level 43 for one more Vaal Guard, and put it back in at about level 60, when the Spirit is enough for both. It fights by itself, but only enemies within 4 metres of you. If you would rather keep your distance, have one more Vaal Guard instead." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMastery" level="1" nameSpec="Minion Mastery" quality="0" skillId="SupportMinionMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMasterySupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
 			</Skill>

@@ -325,10 +325,10 @@ M.translations = {
 		pattern = "^[%d%.]+%% chance to Sunder Fully Broken Armour on hit$",
 		make = function() return { direct = { onEnemy("PhysicalDamageTaken", "INC", 25, ModFlag.Hit) }, situation = "once the enemy's Armour is Sundered" } end,
 	},
-	-- Blessed Bonds. Exposure lasts 4 seconds. The engine counts it as -20% to the Resistance (poe2db.tw: 30%), less on bosses.
-	{ pattern = "^Inflict Cold Exposure on Igniting an Enemy$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("ColdExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.IgniteChance), 4), why = "how often you Ignite" } end },
-	{ pattern = "^Inflict Fire Exposure on Shocking an Enemy$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("FireExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.ShockChance), 4), why = "how often you Shock" } end },
-	{ pattern = "^Inflict Lightning Exposure on Critical Hit$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("LightningExposure", "BASE", 20) }, share = atLeastOnce(output, number(output.CritChance), 4), why = "how often you crit" } end },
+	-- Blessed Bonds. Exposure lasts 4 seconds and gives -30% to the Resistance (poe2db.tw; the engine since 0.28.0), less on bosses.
+	{ pattern = "^Inflict Cold Exposure on Igniting an Enemy$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("ColdExposure", "BASE", 30) }, share = atLeastOnce(output, number(output.IgniteChance), 4), why = "how often you Ignite" } end },
+	{ pattern = "^Inflict Fire Exposure on Shocking an Enemy$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("FireExposure", "BASE", 30) }, share = atLeastOnce(output, number(output.ShockChance), 4), why = "how often you Shock" } end },
+	{ pattern = "^Inflict Lightning Exposure on Critical Hit$", make = function(output) return not playerHits() and { nothing = NO_HITS } or { direct = { onEnemy("LightningExposure", "BASE", 30) }, share = atLeastOnce(output, number(output.CritChance), 4), why = "how often you crit" } end },
 	{ -- Brutus' Lead Sprinkler
 		pattern = "^Hits with this Weapon have ([%d%.]+)%% chance to Trigger Molten Shower per 25 Strength$",
 		make = function(chance, output)

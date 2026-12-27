@@ -17,23 +17,6 @@
 		<PlayerStat stat="CullingDPS" value="0"/>
 		<PlayerStat stat="ReservationDPS" value="0"/>
 		<PlayerStat stat="CombinedDPS" value="0"/>
-		<PlayerStat stat="ManaCost" value="0"/>
-		<PlayerStat stat="ManaPercentCost" value="0"/>
-		<PlayerStat stat="ManaPerSecondCost" value="0"/>
-		<PlayerStat stat="ManaPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="LifeCost" value="0"/>
-		<PlayerStat stat="LifePercentCost" value="0"/>
-		<PlayerStat stat="LifePerSecondCost" value="0"/>
-		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
-		<PlayerStat stat="ESCost" value="0"/>
-		<PlayerStat stat="ESPercentCost" value="0"/>
-		<PlayerStat stat="ESPerSecondCost" value="0"/>
-		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="WardCost" value="0"/>
-		<PlayerStat stat="WardPercentCost" value="0"/>
-		<PlayerStat stat="WardPerSecondCost" value="0"/>
-		<PlayerStat stat="RageCost" value="0"/>
-		<PlayerStat stat="SoulCost" value="0"/>
 		<PlayerStat stat="Str" value="37"/>
 		<PlayerStat stat="ReqStr" value="35"/>
 		<PlayerStat stat="Dex" value="7"/>
@@ -2585,7 +2568,7 @@ Look for, in this order:
 	<Notes>
 		Raging Swarm Lich - Witch, Lich, from level 1 to the endgame (built by the assistant with the calculator, then checked against what other players do)
 
-Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0.
+Game data: the numbers come from Path of Building 0.28.1. Those marked (0.27.0) were not measured again; they move by about 1%.
 
 How it plays: one button. Cast Elemental Weakness at the enemies: every cast calls two Raging Spirits and curses everything it hits. Your swarm, your minions and their grenades do the rest; you give no commands. In long fights add Pain Offering. Until level 22 a level 1 Flame Wall does the calling. Stay close: Ravenous Swarm only reaches 4 metres, and Unholy Might and the sceptre help allies in your Presence.
 
@@ -2600,11 +2583,11 @@ The way
 Share, &quot;Follow it in the game&quot; turns all this into a file for the build planner inside Path of Exile 2, with a note at every gem, item slot and important passive.
 
 Numbers at level 90
-- Army DPS 664,460: 377,831 from 5 Vaal Guards, 152,491 from 10 Raging Spirits, 131,695 from Ravenous Swarm.
-- What your minions survive: an elemental hit of 10,128 (Vaal Guard), 9,163 (Ravenous Swarm), 3,037 (Raging Spirits).
+- Army DPS 659,387: 377,831 from 5 Vaal Guards, 152,625 from 10 Raging Spirits, 126,489 from Ravenous Swarm.
+- What your minions survive: an elemental hit of 10,128 (Vaal Guard), 11,912 (Ravenous Swarm), 3,037 (Raging Spirits).
 - Effective hit pool 14,186, Energy Shield 4,567, Life 1,465. Elemental resistances 75%, chaos 54%.
 - Spirit 295 of 305. Mana: you regenerate 87 per second, keeping ten spirits up takes 80.
-- On the way, with ordinary gear for the level: 51 at level 8, 366 at 11, 1,434 at 20, 4,066 at 30, 14,056 at 42, 24,188 at 43, 52,442 at 50, 277,039 at 65, 465,666 at 80. That is the life of 4 to 10 normal monsters of your level every second between level 11 and 42, and 15 or more from level 43 on.
+- On the way, with ordinary gear for the level: 44 at level 8, 373 at 11, 1,479 at 20, 3,716 at 30, 12,310 at 42, 30,462 at 43, 53,449 at 50, 276,038 at 65, 476,083 at 80. That is the life of 5 to 8 normal monsters of your level every second between level 11 and 42, and 15 or more from level 43 on.
 
 Gear: rare items with four useful modifiers each (around T3), 20% quality where possible, no unique items, no runes, no jewels, no gem quality, no lineage supports. The sets for lower levels hold what you can find there.
 
@@ -2620,17 +2603,17 @@ Do others play this? (poe.ninja, league Conquerors of Wraeclast, 13 December 202
 
 Know before you play
 - Army DPS is a model, not a Path of Building number. Click it on the character sheet to see what it assumes. It has nobody hitting back.
-- Raging Spirits need you to cast: about 0.7 times a second, half of your time in a long fight. With half as many: 588,214. Without any casting: 511,968.
+- Raging Spirits need you to cast: about 0.7 times a second, half of your time in a long fight. With half as many: 583,074. Without any casting: 506,762.
 - If your spirits die before their 5 seconds are over, socket Last Gasp instead of Elemental Focus. It costs 3% of the damage.
-- If you keep your distance, Ravenous Swarm does nothing: 532,765.
-- If only one grenade of each throw hits instead of three: 417,682.
-- If Unholy Might does not reach your minions: 525,187.
+- If you keep your distance, Ravenous Swarm does nothing: 532,898.
+- If only one grenade of each throw hits instead of three: 412,609.
+- If Unholy Might does not reach your minions: 525,187 (0.27.0).
 - Do not fall to Low Mana (35%): Unholy Might stops there. Between level 65 and 70, before Open Mind, pause the casting now and then.
 - Your weak spot during the campaign is your own defence: at level 20 you survive about 27 hits of a normal monster, at level 42 about 16. Keep the resistances up.
 
 Gear and upgrades, all else the same
-- T5 472,012 (effective hit pool 7,381, resistances 44%), T3 664,460 (14,186), T2 896,793 (16,482), T1 1,497,529 (18,586).
-- 20% quality on Spectre 742,091; 20% quality on Raging Spirits 694,958; Bones of Ullr (boots) with a sixth Vaal Guard 741,247, but two resistances drop to 47%.
+- T5 472,012 (effective hit pool 7,381, resistances 44%), T3 659,387 (14,186), T2 896,793 (16,482), T1 1,497,529 (18,586). T5, T2 and T1 are from 0.27.0.
+- 20% quality on Spectre 737,019; 20% quality on Raging Spirits 689,912; Bones of Ullr (boots) with a sixth Vaal Guard 741,247 (0.27.0), but two resistances drop to 47%.
 	</Notes>
 	<Party ShowAdvanceTools="false" append="false" destination="All"/>
 	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="0" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
@@ -2667,7 +2650,7 @@ If they die too early, socket Last Gasp instead of Elemental Focus: they then fi
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMinionMastery" level="1" nameSpec="Minion Mastery" quality="0" skillId="SupportMinionMasteryPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="MinionMasterySupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemEnormity" level="1" nameSpec="Hulking Minions" quality="0" skillId="SupportHulkingMinionsPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HulkingMinionsSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemHeft" level="1" nameSpec="Heft" quality="0" skillId="SupportHeftPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="HeftSupport"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzyTwo" level="1" nameSpec="Feeding Frenzy II" quality="0" skillId="SupportFeedingFrenzyPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupportTwo"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ConcentratedAreaSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:55:Gravecall, Hallowed Sceptre">
@@ -2791,7 +2774,7 @@ If they die too early, socket Last Gasp instead of Elemental Armament: they then
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemRavenousSwarm" level="8" nameSpec="Ravenous Swarm" note="From your second Uncut Spirit Gem. It fights by itself, but only enemies within 4 metres of you. Stay close to the fight." quality="0" skillId="RavenousSwarmPlayer" skillMinion="RavenousSwarm" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RavenousSwarm"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemMartialTempo" level="1" nameSpec="Rapid Attacks I" quality="0" skillId="SupportRapidAttacksPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="RapidAttacksSupport"/>
 				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemBrutalityTwo" level="1" nameSpec="Brutality II" quality="0" skillId="SupportBrutalityPlayerTwo" statSetIndex="nil" statSetIndexCalcs="nil" variantId="BrutalitySupportTwo"/>
-				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemFeedingFrenzy" level="1" nameSpec="Feeding Frenzy I" quality="0" skillId="SupportFeedingFrenzyPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="FeedingFrenzySupport"/>
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemConcentratedEffect" level="1" nameSpec="Concentrated Area" quality="0" skillId="SupportConcentratedAreaPlayer" statSetIndex="nil" statSetIndexCalcs="nil" variantId="ConcentratedAreaSupport"/>
 			</Skill>
 			<Skill enabled="true" includeInFullDPS="false" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
 				<Gem corruptLevel="0" corrupted="false" count="2" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemSkeletalArsonist" level="8" nameSpec="Skeletal Arsonist" note="Raging Spirits and Ravenous Swarm come first, for 30 Spirit each. Put these on what is left, at about 44 Spirit each: none if you have 100 Spirit, 1 with 130, 2 with 160, 3 with 220, 4 with 250." quality="0" skillId="SummonSkeletalArsonistsPlayer" skillMinion="RaisedSkeletonArsonist" skillMinionSkill="1" skillMinionSkillCalcs="1" statSetIndex="nil" statSetIndexCalcs="nil" variantId="SkeletalArsonist"/>
@@ -2851,14 +2834,14 @@ Unholy Might reaches allies in your Presence, so stay with your minions.
 				<Note nodeId="2877">
 					Every 100 maximum Mana make Unholy Might stronger.
 				</Note>
-				<Note nodeId="38972">
-					Dead minions are back a quarter sooner.
+				<Note nodeId="61026">
+					For your minions&apos; lives. Dead minions deal nothing, so do not skip these.
 				</Note>
 				<Note nodeId="47420">
 					Raging Spirits live longer, so you need fewer casts.
 				</Note>
-				<Note nodeId="61026">
-					For your minions&apos; lives. Dead minions deal nothing, so do not skip these.
+				<Note nodeId="38972">
+					Dead minions are back a quarter sooner.
 				</Note>
 			</Notes>
 		</Spec>

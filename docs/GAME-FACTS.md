@@ -120,9 +120,15 @@ Version 0.27.0 of 20 December 2026 fixed Enfeeble, which did nothing in 0.26.0 (
 
 ## Patch 1.0.1
 
-Out on 23 December 2026. [Patch notes](https://pathofexile2.com/community/post/24252). No version of Path of Building has it yet. Until one does, the preview variant `notes` (port 8094) runs release 0.27.0 with its numbers, from [engine/changes/notes.lua](../engine/changes/notes.lua). The live site waits for the release.
+Out on 23 December 2026. [Patch notes](https://pathofexile2.com/community/post/24252). Path of Building 0.28.0 of 24 December has its data. Until then the preview variant `notes` (port 8094) ran release 0.27.0 with its numbers, from [engine/changes/notes.lua](../engine/changes/notes.lua); the table says what that preview held. Of its changes, 0.28.1 has all but two: the line about Mana Cost Efficiency of Potent Incantation, and the lower attribute requirements of level 54 body armours ("roughly 8%" in the patch notes, unchanged in the data).
 
-| Change | In the preview |
+What 0.28.0 and 0.28.1 changed for minions:
+
+- Ravenous Swarm counts as undamageable, so Feeding Frenzy no longer supports it. The two presets with it have Concentrated Area there now; the swarm survives more without Feeding Frenzy's extra damage taken.
+- The data export of 1.0.1 lost the value of `active_skill_attack_speed_+%_final` for four minions: Raging Spirits lack their 40% more attack speed, three spectres their 10% less. The army model fills the values in, see `withLostAttackSpeed` in [engine/minion_damage.lua](../engine/minion_damage.lua). The engine's own minion numbers stay as they are.
+- Generic Exposure is 30% now, as poe2db.tw has it. The estimates of uniques use 30% as well.
+
+| Change | In the preview of 0.27.0 |
 |---|---|
 | Fire Trap, Cyclone, Worldcutter and its Blood Pools, the Sand Disks of Sword Slash, the Backstab of Shadow Extraction | Done |
 | Mana cost of six Crossbow skills, Streamlined Rounds without its higher cost | Done. Four of the six reductions are given as "approximately" in the patch notes |

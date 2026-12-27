@@ -294,7 +294,7 @@ The live site only follows released versions. Next to it, two preview sites can 
 | Variant | Port | Base | What we change |
 |---|---|---|---|
 | `reviewed` | 8093 | Unreleased development version of the original, fixed to a reviewed commit | [engine/changes/reviewed.lua](engine/changes/reviewed.lua): effects that were lost through renamed stats and new wordings, and Added Attack Time. Made for patch 1.0, out of date since version 0.26.0 |
-| `notes` | 8094 | Released version 0.27.0 | [engine/changes/notes.lua](engine/changes/notes.lua): the numbers of patch 1.0.1 for existing skills, supports, passives, item modifiers and bases. New gems, items and passives are missing. What is in and what waits is in [docs/GAME-FACTS.md](docs/GAME-FACTS.md#patch-101) |
+| `notes` | 8094 | Released version 0.27.0, out of date since 0.28.0 has the data of patch 1.0.1 | [engine/changes/notes.lua](engine/changes/notes.lua): the numbers of patch 1.0.1 for existing skills, supports, passives, item modifiers and bases. New gems, items and passives are missing. What is in and what waits is in [docs/GAME-FACTS.md](docs/GAME-FACTS.md#patch-101) |
 
 The original stays untouched here as well: [engine/overlay.lua](engine/overlay.lua) changes the data in memory after loading, and only if `POB_VARIANT` is set. It can change values of skills, gems, minions and item bases, the quality bonus of a gem, the range of an item modifier, lines of passives and the wording the parser reads. Every change first checks whether it is still needed. If the original fixes something itself, our correction drops out and is reported as skipped.
 

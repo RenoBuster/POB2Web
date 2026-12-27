@@ -40,6 +40,10 @@ What it was so far:
 | 0.27.0 | Checks of two uniques | The original writes them another way (`{version:2}` for `{variant:2}`) and reads "Minions Revive slower" itself. | The check accepts both, the explanation moved to `M.silent`. |
 | 0.27.0 | Nothing failed, but the passives had no pictures | The tree comes with textures for graphics cards (DDS) instead of one image. | `server/src/icons.ts` packs the ones that are needed, `app/src/tree/textures.ts` unpacks them, and the self-check now counts the pictures. So look at the page as well, not only at the checks. |
 | 0.27.0 | A support that lowers the damage | Pure Brutality was corrected, which took 24% from the Wyvern build. | Found by comparing the numbers of the presets with their cards. Brutality II took its place. |
+| 0.28.1 | "5-UBER-STRICT: items are worse off than with the base filter" (unique rings) | Not the engine: NeverSink's filter 1.0.3 shows every unique ring by its class. Our filter judged unique bases without a class, took them for hidden and put a plain label without sound in front. | The engine hands over the kind of every base (`kinds` in `filter.facts`), and the filter judges uniques with their class. |
+| 0.28.0 | Note "Feeding Frenzy II does not support any skill" in two presets | Ravenous Swarm counts as undamageable since patch 1.0.1. | Concentrated Area in its place, measured best of the supports that work there. |
+| 0.28.0 | Nothing failed, but Raging Spirits lost 28% | The export of patch 1.0.1 turned their 40% more attack speed into a `SkillData` entry without a value, and three spectres' 10% less too. Found by comparing the parts of an army between two versions. | `withLostAttackSpeed` in `engine/minion_damage.lua`, only while the army is calculated. |
+| 0.28.0 | Note about a unique line with neither a number nor a word | A new unique (Cradle of Blood). | Words for it in `engine/unique_estimates.lua`. |
 
 If the parity check shows differences, ignore everything else until it is clean. Our code changes what it must not.
 
@@ -49,7 +53,8 @@ We correct a few things the engine gets wrong. When the original fixes one of th
 
 | Correction | Where | How to see whether it is still needed |
 |---|---|---|
-| Damage of spectres and tamed beasts follows the rule of patch 1.0 | `engine/minion_damage.lua` | The file's head lists the numbers to expect. Search the new version for changes to `monsterDamageTable` and `monsterAllyDamageTable` in `src/Modules/CalcActiveSkill.lua`. Still needed in 0.27.0. |
+| Damage of spectres and tamed beasts follows the rule of patch 1.0 | `engine/minion_damage.lua` | The file's head lists the numbers to expect. Search the new version for changes to `monsterDamageTable` and `monsterAllyDamageTable` in `src/Modules/CalcActiveSkill.lua`. Still needed in 0.28.1. |
+| Attack speed that the export of 1.0.1 lost for four minions | same file, `withLostAttackSpeed` | Search `src/Data/Minions.lua` and `src/Data/Spectres.lua` for `key = "attackSpeedFinal" }`. Once the entries have a value again, ours fills in nothing. |
 | Supports only work on abilities of a minion that they fit | same file, `withFittingSupports` | Give a spectre that attacks the support Controlled Destruction. Its damage must not rise in the engine's own number either. |
 | More damage per kind of Undead minion (Muster) | `engine/api/army.lua`, `perType` | 0.26.0 does this itself. Our part then finds nothing to add; the sentence about Muster disappears from the assumptions of `army.get`. |
 | Puppet Master, Archon of Undeath, more damage with two different active Offerings | `engine/api/army.lua`, `readTexts`, `buffsFor` | Take the passive out (`tree.dealloc`) and compare the engine's own number for one minion. It must not move. |

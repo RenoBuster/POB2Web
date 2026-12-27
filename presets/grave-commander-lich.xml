@@ -16,23 +16,6 @@
 		<PlayerStat stat="CullingDPS" value="0"/>
 		<PlayerStat stat="ReservationDPS" value="0"/>
 		<PlayerStat stat="CombinedDPS" value="0"/>
-		<PlayerStat stat="ManaCost" value="0"/>
-		<PlayerStat stat="ManaPercentCost" value="0"/>
-		<PlayerStat stat="ManaPerSecondCost" value="0"/>
-		<PlayerStat stat="ManaPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="LifeCost" value="0"/>
-		<PlayerStat stat="LifePercentCost" value="0"/>
-		<PlayerStat stat="LifePerSecondCost" value="0"/>
-		<PlayerStat stat="LifePercentPerSecondCost" value="0"/>
-		<PlayerStat stat="ESCost" value="0"/>
-		<PlayerStat stat="ESPercentCost" value="0"/>
-		<PlayerStat stat="ESPerSecondCost" value="0"/>
-		<PlayerStat stat="ESPercentPerSecondCost" value="0"/>
-		<PlayerStat stat="WardCost" value="0"/>
-		<PlayerStat stat="WardPercentCost" value="0"/>
-		<PlayerStat stat="WardPerSecondCost" value="0"/>
-		<PlayerStat stat="RageCost" value="0"/>
-		<PlayerStat stat="SoulCost" value="0"/>
 		<PlayerStat stat="Str" value="32"/>
 		<PlayerStat stat="Dex" value="12"/>
 		<PlayerStat stat="ReqDex" value="5"/>
@@ -534,7 +517,7 @@ Implicits: 2
 	<Notes>
 		Grave Commander - Witch, Lich, level 90 (built by the assistant with the calculator only)
 
-Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0.
+Game data: all numbers come from Path of Building 0.26.0, the first release with the data of patch 1.0. Version 0.28.1 gives the same numbers for the finished build.
 
 How it plays: your Skeletal Snipers, the Arsonist and the Brute fight on their own. You give commands all the time: Command: Gas Arrow with the Snipers whenever one is ready, and Command: Explosive Demise with the Arsonist as soon as a gas cloud lies on the target. Because of Sacrificial Lamb II the Arsonist blows up a Skeletal Warrior instead of itself. The explosion is a Detonator and sets off every gas cloud it reaches. When a command is free, use Command: Death Storm with the Storm Mage.
 

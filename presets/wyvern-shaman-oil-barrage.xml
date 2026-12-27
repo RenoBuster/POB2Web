@@ -550,7 +550,7 @@ Implicits: 1
 
 Idea: one two-handed talisman carries the damage, so the build stays cheap. All gear is graded Mid (modifiers around T3, middle rolls).
 
-Game data: all numbers come from Path of Building 0.27.0, unless something else is said.
+Game data: all numbers come from Path of Building 0.27.0, unless something else is said. Version 0.28.1 gives the same numbers for the finished build.
 
 Main skill: Oil Barrage with Brutality II, Concentrated Area, Heft, Rapid Attacks II. Chosen by measuring all ten shapeshift attacks side by side and ranking every support gem.
 Ascendancy: Shaman - Turning of the Seasons, Reactive Growth, Avatar of Evolution, Sacred Flow.
@@ -562,7 +562,7 @@ Hit DPS 153k, Effective Hit Pool 11.3k, Life 2.6k, Energy Shield 1.2k, Armour 5.
 Weapon grades (same base, measured with 0.25.0): Low 103k, Mid 156k (equipped), Good 190k, Top 225k (showcase item).
 
 Open points:
-- Version 0.27.0 corrected Pure Brutality, which was here as Brutality III: it lowers the damage of this skill. Brutality II took its place, with the same result as before.
+- Version 0.27.0 corrected Pure Brutality, which was here as Brutality III: it lowers the damage of this skill. Brutality II took its place, with the same result as before. Version 0.28.0 restored its multiplier, and now both are about equal (152,212 with Pure Brutality, 152,636 with Brutality II), so Brutality II stays.
 - Sacred Flow gives 40 Spirit per empty charm slot. That Spirit is in the 272 above and is not used yet.
 - Lineage supports would add a lot of damage but are left out on purpose (cost).
 - One support slot of Oil Barrage is free. Heightened Accuracy II was in it and did nothing: the hit chance is 100% without it, and it only raised the mana cost.

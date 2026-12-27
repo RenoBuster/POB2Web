@@ -127,7 +127,8 @@ end
 local function words(text) return function() return { text = text } end end
 
 local function exposure()
-	return { onEnemy("FireExposure", "BASE", 20), onEnemy("ColdExposure", "BASE", 20), onEnemy("LightningExposure", "BASE", 20) }
+	-- -30% to the Resistance, as poe2db.tw and the engine since 0.28.0 have it.
+	return { onEnemy("FireExposure", "BASE", 30), onEnemy("ColdExposure", "BASE", 30), onEnemy("LightningExposure", "BASE", 30) }
 end
 
 -- Players possessed by an animal spirit, from the glossary. The animals that come along are not counted.
@@ -815,6 +816,7 @@ for _, entry in ipairs({
 	{ "Perfect Timing window", "Skills with Perfect Timing are easier to hit." },
 	{ "^No Mana Recovery", "It gives no Mana.", true },
 	{ "^Requires no charge to use", "You can use it at any time, but it only does as much as it has charges.", true },
+	{ "^Cannot be used more than once per second", "At most once a second, however many charges it has.", true },
 	{ "^Gains %([%d%-]+%) Charges when you use a skill per", "Skills that cost Life fill it up." },
 	{ "^Mana Recovery from Flasks can Overflow", "Your Mana can go up to half again of its maximum." },
 	{ "^Lose 50%% of current Runic Ward", "Turns half of your Runic Ward into twice as much Guard for 10 seconds. Runic Ward is not in these numbers." },
